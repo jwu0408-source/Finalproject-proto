@@ -1,0 +1,162 @@
+{
+ "i": 1,
+ "application_id": 118,
+ "assigned": {
+  "1": [
+   "m1-tree",
+   1
+  ],
+  "2": [
+   "m2-camera",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1-tree",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 14,
+   "total": 100,
+   "cnt": {
+    "AC": 14,
+    "WA": 86,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2-camera",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 46,
+   "total": 100,
+   "cnt": {
+    "AC": 46,
+    "WA": 54,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 88.9,
+ "q3": {
+  "problem_id": "llm-118",
+  "origin": "ai_live",
+  "grade": "L2",
+  "reason": "약점 인접 유형 (동적 계획법, DFS / BFS, 이진 탐색)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 1,
+ "verify": [
+  {
+   "status": "done",
+   "detail": "1회차 통과"
+  }
+ ],
+ "critic_runs": 1,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.critic",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [
+  "critic",
+  "no_company_context"
+ ],
+ "level": "L2",
+ "q3_type": "dp",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 30.0 → 골드 5",
+   "at": 1794498937.5719583
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794498955.8165555
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 실행 (유형이 하나도 안 겹침 → critic)",
+   "at": 1794498958.5957127
+  },
+  {
+   "step": "S1.critic",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794498963.883041
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794499023.5085716
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "1회차 통과",
+   "at": 1794499026.296633
+  }
+ ],
+ "agent": {
+  "tool_calls": 5,
+  "llm_calls": 5,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "errors": [],
+  "decisions": [
+   {
+    "tool": "review_code",
+    "failed": false
+   },
+   {
+    "tool": "search_units",
+    "query": "트리 그리디 경계값",
+    "top": [
+     "JDC-BE-19",
+     "JDC-BE-03",
+     "JDC-BE-06"
+    ],
+    "critic_required": true
+   },
+   {
+    "tool": "run_critic",
+    "ok": true
+   },
+   {
+    "tool": "write_problem",
+    "docs": [],
+    "attempt": 1
+   },
+   {
+    "tool": "verify_problem",
+    "verified": true,
+    "assigned": "llm-118"
+   }
+  ],
+  "rule_steps": [],
+  "tokens_in": 17242,
+  "tokens_out": 215,
+  "llm_seconds": 6.1,
+  "elapsed_s": 88.9
+ }
+}

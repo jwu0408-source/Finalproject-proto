@@ -1,0 +1,88 @@
+{
+ "nodes": [
+  "__end__",
+  "__start__",
+  "ask",
+  "decide",
+  "defend",
+  "evaluate",
+  "final",
+  "generate",
+  "save",
+  "setup"
+ ],
+ "edges": [
+  {
+   "from": "__start__",
+   "to": "setup",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "ask",
+   "to": "ask",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "ask",
+   "to": "evaluate",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "ask",
+   "to": "final",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "decide",
+   "to": "final",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "decide",
+   "to": "generate",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "defend",
+   "to": "ask",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "evaluate",
+   "to": "save",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "generate",
+   "to": "defend",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "save",
+   "to": "decide",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "setup",
+   "to": "generate",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "final",
+   "to": "__end__",
+   "conditional": false,
+   "label": null
+  }
+ ]
+}

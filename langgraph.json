@@ -1,0 +1,10 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "s0_screening": "./studio/studio_graphs.py:s0_screening",
+    "s1_coding": "./studio/studio_graphs.py:s1_coding",
+    "s2_interview": "./studio/studio_graphs.py:s2_interview",
+    "s3_evaluate": "./studio/studio_graphs.py:s3_evaluate",
+    "s3_posting": "./studio/studio_graphs.py:s3_posting"
+  }
+}

@@ -1,0 +1,207 @@
+{
+ "_설명": "1·2번 문제의 오답 코드 (build/problems_*.py에서 가져옴). 재측정용 리뷰 요약을 만들 때 '실제 지원자 코드' 대신 쓴다.",
+ "wrongs": {
+  "m1": [
+   {
+    "name": "점검소 규정을 무시하고 S→T 최단 경로만 계산",
+    "code": "import sys, heapq\ntok = list(map(int, sys.stdin.read().split()))\nn, m = tok[0], tok[1]\ng = [[] for _ in range(n + 1)]\np = 2\nfor _ in range(m):\n    g[tok[p]].append((tok[p + 1], tok[p + 2])); p += 3\nk = tok[p]; p += 1 + k\ns, t = tok[p], tok[p + 1]\ndist = [10 ** 18] * (n + 1); dist[s] = 0; pq = [(0, s)]\nwhile pq:\n    d, x = heapq.heappop(pq)\n    if d > dist[x]: continue\n    for y, w in g[x]:\n        if d + w < dist[y]:\n            dist[y] = d + w; heapq.heappush(pq, (d + w, y))\nprint(dist[t] if dist[t] < 10 ** 18 else -1)\n",
+    "kind": "major"
+   },
+   {
+    "name": "항로를 양방향으로 처리",
+    "code": "import sys, heapq\ntok = list(map(int, sys.stdin.read().split()))\nn, m = tok[0], tok[1]\ng = [[] for _ in range(n + 1)]\np = 2\nfor _ in range(m):\n    u, v, w = tok[p], tok[p + 1], tok[p + 2]; p += 3\n    g[u].append((v, w)); g[v].append((u, w))\nk = tok[p]; p += 1\nst = tok[p:p + k]; p += k\ns, t = tok[p], tok[p + 1]\ndef dj(src):\n    dist = [10 ** 18] * (n + 1); dist[src] = 0; pq = [(0, src)]\n    while pq:\n        d, x = heapq.heappop(pq)\n        if d > dist[x]: continue\n        for y, w in g[x]:\n            if d + w < dist[y]:\n                dist[y] = d + w; heapq.heappush(pq, (d + w, y))\n    return dist\na = dj(s); b = dj(t)\nbest = min(a[x] + b[x] for x in st)\nprint(best if best < 10 ** 18 else -1)\n",
+    "kind": "major"
+   },
+   {
+    "name": "S에서 가장 가까운 점검소 하나만 골라 이어 붙임",
+    "code": "import sys, heapq\ntok = list(map(int, sys.stdin.read().split()))\nn, m = tok[0], tok[1]\ng = [[] for _ in range(n + 1)]\np = 2\nfor _ in range(m):\n    g[tok[p]].append((tok[p + 1], tok[p + 2])); p += 3\nk = tok[p]; p += 1\nst = tok[p:p + k]; p += k\ns, t = tok[p], tok[p + 1]\ndef dj(src):\n    dist = [10 ** 18] * (n + 1); dist[src] = 0; pq = [(0, src)]\n    while pq:\n        d, x = heapq.heappop(pq)\n        if d > dist[x]: continue\n        for y, w in g[x]:\n            if d + w < dist[y]:\n                dist[y] = d + w; heapq.heappush(pq, (d + w, y))\n    return dist\na = dj(s)\nx = min(st, key=lambda v: a[v])\nb = dj(x)\nans = a[x] + b[t]\nprint(ans if ans < 10 ** 18 else -1)\n",
+    "kind": "major"
+   }
+  ],
+  "m2": [
+   {
+    "name": "용량 제한을 무시",
+    "code": "def solution(n, times, caps):\n    lo, hi = 1, max(times) * n\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if sum(mid // t for t in times) >= n:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n",
+    "kind": "major"
+   },
+   {
+    "name": "불가능한 경우를 확인하지 않음",
+    "code": "def solution(n, times, caps):\n    lo, hi = 1, max(times) * n\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if sum(min(mid // t, c) for t, c in zip(times, caps)) >= n:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n",
+    "kind": "minor"
+   },
+   {
+    "name": "조건을 '>'로 써서 한 칸 늦은 시간을 반환",
+    "code": "def solution(n, times, caps):\n    if sum(caps) < n:\n        return -1\n    lo, hi = 1, max(times) * n + max(times)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if sum(min(mid // t, c) for t, c in zip(times, caps)) > n:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo if sum(min(lo // t, c) for t, c in zip(times, caps)) >= n else lo\n",
+    "kind": "minor"
+   }
+  ],
+  "m1-bip": [
+   {
+    "name": "1번 판독의가 속한 묶음만 검사 (떨어진 묶음 무시)",
+    "code": "import sys\nfrom collections import deque\ntok = list(map(int, sys.stdin.read().split())); p = 0\nt = tok[p]; p += 1\nout = []\nfor _ in range(t):\n    v, e = tok[p], tok[p + 1]; p += 2\n    adj = [[] for _ in range(v + 1)]\n    for _ in range(e):\n        a, b = tok[p], tok[p + 1]; p += 2\n        adj[a].append(b); adj[b].append(a)\n    color = [0] * (v + 1); color[1] = 1; q = deque([1]); ok = True\n    while q:\n        x = q.popleft()\n        for y in adj[x]:\n            if color[y] == 0: color[y] = -color[x]; q.append(y)\n            elif color[y] == color[x]: ok = False\n    out.append(\"YES\" if ok else \"NO\")\nprint(\"\\n\".join(out))\n",
+    "kind": "minor"
+   },
+   {
+    "name": "사이클이 있으면 무조건 NO (짝수 사이클도 NO)",
+    "code": "import sys\ntok = list(map(int, sys.stdin.read().split())); p = 0\nt = tok[p]; p += 1\nout = []\nfor _ in range(t):\n    v, e = tok[p], tok[p + 1]; p += 2\n    par = list(range(v + 1))\n    def f(x):\n        while par[x] != x:\n            par[x] = par[par[x]]; x = par[x]\n        return x\n    ok = True\n    for _ in range(e):\n        a, b = f(tok[p]), f(tok[p + 1]); p += 2\n        if a == b: ok = False\n        else: par[a] = b\n    out.append(\"YES\" if ok else \"NO\")\nprint(\"\\n\".join(out))\n",
+    "kind": "major"
+   }
+  ],
+  "m1-tree": [
+   {
+    "name": "1번 거점에서 가장 먼 거리만 구함",
+    "code": "import sys\ntok = list(map(int, sys.stdin.read().split()))\nn = tok[0]\nadj = [[] for _ in range(n + 1)]\nfor i in range(n - 1):\n    a, b, w = tok[1 + 3 * i], tok[2 + 3 * i], tok[3 + 3 * i]\n    adj[a].append((b, w)); adj[b].append((a, w))\ndist = [-1] * (n + 1); dist[1] = 0; st = [1]\nwhile st:\n    x = st.pop()\n    for y, w in adj[x]:\n        if dist[y] < 0: dist[y] = dist[x] + w; st.append(y)\nprint(max(dist))\n",
+    "kind": "major"
+   },
+   {
+    "name": "거리 대신 항로 개수로 가장 먼 거점을 찾음",
+    "code": "import sys\ntok = list(map(int, sys.stdin.read().split()))\nn = tok[0]\nadj = [[] for _ in range(n + 1)]\nfor i in range(n - 1):\n    a, b, w = tok[1 + 3 * i], tok[2 + 3 * i], tok[3 + 3 * i]\n    adj[a].append((b, w)); adj[b].append((a, w))\ndef bfs(s):\n    hop = [-1] * (n + 1); dist = [0] * (n + 1); hop[s] = 0; st = [s]\n    while st:\n        x = st.pop()\n        for y, w in adj[x]:\n            if hop[y] < 0: hop[y] = hop[x] + 1; dist[y] = dist[x] + w; st.append(y)\n    u = max(range(1, n + 1), key=lambda i: hop[i])\n    return u, dist\nu, _ = bfs(1)\nv, d = bfs(u)\nprint(d[v])\n",
+    "kind": "major"
+   }
+  ],
+  "m1-bitonic": [
+   {
+    "name": "같은 고도도 이어지는 것으로 셈",
+    "code": "n = int(input())\na = list(map(int, input().split()))\ninc = [1] * n; dec = [1] * n\nfor i in range(n):\n    for j in range(i):\n        if a[j] <= a[i]: inc[i] = max(inc[i], inc[j] + 1)\nfor i in range(n - 1, -1, -1):\n    for j in range(n - 1, i, -1):\n        if a[j] <= a[i]: dec[i] = max(dec[i], dec[j] + 1)\nprint(max(inc[i] + dec[i] - 1 for i in range(n)))\n",
+    "kind": "minor"
+   },
+   {
+    "name": "오르는 수열과 내리는 수열 중 긴 쪽만 고름",
+    "code": "n = int(input())\na = list(map(int, input().split()))\ninc = [1] * n; dec = [1] * n\nfor i in range(n):\n    for j in range(i):\n        if a[j] < a[i]: inc[i] = max(inc[i], inc[j] + 1)\n        if a[j] > a[i]: dec[i] = max(dec[i], dec[j] + 1)\nprint(max(max(inc), max(dec)))\n",
+    "kind": "major"
+   }
+  ],
+  "m1-window": [
+   {
+    "name": "합이 S보다 '클 때'만 임계 구간으로 셈",
+    "code": "import sys\ntok = list(map(int, sys.stdin.read().split()))\nn, s = tok[0], tok[1]; a = tok[2:2 + n]\nbest = n + 1; lo = 0; cur = 0\nfor hi in range(n):\n    cur += a[hi]\n    while cur > s:\n        best = min(best, hi - lo + 1); cur -= a[lo]; lo += 1\nprint(best if best <= n else 0)\n",
+    "kind": "minor"
+   },
+   {
+    "name": "임계 구간이 없을 때 0 대신 N+1을 출력",
+    "code": "import sys\ntok = list(map(int, sys.stdin.read().split()))\nn, s = tok[0], tok[1]; a = tok[2:2 + n]\nbest = n + 1; lo = 0; cur = 0\nfor hi in range(n):\n    cur += a[hi]\n    while cur >= s:\n        best = min(best, hi - lo + 1); cur -= a[lo]; lo += 1\nprint(best)\n",
+    "kind": "minor"
+   }
+  ],
+  "m2-sjf": [
+   {
+    "name": "요청 시각 순서대로 처리",
+    "code": "def solution(jobs):\n    t = 0; total = 0\n    for r, d in sorted(jobs):\n        t = max(t, r) + d\n        total += t - r\n    return total // len(jobs)\n",
+    "kind": "major"
+   },
+   {
+    "name": "아직 들어오지 않은 요청까지 포함해 가장 짧은 것을 고름",
+    "code": "def solution(jobs):\n    t = 0; total = 0\n    for r, d in sorted(jobs, key=lambda x: (x[1], x[0])):\n        t = max(t, r) + d\n        total += t - r\n    return total // len(jobs)\n",
+    "kind": "major"
+   }
+  ],
+  "m2-mst": [
+   {
+    "name": "가장 싼 링크 n-1개를 그냥 더함 (사이클 확인 없음)",
+    "code": "def solution(n, costs):\n    return sum(sorted(c for a, b, c in costs)[:n - 1])\n",
+    "kind": "major"
+   },
+   {
+    "name": "루트를 찾지 않고 거점끼리 바로 합침",
+    "code": "def solution(n, costs):\n    par = list(range(n)); total = 0\n    for a, b, c in sorted(costs, key=lambda e: e[2]):\n        if par[a] != par[b]:\n            par[a] = par[b]\n            total += c\n    return total\n",
+    "kind": "major"
+   }
+  ],
+  "m2-grid": [
+   {
+    "name": "금지 칸 좌표를 [열, 행]으로 읽음",
+    "code": "def solution(rows, cols, blocked):\n    MOD = 1000000007\n    bad = set((c, r) for r, c in blocked)\n    dp = [[0] * (cols + 1) for _ in range(rows + 1)]\n    dp[1][1] = 1\n    for r in range(1, rows + 1):\n        for c in range(1, cols + 1):\n            if (r, c) in bad or (r, c) == (1, 1): continue\n            dp[r][c] = (dp[r - 1][c] + dp[r][c - 1]) % MOD\n    return dp[rows][cols]\n",
+    "kind": "minor"
+   },
+   {
+    "name": "첫 행과 첫 열을 무조건 1로 채움",
+    "code": "def solution(rows, cols, blocked):\n    MOD = 1000000007\n    bad = set(map(tuple, blocked))\n    dp = [[0] * (cols + 1) for _ in range(rows + 1)]\n    for r in range(1, rows + 1):\n        for c in range(1, cols + 1):\n            if r == 1 or c == 1: dp[r][c] = 0 if (r, c) in bad else 1\n            elif (r, c) not in bad: dp[r][c] = (dp[r - 1][c] + dp[r][c - 1]) % MOD\n    return dp[rows][cols]\n",
+    "kind": "minor"
+   }
+  ],
+  "m2-camera": [
+   {
+    "name": "진입 지점 순으로 정렬해 이탈 지점에 기지국을 둠",
+    "code": "def solution(routes):\n    cnt = 0; last = None\n    for s, e in sorted(routes):\n        if last is None or s > last:\n            cnt += 1; last = e\n    return cnt\n",
+    "kind": "major"
+   },
+   {
+    "name": "맞닿은 구간을 감시되지 않는 것으로 처리",
+    "code": "def solution(routes):\n    cnt = 0; last = None\n    for s, e in sorted(routes, key=lambda r: r[1]):\n        if last is None or s >= last:\n            cnt += 1; last = e\n    return cnt\n",
+    "kind": "minor"
+   }
+  ],
+  "m1-topo": [
+   {
+    "name": "선행 작업 중 마지막으로 처리된 것의 완료 시각만 반영 (최댓값이 아님)",
+    "code": "import sys\nfrom collections import deque\ntok = list(map(int, sys.stdin.read().split()))\nn, m = tok[0], tok[1]; t = [0] + tok[2:2 + n]\nadj = [[] for _ in range(n + 1)]; indeg = [0] * (n + 1); p = 2 + n\nfor _ in range(m):\n    u, v = tok[p], tok[p + 1]; p += 2; adj[u].append(v); indeg[v] += 1\nstart = [0] * (n + 1); q = deque(i for i in range(1, n + 1) if indeg[i] == 0); seen = 0; best = 0\nwhile q:\n    u = q.popleft(); seen += 1; f = start[u] + t[u]; best = max(best, f)\n    for v in adj[u]:\n        start[v] = f; indeg[v] -= 1\n        if indeg[v] == 0: q.append(v)\nprint(best if seen == n else -1)\n",
+    "kind": "major"
+   },
+   {
+    "name": "순환이 있을 때 -1 대신 0을 출력",
+    "code": "import sys\nfrom collections import deque\ntok = list(map(int, sys.stdin.read().split()))\nn, m = tok[0], tok[1]; t = [0] + tok[2:2 + n]\nadj = [[] for _ in range(n + 1)]; indeg = [0] * (n + 1); p = 2 + n\nfor _ in range(m):\n    u, v = tok[p], tok[p + 1]; p += 2; adj[u].append(v); indeg[v] += 1\nstart = [0] * (n + 1); q = deque(i for i in range(1, n + 1) if indeg[i] == 0); seen = 0; best = 0\nwhile q:\n    u = q.popleft(); seen += 1; f = start[u] + t[u]; best = max(best, f)\n    for v in adj[u]:\n        start[v] = max(start[v], f); indeg[v] -= 1\n        if indeg[v] == 0: q.append(v)\nprint(best if seen == n else 0)\n",
+    "kind": "minor"
+   }
+  ],
+  "m1-heat": [
+   {
+    "name": "합이 S를 '넘을 때'만 관심 영역으로 셈 (≥ 대신 >)",
+    "code": "import sys\ntok = list(map(int, sys.stdin.read().split()))\nr, c, s = tok[0], tok[1], tok[2]\nP = [[0] * (c + 1) for _ in range(r + 1)]\nfor i in range(r):\n    for j in range(c):\n        P[i + 1][j + 1] = tok[3 + i * c + j] + P[i][j + 1] + P[i + 1][j] - P[i][j]\ndef ok(k):\n    return any(P[i][j] - P[i - k][j] - P[i][j - k] + P[i - k][j - k] > s for i in range(k, r + 1) for j in range(k, c + 1))\nlo, hi = 1, min(r, c)\nif not ok(hi): print(-1)\nelse:\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid): hi = mid\n        else: lo = mid + 1\n    print(lo)\n",
+    "kind": "minor"
+   },
+   {
+    "name": "왼쪽 위 모서리에서 시작하는 정사각형만 검사",
+    "code": "import sys\ntok = list(map(int, sys.stdin.read().split()))\nr, c, s = tok[0], tok[1], tok[2]\ng = [tok[3 + i * c: 3 + (i + 1) * c] for i in range(r)]\nans = -1; acc = 0\nfor k in range(1, min(r, c) + 1):\n    acc = sum(g[a][b] for a in range(k) for b in range(k))\n    if acc >= s: ans = k; break\nprint(ans)\n",
+    "kind": "major"
+   }
+  ],
+  "m1-sweep": [
+   {
+    "name": "같은 시각의 착륙과 이륙을 동시에 공중에 있는 것으로 셈",
+    "code": "import sys\ntok = list(map(int, sys.stdin.read().split()))\nn = tok[0]; ev = []\nfor i in range(n):\n    ev.append((tok[1 + 2 * i], 0, 1)); ev.append((tok[2 + 2 * i], 1, -1))\nev.sort()\ncur = best = 0; at = 0\nfor t, _, d in ev:\n    cur += d\n    if cur > best: best = cur; at = t\nprint(best, at)\n",
+    "kind": "minor"
+   },
+   {
+    "name": "예약을 정렬하지 않고 입력 순서대로 겹침을 셈",
+    "code": "import sys\ntok = list(map(int, sys.stdin.read().split()))\nn = tok[0]; ev = []\nfor i in range(n):\n    ev.append((tok[1 + 2 * i], 1)); ev.append((tok[2 + 2 * i], -1))\ncur = best = 0; at = 0\nfor t, d in ev:\n    cur += d\n    if cur > best: best = cur; at = t\nprint(best, at)\n",
+    "kind": "major"
+   }
+  ],
+  "m2-macro": [
+   {
+    "name": "시각 차이가 정확히 w인 요청도 같은 구간으로 셈 (< 대신 ≤)",
+    "code": "def solution(logs, w, k):\n    by = {}\n    for t, a in logs: by.setdefault(a, []).append(t)\n    cnt = 0\n    for ts in by.values():\n        ts.sort()\n        if any(ts[i + k - 1] - ts[i] <= w for i in range(len(ts) - k + 1)): cnt += 1\n    return cnt\n",
+    "kind": "minor"
+   },
+   {
+    "name": "요청을 계정별로 시각 정렬하지 않고 들어온 순서대로 창을 셈",
+    "code": "def solution(logs, w, k):\n    by = {}\n    for t, a in logs: by.setdefault(a, []).append(t)\n    cnt = 0\n    for ts in by.values():\n        if any(abs(ts[i + k - 1] - ts[i]) < w for i in range(len(ts) - k + 1)): cnt += 1\n    return cnt\n",
+    "kind": "major"
+   }
+  ],
+  "m2-drone": [
+   {
+    "name": "왼쪽·오른쪽 회전을 반대로 처리",
+    "code": "def solution(grid, commands):\n    R, C = len(grid), len(grid[0]); D = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    r = c = d = 0; seen = {(0, 0)}\n    for x in commands:\n        if x == -1: d = (d + 1) % 4\n        elif x == -2: d = (d + 3) % 4\n        else:\n            for _ in range(x):\n                nr, nc = r + D[d][0], c + D[d][1]\n                if not (0 <= nr < R and 0 <= nc < C) or grid[nr][nc] == 1: break\n                r, c = nr, nc; seen.add((r, c))\n    return len(seen)\n",
+    "kind": "minor"
+   },
+   {
+    "name": "출발 칸을 방문 칸에 넣지 않음",
+    "code": "def solution(grid, commands):\n    R, C = len(grid), len(grid[0]); D = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    r = c = d = 0; seen = set()\n    for x in commands:\n        if x == -1: d = (d + 3) % 4\n        elif x == -2: d = (d + 1) % 4\n        else:\n            for _ in range(x):\n                nr, nc = r + D[d][0], c + D[d][1]\n                if not (0 <= nr < R and 0 <= nc < C) or grid[nr][nc] == 1: break\n                r, c = nr, nc; seen.add((r, c))\n    return len(seen)\n",
+    "kind": "minor"
+   }
+  ],
+  "m2-thresh": [
+   {
+    "name": "기준값을 '넘는' 칸만 강조 (≥ 대신 >)",
+    "code": "from collections import deque\ndef solution(grid, limit):\n    R, C = len(grid), len(grid[0])\n    def big(t):\n        seen = [[False] * C for _ in range(R)]; best = 0\n        for i in range(R):\n            for j in range(C):\n                if grid[i][j] > t and not seen[i][j]:\n                    seen[i][j] = True; q = deque([(i, j)]); n = 0\n                    while q:\n                        r, c = q.popleft(); n += 1\n                        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                            if 0 <= nr < R and 0 <= nc < C and not seen[nr][nc] and grid[nr][nc] > t:\n                                seen[nr][nc] = True; q.append((nr, nc))\n                    best = max(best, n)\n        return best\n    lo, hi = 0, 256\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if big(mid) <= limit: hi = mid\n        else: lo = mid + 1\n    return lo\n",
+    "kind": "minor"
+   },
+   {
+    "name": "대각선으로 닿은 칸도 같은 영역으로 묶음 (8방향)",
+    "code": "from collections import deque\ndef solution(grid, limit):\n    R, C = len(grid), len(grid[0])\n    def big(t):\n        seen = [[False] * C for _ in range(R)]; best = 0\n        for i in range(R):\n            for j in range(C):\n                if grid[i][j] >= t and not seen[i][j]:\n                    seen[i][j] = True; q = deque([(i, j)]); n = 0\n                    while q:\n                        r, c = q.popleft(); n += 1\n                        for a in (-1, 0, 1):\n                            for b in (-1, 0, 1):\n                                nr, nc = r + a, c + b\n                                if 0 <= nr < R and 0 <= nc < C and not seen[nr][nc] and grid[nr][nc] >= t:\n                                    seen[nr][nc] = True; q.append((nr, nc))\n                    best = max(best, n)\n        return best\n    lo, hi = 0, 256\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if big(mid) <= limit: hi = mid\n        else: lo = mid + 1\n    return lo\n",
+    "kind": "major"
+   }
+  ]
+ }
+}

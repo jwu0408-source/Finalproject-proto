@@ -1,0 +1,573 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "준비 작업을 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 적으셨는데, 이렇게 나누게 된 과정과 본인이 맡은 부분을 말씀해 주시겠어요?",
+   "answer": "{\"role\": \"user\", \"content\": \"평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: (없음)\\n질문: 준비 작업을 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 적으신데, 이렇게 나누게 된 과정과 본인이 맡은 부분을 말씀해 주시겠어요?\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "준비 작업을 식재료 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.99,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "조리원 등 함께 일한 분들과 방식에 대한 의견이 갈렸던 경험을 말씀해 주세요. 그때 어떻게 정리하셨고, 결정이 난 뒤에는 어떻게 하셨나요?",
+   "answer": "{\"role\": \"candidate\", \"question\": \"조리원 등 함께 일한 분들과 방식에 대한 의견이 갈렸던 경험을 말씀해 주세요. 그때 어떻게 정리하셨고, 결정이 난 뒤에는 어떻게 하셨나요?\", \"answer\": \"식재료 발주와 위생 점검을 담당하며 대량 조리 업무를 수행할 때, 조리원들 사이에서 작업 순서표나 재고 관리 방식에 대해 의견이 분분했던 적이 있습니다. 저는 각자의 의견을 기록하여 구체적인 문제점과 원인을 분석한 뒤, 팀 전체가 공유할 수 있도록 작업 순서표를 수정해 제시했습니다. 결정된 방안은 즉시 현장에 적용하고, 이후 진행 상황을 실시간으로 공유하며 효과성을 지속적으로 점검했습니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "COL",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "조리 현장에서 확인 요청이나 알림이 한꺼번에 몰렸던 경험을 떠올려, 이 상황에서 알림 서버가 어떤 기준으로 알림을 나눠 보낼지 설계해 보시겠어요?",
+   "answer": "{\n  \"answer\": \"실제 조리 현장에서는 수십 건의 알림이 동시에 들어오면 담당자가 정보를 파악하지 못하고 경각심을 잃는 경우가 많았습니다. 따라서 우선 중요도를 정의하여 '위생 안전' 관련 문제는 즉시 알람으로, '일반적인 고장'은 지연된 이메일로 처리하는 계층 구조를 도입해야 합니다. 또한 같은 설비에서 짧은 시간에 반복되는 알림은 이를 하나의 통합 메시지로 요약해 보내고, 원인 분석이 완료될 때까지는 담당자에게만 경보만 전송하여 불필요한 피로감을 줄이는 전략을 취할 것입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "설비 센서 이상 탐지 모델이 정비 담당자에게 알림을 보냅니다. 같은 설비에서 짧은 시간에 알림이 수십 건씩 쏟아지자 담당자들이 알림을 읽지 않거나 꺼 버리기 시작했습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 54.0,
+   "ce": 0.93,
+   "scores": {
+    "depth": 11,
+    "accuracy": 20,
+    "evidence": 4,
+    "applicability": 19
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 정산 화면의 매출 집계 쪽에서 원인을 어떤 순서로 좁혀 가시겠어요? 확인할 데이터와 그 이유를 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n\\n당신은 지원자입니다. 평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 공연 예매 당일, 기획사 정산 화면의 매출이 실제보다 약 6% 많게 표시됐습니다. 기획사 담당자가 판매 좌석 수와 금액이 맞지 않는다고 알려 발견됐습니다. 실제 결제와 판매 기록은 정상이었습니다.\\n질문: 이 상황에서 정산 화면의 매출 집계 쪽에서 원인을 어떤 순서로 좁혀 가시겠어요? 확인할 데이터와 그 이유를 말씀해 주세요.\\n\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "공연 예매 당일, 기획사 정산 화면의 매출이 실제보다 약 6% 많게 표시됐습니다. 기획사 담당자가 판매 좌석 수와 금액이 맞지 않는다고 알려 발견됐습니다. 실제 결제와 판매 기록은 정상이었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 0.0,
+   "ce": 0.957,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": 4,
+   "question": "이 상황에서 공연 정보 조회 API의 응답 필드를 어떻게 구성하시겠어요? 이후 필드를 추가할 때 기존 화면이 깨지지 않게 할 방법도 말씀해 주세요.",
+   "answer": "{\"role\": \"user\", \"content\": \"평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 공연 이름·일정·가격은 거의 안 바뀌지만 예매 오픈 직전 조회가 몰립니다. 서버 앞 저장소에 공연 정보를 두고 쓰는데, 좌석 정보는 정보 조회와 따로 받습니다. 가끔 담당자가 공연 정보를 수정합니다.\\n질문: 이 상황에서 공연 정보 조회 API 의 응답 필드를 어떻게 구성하시겠어요? 이후 필드 추가할 때 기존 화면이 깨지지 않게 할 방법도 말씀해 주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "공연 이름·일정·가격은 거의 안 바뀌지만 예매 오픈 직전 조회가 몰립니다. 서버 앞 저장소에 공연 정보를 두고 쓰는데, 좌석 정보는 정보 조회와 따로 받습니다. 가끔 담당자가 공연 정보를 수정합니다.",
+    "type_pick": "project",
+    "qtype_main": "experience",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 3.0,
+   "ce": 0.975,
+   "scores": {
+    "depth": 0,
+    "accuracy": 2,
+    "evidence": 0,
+    "applicability": 1
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 정산 배치가 거래 0건이나 1건인 판매자도 올바르게 처리하는지 확인하려면 어떤 테스트 케이스를 만들겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "{\n\"answer\": \"신규 판매자의 첫 정산일이 거래가 0 건이거나 1 건만 있는 경우, 정산 배치가 '거래 없음' 또는 '최소 거래 기준 충족'으로 올바르게 처리되는지 검증해야 합니다. 이는 데이터팀이 원장 데이터를 웨어하우스로 이동시킬 때 극단적인 거래 수에 대한 로직 오류를 방지하기 위한 필수 테스트입니다. 특히 0 건일 때는 정산 금액이 0 이나 제외되는지, 1 건일 때는 계산 정확성이 맞는지 확인하여 시스템의 안정성을 확보해야 합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "페이셈은 결제 승인 뒤 원장에 거래를 기록하고, 판매자별 정산 배치가 지급액을 계산합니다. 데이터팀은 원장 데이터를 웨어하우스로 옮겨 정산 금액을 검증합니다. 신규 판매자의 첫 정산일에 거래가 0건이거나 한 건만 있는 경우도 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 35.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 6,
+    "accuracy": 15,
+    "evidence": 2,
+    "applicability": 12
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 6,
+   "question": "신규 판매자의 첫 정산일에 거래가 한 건도 없다면, 정산 배치가 만들어내야 할 결과는 무엇이라고 생각하시나요?",
+   "answer": "{\"role\": \"system\", \"content\": \"You are a helpful assistant.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "페이셈은 결제 승인 뒤 원장에 거래를 기록하고, 판매자별 정산 배치가 지급액을 계산합니다. 데이터팀은 원장 데이터를 웨어하우스로 옮겨 정산 금액을 검증합니다. 신규 판매자의 첫 정산일에 거래가 0건이거나 한 건만 있는 경우도 있습니다.",
+    "retry_reason": "low"
+   },
+   "total": 0.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 집계가 빠진 원인을 찾으려면 어떤 순서로 무엇을 확인하시겠어요? 그렇게 보는 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{question}\\n<|im_end|>\\n<|im_start|>assistant\\n{answer}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "의료 영상 분석 서비스에서 일일 처리 영상 수 보고서를 확인하니 특정 날짜의 숫자가 실제보다 하루치 적게 나왔습니다. 서버는 UTC로 동작하고, 사용자와 운영팀은 한국 시각으로 날짜를 봅니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 0.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 8,
+   "question": "어제 처리량이 평소보다 확 줄어든 보고서를 받았다면, 가장 먼저 확인할 한 가지는 무엇이고 그 이유는 무엇인가요?",
+   "answer": "{\"role\": \"system\", \"content\": \"당신은 지원자입니다. 평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 의료 영상 분석 서비스에서 일일 처리 영상 수 보고서를 확인하니 특정 날짜의 숫자가 실제보다 하루치 적게 나왔습니다. 서버는 UTC 로 동작하고, 사용자와 운영팀은 한국 시각으로 날짜를 봅니다.\\n질문: 어제 처리량이 평소보다 확 줄어든 보고서를 받았다면, 가장 먼저 확인할 한 가지는 무엇이고 그 이유는 무엇인가요?\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "의료 영상 분석 서비스에서 일일 처리 영상 수 보고서를 확인하니 특정 날짜의 숫자가 실제보다 하루치 적게 나왔습니다. 서버는 UTC로 동작하고, 사용자와 운영팀은 한국 시각으로 날짜를 봅니다.",
+    "retry_reason": "low"
+   },
+   "total": 0.0,
+   "ce": 0.974,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 하루치 원본 기록으로 비행 시간을 직접 다시 계산해 지표와 맞춰 보려면, 어떤 자료구조와 순서로 구현하시겠어요?",
+   "answer": "{\"role\": \"user\", \"content\": \"평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 드론은 위치·배터리·상태 값을 초당 10번 보냅니다. 데이터팀은 이 기록으로 하루 단위 비행 시간 지표를 만드는데, 시험 비행과 수동 조종 구간은 계산에서 제외해야 합니다.\\n질문: 이 상황에서 하루치 원본 기록으로 비행 시간을 직접 다시 계산해 지표와 맞춰 보려면, 어떤 자료구조와 순서로 구현하시겠어요?\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "드론은 위치·배터리·상태 값을 초당 10번 보냅니다. 데이터팀은 이 기록으로 하루 단위 비행 시간 지표를 만드는데, 시험 비행과 수동 조종 구간은 계산에서 제외해야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 5.0,
+   "ce": 0.988,
+   "scores": {
+    "depth": 1,
+    "accuracy": 2,
+    "evidence": 0,
+    "applicability": 2
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 6.8,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2170,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2320,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1900,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5100,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2960,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7010,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3090,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4040,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2960,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4860,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3030,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6950,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1770,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4090,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2920,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3690,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1800,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4020,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2550,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6200,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 10810,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T02",
+ "run": 2,
+ "persona": "medium",
+ "application_id": 23,
+ "seconds": 160.6,
+ "answer_latency_s": [
+  5.2,
+  9.4,
+  12.1,
+  9.2,
+  10.1,
+  9.8,
+  8.7,
+  6.3,
+  8.7,
+  18.2
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "runs": 10,
+ "first_attempt_verify_pass_rate": 1.0,
+ "verify_pass_per_attempt": 1.0,
+ "generate_attempts": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "fallback_to_pool_rate": 0.0,
+ "critic_runs_total": 2,
+ "critic_runs_by_run": [
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0
+ ],
+ "wait_seconds": [
+  149.7,
+  134.4,
+  96.3,
+  133.5,
+  97.9,
+  118.5,
+  119.8,
+  126.8,
+  103.0,
+  158.6
+ ],
+ "wait_p50_s": 123.3,
+ "wait_p95_s": 149.7,
+ "llm_calls_per_run": [
+  3,
+  3,
+  3,
+  4,
+  3,
+  3,
+  3,
+  3,
+  4,
+  3
+ ],
+ "llm_calls_by_model": {
+  "claude-sonnet-5-5": 12,
+  "claude-haiku-5-5": 10,
+  "claude-opus-5-5": 10
+ },
+ "grades": [
+  "L1",
+  "L2",
+  "L1",
+  "L3",
+  "L2",
+  "L3",
+  "L2",
+  "L3",
+  "L3",
+  "L4"
+ ],
+ "types": [
+  "bfsdfs",
+  "bfsdfs",
+  "bfsdfs",
+  "bsearch",
+  "bfsdfs",
+  "unionfind",
+  "heap",
+  "bsearch",
+  "dp",
+  "dp"
+ ]
+}

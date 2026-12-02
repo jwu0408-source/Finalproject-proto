@@ -1,0 +1,561 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "잘못된 날짜와 빈 금액을 자동으로 채우지 않고 확인 목록에 남기기로 하셨는데, 그렇게 정한 이유와 고민하신 다른 방법이 있었는지 들려주세요.",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"잘못된 날짜와 빈 금액을 자동으로 채우지 않고 확인 목록에 남기기로 하셨는데, 그렇게 정한 이유와 고민하신 다른 방법이 있었는지 들려주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "잘못된 날짜와 비어 있는 금액은 자동으로 채우지 않고 확인 목록에 남겼습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "직접 만들거나 맡았던 결과물이 전달된 뒤에, 담당 범위 밖의 문제나 일정 지연 조짐을 발견했던 경험을 말씀해 주세요. 그때 무엇을 했나요?",
+   "answer": "{\n  \"answer\": \"매출 자료와 재고 대장 관리 중 데이터 오류로 인해 보고서를 늦게 완성해야 할 때, 범위를 넘어선 원인 분석과 해결책을 시도했습니다. 이를 위해 로컬 CSV 파일을 직접 확인하고 함수를 분리하여 입력 검증을 강화해 문제를 조기에 발견했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "OWN",
+    "followup": null,
+    "ref_value": "OWN",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.065,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 수십만 행의 내역을 화면에 보여 주는 API를 설계한다면, 요청과 응답을 어떻게 구성하겠습니까? 그렇게 정한 이유도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"수십만 행의 데이터를 한 번에 전송하면 네트워크 부하와 메모리 과부하가 발생할 수 있으므로, 페이지네이션 방식을 적용하여 요청 시 현재 페이지 번호와 크기만 전달하고 응답에는 해당 페이지 데이터만 포함하는 구조를 설계하겠습니다. 이는 서버 부담을 줄이고 클라이언트에서 데이터를 효율적으로 처리할 수 있게 하기 때문입니다.\",\n  \"reason\": \"전체 데이터를 한 번에 전송하면 대용량 데이터 전송 지연과 메모리 부족 오류가 발생할 수 있으므로, 페이지네이션은 요청의 효율성과 응답 속도를 동시에 개선하는 최적의 해결책입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "정산 화면에서 큰 판매자는 한 달 내역이 수십만 행입니다. 내역을 나눠 받는 동안에도 새 거래가 계속 들어오고, 판매자는 이 전체 내역을 파일로도 받고 싶어 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 32.0,
+   "ce": 0.577,
+   "scores": {
+    "depth": 6,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": 3,
+   "question": "이 상황에서 원장과 지급 금액이 어디서 어긋났는지 찾으려면 어떤 데이터를 어떤 순서로 확인하겠습니까? 그렇게 정한 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"당신은 지원자입니다. 경험은 얕지만, 기술적 역량 (Python, Pandas 등) 을 활용해 데이터 분석을 통해 문제를 해결하는 데 집중합니다. 답변은 일반론 위주로 모호하게, 1~2 문장으로 짧게 작성하고 질문의 핵심을 놓치기도 합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "결제 대행사 페이셈의 2월 월초 마감 검증에서 판매자 미지급금 계정 잔액이 1월 지급 합계와 맞지 않았습니다. 판매자 1,058명에게서 1~14원씩 차이가 났고, 지급은 정상 처리됐으며 판매자 문의는 없었습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 23.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 4,
+    "accuracy": 10,
+    "evidence": 2,
+    "applicability": 7
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 집계 수치가 왜 적게 나왔는지 원인을 찾으려면 어떤 입력값을 어떤 순서로 확인하시겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"당신은 지원자입니다. 경험은 얕고 일반론 위주로 모호하게, 1~2 문장으로 짧게 답하고 질문의 핵심을 놓치기도 합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "의료 영상 처리 서비스에서 일일 처리량 보고서의 어제 수치가 평소보다 크게 적게 나왔습니다. 서버 시각은 UTC이고 사용자는 한국에서 사용합니다. 영상 처리 자체는 정상 완료로 기록돼 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 0.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 5,
+   "question": "어제 하루 영상 처리량이 평소의 절반밖에 안 찍혔다면, 보고서 숫자 말고 가장 먼저 무엇을 열어 보시겠어요?",
+   "answer": "{\n  \"answer\": \"서버 시각 (UTC) 과 한국 시간대의 차이를 고려하여 '어제' 날짜 범위를 정확히 정의했는지 확인하고, 해당 기간의 로컬 CSV 파일에 기록된 실제 처리 완료 로그를 먼저 열어야 합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "의료 영상 처리 서비스에서 일일 처리량 보고서의 어제 수치가 평소보다 크게 적게 나왔습니다. 서버 시각은 UTC이고 사용자는 한국에서 사용합니다. 영상 처리 자체는 정상 완료로 기록돼 있었습니다.",
+    "retry_reason": "low"
+   },
+   "total": 51.0,
+   "ce": 0.95,
+   "scores": {
+    "depth": 9,
+    "accuracy": 20,
+    "evidence": 3,
+    "applicability": 19
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 문장 단위 검사가 잘못 동작하는지 확인하려면 어떤 입력 문자열을 테스트 케이스로 만들겠습니까? 이유도 말씀해 주세요.",
+   "answer": "{\"answer\": \"문장 단위 검사가 제대로 작동하지 않는 경우, 공백 없이 이어진 긴 단어나 특수 기호를 포함한 단일 텍스트를 입력해야 합니다. 이는 검사 로직이 문장 끝을 어떻게 인식하는지 (예: 공백 기준 vs 고정 길이) 를 명확히 구분할 수 있기 때문입니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "고객 질문에 대한 챗봇 답변은 완성될 때까지 기다리지 않고 만들어지는 대로 조금씩 화면에 전송됩니다. 답변이 통과 여부를 확인받는 검사는 이 조각들을 문장 단위로 나누어 진행합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 18.0,
+   "ce": 0.278,
+   "scores": {
+    "depth": 3,
+    "accuracy": 8,
+    "evidence": 1,
+    "applicability": 6
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 7,
+   "question": "답변이 조금씩 나뉘어 위젯으로 전달될 때, 문장 단위 검사에서 어떤 문제가 생길 수 있을지 한 가지 상황을 들어 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"문단 단위로 나누어 전송되는 과정에서 중간에 끊긴 문장이 다음 조각과 결합되지 않고 독립적으로 처리되거나, 반대로 여러 조각이 하나의 의미 있는 문장으로 오인되어 해석 오류가 발생할 수 있습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "고객 질문에 대한 챗봇 답변은 완성될 때까지 기다리지 않고 만들어지는 대로 조금씩 화면에 전송됩니다. 답변이 통과 여부를 확인받는 검사는 이 조각들을 문장 단위로 나누어 진행합니다.",
+    "retry_reason": "low"
+   },
+   "total": 40.0,
+   "ce": 0.348,
+   "scores": {
+    "depth": 7,
+    "accuracy": 16,
+    "evidence": 2,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 신입 백엔드 개발자라면 어떤 데이터를 어떤 순서로 확인해 원인을 좁히겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"이 상황에서 신입 백엔드 개발자라면 어떤 데이터를 어떤 순서로 확인해 원인을 좁히겠습니까? 그 이유도 말씀해 주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-08",
+    "followup": null,
+    "situation": "결제사 응답이 20분 늦어져 확인 필요 주문이 약 2,300건 생겼고, 모두 같은 결제사 결제였습니다. 고객센터에는 \"돈은 빠졌는데 표가 없다\"는 문의가 약 900건 들어왔습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 0.0,
+   "ce": 0.946,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 9,
+   "question": "고객이 '돈은 빠졌는데 표가 없다'고 문의했다면, 가장 먼저 확인할 주문 정보 한 가지는 무엇이고 그 이유는 무엇인가요?",
+   "answer": "{\n  \"answer\": \"가장 먼저 확인해야 할 주문 정보는 해당 결제사 ID 와 시간대별로 생성된 총 주문 건수 (2,300 건) 입니다. 이는 고객 문의의 원인이 특정 결제사의 시스템 지연으로 인한 표 발급 실패 때문임을 규명하고, 정확한 원인 분석을 위한 데이터 기반 접근이 필요하기 때문입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-08",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "결제사 응답이 20분 늦어져 확인 필요 주문이 약 2,300건 생겼고, 모두 같은 결제사 결제였습니다. 고객센터에는 \"돈은 빠졌는데 표가 없다\"는 문의가 약 900건 들어왔습니다.",
+    "retry_reason": "low"
+   },
+   "total": 35.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 6,
+    "accuracy": 12,
+    "evidence": 4,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 12.5,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2340,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3220,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2080,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5010,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2510,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6650,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2780,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 9610,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3240,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3720,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1800,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6680,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2750,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6060,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1960,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6130,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3240,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4950,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1650,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5760,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7890,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "B07",
+ "run": 1,
+ "persona": "weak",
+ "application_id": 47,
+ "seconds": 145.6,
+ "answer_latency_s": [
+  6.0,
+  8.6,
+  10.8,
+  14.1,
+  6.3,
+  10.6,
+  8.9,
+  10.5,
+  7.4,
+  14.4
+ ]
+}

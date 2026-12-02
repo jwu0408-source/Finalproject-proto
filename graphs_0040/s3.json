@@ -1,0 +1,35 @@
+{
+ "nodes": [
+  "__end__",
+  "__start__",
+  "checks",
+  "judge_report",
+  "load"
+ ],
+ "edges": [
+  {
+   "from": "__start__",
+   "to": "load",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "checks",
+   "to": "judge_report",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "load",
+   "to": "checks",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "judge_report",
+   "to": "__end__",
+   "conditional": false,
+   "label": null
+  }
+ ]
+}

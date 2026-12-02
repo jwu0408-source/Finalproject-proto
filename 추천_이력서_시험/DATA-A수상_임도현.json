@@ -1,0 +1,94 @@
+{
+  "candidate_code": "REC_DATA_A",
+  "posting_code": "JP-DATA-01",
+  "as_of": "2026-11-15",
+  "form_version": "v0.3",
+  "file_name": "REC_DATA_A.pdf",
+  "file_sha256": "5245435f444154415f415245435f444154415f415245435f444154415f415245",
+  "headline": "SQL로 정산 데이터를 집계하고 형식이 다른 파일을 정리해 원본과 대조해 온 데이터 분석가입니다.",
+  "pii": {
+    "name": "임도현",
+    "gender": "남",
+    "birth_date": "1997-02-11",
+    "phone": "010-0000-9000",
+    "email": "rec_data_a@example.com",
+    "address": "서울특별시 (가상 주소)",
+    "github_url": "https://github.com/example"
+  },
+  "educations": [
+    {
+      "start_ym": "2016-03-01",
+      "end_ym": "2022-02-01",
+      "school": "한결대학교",
+      "major": "통계학과",
+      "gpa": 3.6,
+      "gpa_scale": 4.5,
+      "status": "졸업"
+    }
+  ],
+  "awards": [
+    {
+      "award_ym": "2025-08-01",
+      "name": "데이터 분석 공모전 입상",
+      "issuer": "한결데이터진흥원",
+      "description": "정산 데이터의 정제와 집계 설계를 본인이 맡아 형식이 다른 파일을 하나로 합치고 원본과 대조함"
+    }
+  ],
+  "careers": [
+    {
+      "company": "다온페이",
+      "role": "데이터 분석",
+      "start_ym": "2022-03-01",
+      "end_ym": "2026-02-01",
+      "months": 48,
+      "total_text": "총 4년",
+      "summary_line": "PostgreSQL 정산 집계, 파일 정리 자동화, 중복 이벤트 제거와 원본 대조",
+      "duty_detail": "PostgreSQL에서 SQL로 일·월 정산을 집계했고, 가맹점마다 형식이 다른 CSV·엑셀 파일을 하나의 표로 정리하는 Python 스크립트를 만들었습니다. 이벤트 ID로 같은 이벤트가 두 번 집계되지 않게 중복을 제거하고, 집계 결과를 원본 거래 건수·금액과 대조하는 검증 쿼리를 매 배치마다 실행했습니다.",
+      "is_relevant": true
+    }
+  ],
+  "certs": [],
+  "trainings": [],
+  "skills": [
+    {
+      "field_raw": "데이터",
+      "skill_text_raw": "SQL, PostgreSQL",
+      "description": "정산 집계·윈도 함수·중복 제거 쿼리 작성",
+      "is_empty": false
+    },
+    {
+      "field_raw": "데이터 정리",
+      "skill_text_raw": "Python, Pandas",
+      "description": "형식이 다른 CSV·엑셀 파일 정리",
+      "is_empty": false
+    },
+    {
+      "field_raw": "검증",
+      "skill_text_raw": "dbt, pytest",
+      "description": "집계 결과 대조 검증 자동화",
+      "is_empty": false
+    }
+  ],
+  "projects": [
+    {
+      "title": "정산 집계 검증 배치",
+      "topic": "정산 집계 자동화와 원본 대조",
+      "url": "https://example.com/p",
+      "start_date": "2024-03-01",
+      "end_date": "2024-09-30",
+      "team_size": 3,
+      "motivation": "수작업 집계의 중복과 누락을 줄이는 프로젝트입니다.",
+      "env_raw": "PostgreSQL, Python, Pandas, pytest",
+      "role": "집계 SQL과 검증 쿼리 담당.",
+      "process_result": "이벤트 ID 기준으로 같은 이벤트가 두 번 집계되지 않게 고유 키와 중복 제거 쿼리를 적용했습니다. 집계 결과를 원본 거래와 건수·금액 기준으로 대조해 불일치 17건을 찾아 원인을 고쳤습니다. 이후 6개월 동안 정산 정정 요청이 월 12건에서 2건으로 줄었습니다.",
+      "reflection": "집계 결과는 반드시 원본과 대조해야 신뢰할 수 있음을 배웠습니다."
+    }
+  ],
+  "essays": {
+    "지원동기": "숫자가 정확해야 사람들이 안심하고 쓰는 정산 데이터에 관심이 있습니다. 4년간 SQL로 정산을 집계하고 파일을 정리하며 중복과 누락을 줄여 왔고, 그 경험을 정산 데이터 정리 업무에 쓰고 싶어 지원했습니다.",
+    "기술수행경험": "가맹점 파일이 재전송되면 같은 이벤트가 두 번 집계되는 문제가 있었습니다. 이벤트 ID에 고유 제약을 두고 중복 제거 쿼리를 만들었으며, 집계 결과를 원본 건수·금액과 대조하는 검증을 배치마다 실행하게 했습니다. 적용 뒤 중복 집계가 사라졌습니다.",
+    "입사후포부": "먼저 정산 데이터의 흐름과 기준을 익히고, 집계와 원본 대조를 자동화해 정정 요청을 줄이겠습니다. 검증 결과와 근거를 팀에 공유하겠습니다.",
+    "성격장단점": "장점은 숫자를 끝까지 대조하는 꼼꼼함입니다. 단점은 확인이 길어지는 점이라, 대조 기준을 문서로 정해 시간을 줄였습니다."
+  },
+  "warnings": []
+}

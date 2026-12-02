@@ -1,0 +1,130 @@
+{
+ "i": 8,
+ "application_id": 100,
+ "assigned": {
+  "1": [
+   "m1-window",
+   1
+  ],
+  "2": [
+   "m2",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1-window",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 87,
+   "total": 100,
+   "cnt": {
+    "AC": 87,
+    "WA": 13,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 21,
+   "total": 100,
+   "cnt": {
+    "AC": 21,
+    "WA": 79,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 103.0,
+ "q3": {
+  "problem_id": "llm-100",
+  "origin": "ai_live",
+  "grade": "L3",
+  "reason": "허용표에서 선택 (문서·약점 단서 없음)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 1,
+ "verify": [
+  {
+   "status": "done",
+   "detail": "1회차 통과"
+  }
+ ],
+ "critic_runs": 1,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.hyde",
+   "provider": "claude",
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "step": "S1.critic",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [
+  "critic",
+  "no_company_context"
+ ],
+ "level": "L3",
+ "q3_type": "dp",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 54.0 → 골드 4",
+   "at": 1794492615.0995238
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794492624.1358552
+  },
+  {
+   "step": "S1.hyde",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794492630.0125139
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 실행 (유형이 하나도 안 겹침 → critic)",
+   "at": 1794492630.8520753
+  },
+  {
+   "step": "S1.critic",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794492636.901508
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794492708.432241
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "1회차 통과",
+   "at": 1794492717.9402087
+  }
+ ]
+}

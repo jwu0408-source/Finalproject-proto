@@ -1,0 +1,134 @@
+{
+ "T01": {
+  "runs": 3,
+  "path_exact_match": 0.0,
+  "path_position_match": 0.5,
+  "kind_position_match": 0.633,
+  "tech_score": [
+   15.8,
+   43.8,
+   20.3
+  ],
+  "tech_score_spread": 28.0,
+  "turns": [
+   10,
+   10,
+   10
+  ],
+  "llm_calls_per_interview": [
+   21,
+   26,
+   21
+  ],
+  "answer_latency_p50_s": 12.2,
+  "answer_latency_p95_s": 31.1,
+  "interview_seconds": [
+   397.2,
+   437.4,
+   395.9
+  ],
+  "retries": [
+   2,
+   0,
+   2
+  ],
+  "fallbacks": [
+   0,
+   0,
+   0
+  ],
+  "leak_rows": [
+   0,
+   0,
+   0
+  ]
+ },
+ "T02": {
+  "runs": 3,
+  "path_exact_match": 0.0,
+  "path_position_match": 0.5,
+  "kind_position_match": 0.533,
+  "tech_score": [
+   47.9,
+   59.6,
+   43.3
+  ],
+  "tech_score_spread": 16.3,
+  "turns": [
+   10,
+   10,
+   10
+  ],
+  "llm_calls_per_interview": [
+   25,
+   27,
+   25
+  ],
+  "answer_latency_p50_s": 29.8,
+  "answer_latency_p95_s": 38.0,
+  "interview_seconds": [
+   285.7,
+   296.3,
+   302.2
+  ],
+  "retries": [
+   0,
+   0,
+   0
+  ],
+  "fallbacks": [
+   0,
+   0,
+   0
+  ],
+  "leak_rows": [
+   0,
+   0,
+   0
+  ]
+ },
+ "B07": {
+  "runs": 3,
+  "path_exact_match": 0.333,
+  "path_position_match": 0.867,
+  "kind_position_match": 0.867,
+  "tech_score": [
+   8.2,
+   12.6,
+   11.1
+  ],
+  "tech_score_spread": 4.4,
+  "turns": [
+   10,
+   10,
+   10
+  ],
+  "llm_calls_per_interview": [
+   21,
+   21,
+   21
+  ],
+  "answer_latency_p50_s": 9.4,
+  "answer_latency_p95_s": 14.1,
+  "interview_seconds": [
+   153.5,
+   148.5,
+   159.9
+  ],
+  "retries": [
+   3,
+   3,
+   3
+  ],
+  "fallbacks": [
+   0,
+   0,
+   0
+  ],
+  "leak_rows": [
+   0,
+   0,
+   0
+  ]
+ }
+}

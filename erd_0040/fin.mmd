@@ -1,0 +1,153 @@
+erDiagram
+  affect_axis {
+    text key PK
+    more other_columns_4
+  }
+  affect_note {
+    bigint note_id PK
+    bigint session_id FK
+    smallint item FK
+    more other_columns_4
+  }
+  final_report {
+    bigint report_id PK
+    bigint application_id FK
+    bigint interview_session_id FK
+    text corpus_version FK
+    more other_columns_14
+  }
+  final_report_llm_call {
+    bigint call_id PK
+    bigint application_id FK
+    more other_columns_12
+  }
+  final_report_ref {
+    bigint report_id PK
+    text section PK
+    smallint ord PK
+    smallint n PK
+    more other_columns_4
+  }
+  interview_affect {
+    bigint session_id PK
+    smallint item PK
+    more other_columns_7
+  }
+  interview_affect_pad {
+    bigint session_id PK
+    smallint item PK
+    more other_columns_3
+  }
+  interview_affect_run {
+    bigint session_id PK
+    text pad_map_version FK
+    text trait_formula_version FK
+    more other_columns_13
+  }
+  interview_affect_trait {
+    bigint session_id PK
+    smallint item PK
+    text trait PK
+    more other_columns_1
+  }
+  interview_affect_value {
+    bigint session_id PK
+    smallint item PK
+    text modality PK
+    text axis PK
+    more other_columns_1
+  }
+  llm_ranking {
+    text posting_code PK
+    integer version PK
+    bigint application_id PK
+    more other_columns_2
+  }
+  llm_ranking_run {
+    text posting_code PK
+    integer version PK
+    bigint application_id FK
+    more other_columns_4
+  }
+  pad_map {
+    text version PK
+    text emotion PK
+    more other_columns_3
+  }
+  pad_map_version {
+    text version PK
+    more other_columns_3
+  }
+  rank_comparison {
+    bigint comparison_id PK
+    text posting_code FK
+    bigint app_a FK
+    bigint app_b FK
+    more other_columns_11
+  }
+  trait_formula_version {
+    text version PK
+    more other_columns_2
+  }
+  applications {
+    bigint application_id PK
+    bigint candidate_id FK
+    text posting_code FK
+    more other_columns_4
+  }
+  corpus_versions {
+    text corpus_version PK
+    more other_columns_4
+  }
+  final_decisions {
+    bigint decision_id PK
+    bigint application_id FK
+    bigint interview_session_id FK
+    bigint coding_session_id FK
+    bigint report_id FK
+    more other_columns_7
+  }
+  interview_session {
+    bigint session_id PK
+    bigint application_id FK
+    text corpus_version FK
+    more other_columns_12
+  }
+  interview_turn {
+    bigint session_id PK
+    smallint item PK
+    smallint retry_of FK
+    smallint supp_of FK
+    more other_columns_22
+  }
+  job_postings {
+    text posting_code PK
+    text job_family FK
+    more other_columns_22
+  }
+  interview_session ||--o{ affect_note : "session_id"
+  interview_affect ||--o{ affect_note : "session_id,item"
+  applications ||--o{ final_report : "application_id"
+  corpus_versions ||--o{ final_report : "corpus_version"
+  interview_session ||--o{ final_report : "interview_session_id"
+  applications ||--o{ final_report_llm_call : "application_id"
+  final_report ||--o{ final_report_ref : "report_id"
+  interview_turn ||--o{ interview_affect : "session_id,item"
+  interview_affect ||--o{ interview_affect_pad : "session_id,item"
+  pad_map_version ||--o{ interview_affect_run : "pad_map_version"
+  interview_session ||--o{ interview_affect_run : "session_id"
+  trait_formula_version ||--o{ interview_affect_run : "trait_formula_version"
+  interview_affect ||--o{ interview_affect_trait : "session_id,item"
+  affect_axis ||--o{ interview_affect_trait : "trait"
+  affect_axis ||--o{ interview_affect_value : "axis"
+  interview_affect ||--o{ interview_affect_value : "session_id,item"
+  applications ||--o{ llm_ranking : "application_id"
+  llm_ranking_run ||--o{ llm_ranking : "posting_code,version"
+  applications ||--o{ llm_ranking_run : "application_id"
+  job_postings ||--o{ llm_ranking_run : "posting_code"
+  affect_axis ||--o{ pad_map : "emotion"
+  pad_map_version ||--o{ pad_map : "version"
+  applications ||--o{ rank_comparison : "app_a"
+  applications ||--o{ rank_comparison : "app_b"
+  job_postings ||--o{ rank_comparison : "posting_code"
+  final_report ||--o{ final_decisions : "report_id"

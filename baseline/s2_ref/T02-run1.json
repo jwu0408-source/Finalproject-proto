@@ -1,0 +1,573 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "준비 작업을 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 적으셨는데, 이렇게 나누게 된 과정과 본인이 맡은 부분을 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<thinking>\\n\\nThe user wants me to answer an interview question based on the provided candidate profile and reference knowledge.\\n\\n**Candidate Profile:**\\n- **Background:** Ingredient ordering, hygiene inspection, cooking schedule management, new employee training.\\n- **Skills:** Korean cuisine, large-scale cooking, quality control (inspection), ordering, inventory ledger, hygiene check sheets, basic Excel, work flow charts, root cause analysis, on-site sharing.\\n\\n**Reference Knowledge (to be naturally integrated):**\\n1.  Date ranges stored in Korean time zone; execution only after the range is closed (waiting if not closed).\\n2.  If video processing count is 0 or less than 50% of previous week's average, add \\\"Check Required\\\" to report and notify responsible person.\\n3.  Added time zones as items when defining indicator definitions.\\n4.  Changed execution time for aggregation tasks; required data team review.\\n5.  Verification: Tested if execution happens before range closes or on empty ranges; this became a daily quality check item (TST-MED-04).\\n\\n**Interview Question:**\\n\\\"You divided preparation work into inspection, cleaning, heating, and serving, and recorded the responsible person and confirmation time in a table. Please explain the process of making this division and your role in it.\\\"\\n\\n**Constraints:**\\n- Answer as 3~4 sentences.\\n- Do not cite documents.\\n- Do not make up numbers.\\n- Write only the answer text (no meta-talk).\\n- Tone: Natural, like the candidate experienced it directly.\\n\\n**Plan:**\\n1.  Start by explaining the motivation for the division (efficiency/quality control).\\n2.  Integrate the specific logic about date ranges and \\\"Check Required\\\" conditions naturally into the process description or verification aspect.\\n3.  Mention the role in defining indicators/time zones and the verification/testing process that became a standard check.\\n4.  Keep it concise (3-4 sentences).\\n\\n**Drafting:**\\nI divided the preparation workflow into inspection, cleaning, heating, and serving to ensure each step had clear accountability and timely confirmation from my supervisor. To prevent errors in data aggregation, I implemented a logic where tasks only execute after date ranges are closed in the Korean time zone, and I added specific time zones",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "준비 작업을 식재료 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.646,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "조리원 등 함께 일한 분들과 업무 방식을 두고 의견이 갈렸던 경험을 말씀해 주세요. 그때 어떻게 정리했고, 결정 이후에는 어떻게 하셨나요?",
+   "answer": "{\"content\": \"대량 조리 시 위생 점검표와 발주 기준에 대해 동료들과 의견이 갈린 적이 있습니다. 판독의가 직접 고치는 방식은 비용이 커서 자동화된 라벨 시스템으로 전환한 후, 버전이 자주 바뀌고 의견이 갈리는 경우가 생겼습니다. 저는 작업 순서표를 공유하고 Excel 로 재고 대장을 관리하며 구체적인 근거를 제시했습니다. 최종 결정 후에도 현장 상황을 실시간으로 공유하여 업무 효율을 높였습니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "COL",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.896,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "조리 현장에서 기록을 모아 문제를 파악하셨던 경험을 바탕으로, 이 상황에서 어떤 기록을 확인해 원인을 좁히겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "설비 센서 이상을 탐지해 정비 담당자에게 알리는 시스템이 있습니다. 설비 하나에서 같은 원인으로 짧은 시간에 알림이 수십 건씩 발생했고, 담당자들이 알림을 읽지 않게 되었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 0.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": 3,
+   "question": "이 상황에서 잔여량 계산 기능을 만든다면 어떤 입력을 어떻게 처리할지, 현장에서 기록을 정리하던 경험에 비추어 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": true,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "배식 기록 시스템에서 하루 식수와 메뉴별 사용량을 입력받아 잔여량을 계산합니다. 현장에서 식수 0, 사용량이 식수보다 큰 값, 빈 칸, 음수 같은 이상한 값이 자주 입력됩니다.",
+    "type_pick": null,
+    "qtype_main": "experience",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 0.0,
+   "ce": 0.002,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 서버가 받은 배터리 값 중 어떤 입력들을 경계값이나 예외로 보고 테스트하겠습니까? 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "공연 입장 게이트의 한 단말이 배터리 낮음 경보 없이 꺼져 게이트 1곳이 중단됐습니다. 단말은 배터리 값을 서버로 보내고, 서버는 값이 낮으면 경보를 내는 구조입니다. 단말 종류마다 값 표기가 달랐을 수 있습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 0.0,
+   "ce": 0.001,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 5,
+   "question": "단말이 배터리를 숫자로 서버에 보냅니다. 값이 120이나 -5처럼 들어오면, 서버는 첫 단계로 무엇을 어떻게 처리해야 할까요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "공연 입장 게이트의 한 단말이 배터리 낮음 경보 없이 꺼져 게이트 1곳이 중단됐습니다. 단말은 배터리 값을 서버로 보내고, 서버는 값이 낮으면 경보를 내는 구조입니다. 단말 종류마다 값 표기가 달랐을 수 있습니다.",
+    "retry_reason": "low"
+   },
+   "total": 0.0,
+   "ce": 0.001,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 판매자별 지급액을 합산하는 코드를 짠다면, 금액 변수의 자료형과 합산 방식을 어떻게 정하겠습니까? 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n이제부터는 [ROLE]로 답변해야 합니다.\\n[ROLE]: \\n<|im_end|>\\n\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "페이셈은 결제 승인 후 거래마다 원장에 금액을 기록하고, 정산 배치가 판매자별 거래 금액을 합산해 지급액을 계산합니다. 금액은 원 단위 정수이며 하루 거래가 수백만 건까지 늘 수 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 0.0,
+   "ce": 0.001,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 7,
+   "question": "판매자에게 1,000원 결제 금액에서 수수료 3.3%를 떼고 지급한다면, 그 금액을 코드에서 어떤 자료형으로 담을지 먼저 말씀해 주시겠어요?",
+   "answer": "{\"content\": \"페이셈의 정산 화면은 판매자가 '이번에 얼마가 들어오나요?'라고 가장 많이 묻는 질문을 위해, 지급 예정 금액을 카드 형태로 가장 크게 표시하고 계산 기간을 함께 보여줍니다. 원장에 기록되는 거래 금액은 하루 수백만 건까지 발생할 수 있으므로, 수수료 3.3%를 뺀 정산 금액도 반드시 원 단위 정수 자료형으로 저장해야 합니다. 이 방식은 소수점 이하의 미분배 금액이 생기는 문제를 방지하고, 판매자에게 정확한 지급액을 계산할 수 있게 해줍니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "페이셈은 결제 승인 후 거래마다 원장에 금액을 기록하고, 정산 배치가 판매자별 거래 금액을 합산해 지급액을 계산합니다. 금액은 원 단위 정수이며 하루 거래가 수백만 건까지 늘 수 있습니다.",
+    "retry_reason": "low"
+   },
+   "total": 32.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 5,
+    "accuracy": 13,
+    "evidence": 2,
+    "applicability": 12
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 집계가 하루치 빠진 원인을 찾으려면 어떤 로그나 데이터를 어떤 순서로 확인하겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "{\n  \"role\": \"interview_response\",\n  \"content\": \"먼저 서버 로그와 DB 에 남아있는 영상 처리 기록을 확인하여 실제 처리된 총량을 재계산하고, 보고서에 반영된 수치를 비교합니다. 그다음 데이터 저장 시 날짜 포맷이 협정 세계시로 변환되어 한국 시각 새벽 2 시 작업이 이전 날의 데이터로 잘못 읽히지 않았는지, 빈 결과가 0 으로 처리되는 집계 로직이 정상 작동했는지를 검증합니다. 이 순서는 실제 발생한 작업량을 먼저 확인하고, 이를 바탕으로 보고서 생성 과정에서 발생할 수 있는 시간대 오차나 데이터 해석 오류를 단계적으로排查하기 때문입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "의료 영상 분석 서비스에서 하루 처리 영상 수를 집계해 매일 보고서를 냅니다. 어느 날 보고서의 일일 처리량이 실제보다 하루치만큼 적게 나왔고, 서버 로그와 DB에는 영상 처리 기록이 모두 남아 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 58.0,
+   "ce": 0.983,
+   "scores": {
+    "depth": 12,
+    "accuracy": 21,
+    "evidence": 4,
+    "applicability": 21
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 하루치 원본 기록으로 비행 시간을 계산한다면, 어떤 자료구조와 처리 순서로 구현하겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "드론은 위치·배터리·상태 값을 초당 10번 보냅니다. 데이터팀은 이 원본 기록으로 하루 단위 비행 시간 지표를 만드는데, 시험 비행과 수동 조종 구간은 제외해야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 0.0,
+   "ce": 0.003,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 5.3,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2090,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5460,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1850,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4620,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3180,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3960,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2640,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3440,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2860,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4580,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1970,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3890,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2830,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3880,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1980,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6120,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3020,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7930,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2990,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3820,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 11310,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T02",
+ "run": 1,
+ "persona": "medium",
+ "application_id": 39,
+ "seconds": 161.8,
+ "answer_latency_s": [
+  9.6,
+  9.0,
+  7.4,
+  8.1,
+  7.4,
+  8.5,
+  6.8,
+  11.2,
+  13.0,
+  15.9
+ ]
+}

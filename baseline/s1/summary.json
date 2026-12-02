@@ -1,0 +1,86 @@
+{
+ "runs": 10,
+ "first_attempt_verify_pass_rate": 0.9,
+ "verify_pass_per_attempt": 0.909,
+ "generate_attempts": [
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "fallback_to_pool_rate": 0.0,
+ "critic_runs_total": 1,
+ "critic_runs_by_run": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0
+ ],
+ "wait_seconds": [
+  123.0,
+  101.5,
+  460.9,
+  146.6,
+  153.4,
+  117.6,
+  169.4,
+  92.1,
+  454.3,
+  131.3
+ ],
+ "wait_p50_s": 138.9,
+ "wait_p95_s": 454.3,
+ "llm_calls_per_run": [
+  3,
+  3,
+  4,
+  3,
+  3,
+  3,
+  4,
+  3,
+  3,
+  3
+ ],
+ "llm_calls_by_model": {
+  "claude-sonnet-5-5": 11,
+  "claude-haiku-5-5": 10,
+  "claude-opus-5-5": 11
+ },
+ "grades": [
+  "L5",
+  "L5",
+  "L5",
+  "L5",
+  "L5",
+  "L5",
+  "L3",
+  "L5",
+  "L5",
+  "L5"
+ ],
+ "types": [
+  "bsearch",
+  "string",
+  "bsearch",
+  "shortest",
+  "string",
+  "string",
+  "bfsdfs",
+  "string",
+  "bsearch",
+  "bsearch"
+ ]
+}

@@ -1,0 +1,100 @@
+erDiagram
+  resume_evidence {
+    bigint evidence_id PK
+    bigint application_id FK
+    text query_kind FK
+    text chunk_id FK
+    text corpus_version FK
+    more other_columns_9
+  }
+  resume_similarity {
+    bigint application_id PK
+    text query_kind PK
+    bigint unit_id PK
+    text chunk_id PK
+    text corpus_version FK
+    more other_columns_8
+  }
+  screening_dept_matches {
+    bigint evaluation_id PK
+    bigint application_id FK
+    text dept PK
+    text source PK
+    more other_columns_4
+  }
+  screening_evaluations {
+    bigint evaluation_id PK
+    bigint application_id FK
+    text rubric_id FK
+    integer rubric_version FK
+    more other_columns_11
+  }
+  screening_filters {
+    bigint application_id PK
+    text rule PK
+    more other_columns_4
+  }
+  screening_labels {
+    bigint evaluation_id PK
+    text requirement_id PK
+    text chunk_id FK
+    text corpus_version FK
+    more other_columns_6
+  }
+  screening_similarity_opinions {
+    bigint evaluation_id PK
+    bigint application_id FK
+    text chunk_id PK
+    text item PK
+    text corpus_version FK
+    more other_columns_1
+  }
+  applications {
+    bigint application_id PK
+    bigint candidate_id FK
+    text posting_code FK
+    more other_columns_4
+  }
+  chunk_versions {
+    text corpus_version PK
+    text chunk_id PK
+    more other_columns_8
+  }
+  resume_text_units {
+    bigint unit_id PK
+    bigint application_id FK
+    more other_columns_11
+  }
+  retrieval_pairs {
+    text query_kind PK
+    more other_columns_12
+  }
+  rubrics {
+    text rubric_id PK
+    integer version PK
+    more other_columns_2
+  }
+  screening_decisions {
+    bigint decision_id PK
+    bigint application_id FK
+    bigint evaluation_id FK
+    more other_columns_4
+  }
+  applications ||--o{ resume_evidence : "application_id"
+  chunk_versions ||--o{ resume_evidence : "corpus_version,chunk_id"
+  retrieval_pairs ||--o{ resume_evidence : "query_kind"
+  applications ||--o{ resume_similarity : "application_id"
+  chunk_versions ||--o{ resume_similarity : "corpus_version,chunk_id"
+  retrieval_pairs ||--o{ resume_similarity : "query_kind"
+  resume_text_units ||--o{ resume_similarity : "unit_id"
+  applications ||--o{ screening_dept_matches : "application_id"
+  screening_evaluations ||--o{ screening_dept_matches : "evaluation_id"
+  applications ||--o{ screening_evaluations : "application_id"
+  rubrics ||--o{ screening_evaluations : "rubric_id,rubric_version"
+  applications ||--o{ screening_filters : "application_id"
+  chunk_versions ||--o{ screening_labels : "corpus_version,chunk_id"
+  screening_evaluations ||--o{ screening_labels : "evaluation_id"
+  applications ||--o{ screening_similarity_opinions : "application_id"
+  chunk_versions ||--o{ screening_similarity_opinions : "corpus_version,chunk_id"
+  screening_evaluations ||--o{ screening_similarity_opinions : "evaluation_id"
+  screening_evaluations ||--o{ screening_decisions : "evaluation_id"

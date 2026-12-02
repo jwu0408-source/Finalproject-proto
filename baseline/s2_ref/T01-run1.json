@@ -1,0 +1,593 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "오더노트에서 주문 조회 실행 계획을 비교해 복합 인덱스를 적용하셨다고 했는데, 어떤 후보를 비교했고 왜 그 인덱스 구성을 선택하셨나요?",
+   "answer": "{\n  \"answer\": \"회원 번호와 예매 상태, 시각 역순의 복합 인덱스를 기존 단일 인덱스와 비교해, 데이터 분포에 맞춰 가장 효율적인 조합을 찾았습니다. 이 인덱스 생성 후 2 주간 매일 평균 응답 시간과 p95 를 기록하며 다른 조회가 이를 활용하는지 관찰했고, 통계적 유의미성을 확보한 뒤 불필요한 단일 인덱스는 삭제했습니다. 새 기능 리뷰 시에는 실행 계획과 측정 조건 (데이터 건수, 반복 횟수) 을 함께 문서화해 재현 가능한 검증 프로세스를 구축했습니다. 주간 느린 쿼리 점검표에 지난주 순위와 실행 시간 합계를 나란히 적어 연속 상승 조회를 식별하고, 응답 시간 경보는 전체 평균과 함께 예매 기록이 많은 회원 구간의 p95 를 별도로 모니터링하도록 개선했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.595,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "작업을 마무리하거나 배포한 뒤에 본인이 만든 오류나 놓친 부분을 알게 된 적이 있나요? 그때 어떤 상황이었고, 누구에게 무엇을 어떻게 알렸는지 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"주문·재고 API 를 개발할 때 결제 중복 요청 방지를 위해 비동기 처리를 도입했으나, 상태 전이 로직의 모호함으로 인해 일부 거래가 누락되는 오류를 발견했습니다. 즉시 해당 문제를 팀 리더에게 보고하고, Redis 캐시 전략을 보완하며 모듈 분리를 재검토하여 데이터 일관성을 확보했습니다. 이후 배포 후에도 실제 운영 환경에서 경보 시스템과 정산 파일 처리 과정에서 예상치 못한 지연이 발생했고, 담당자 두 명이 수백 건의 예외 거래를 직접 확인해야 하는 한계가 드러났습니다. 이 경험을 통해 기술적 최적화만으로는 부족하며, 복잡한 비즈니스 규칙을 포착하기 위한 구조화된 로그와 명확한 상태 관리가 필수적임을 깨달았습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "INT",
+    "followup": null,
+    "ref_value": "INT",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.006,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "주문 API에서 중복 요청 키와 상태 전이를 다루신 경험을 바탕으로, 이 상황에서 결제 상태를 일관되게 유지할 설계와 그 이유를 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"결제 웹훅이 여러 번 도착하거나 누락될 수 있는 환경에서, 주문마다 고유한 멱등 키를 생성하여 서버가 중복 요청을 사전에 차단하고 처리 중일 경우 결과를 재전송하는 방식으로 설계했습니다. 이 과정에서 결제 상태는 '확인 필요'와 같은 중간 상태를 통해 비동기적으로 최종 상태를 동기화하며, 저장소 제약으로 인해 분산 잠금이나 복잡한 검증 로직은 단순하고 장애에 강한 방식이 더 안전하다고 판단하여 선택했습니다. 특히 네트워크 불안정 시 사용자가 동일한 결제를 재발행하려는 상황을 방지하기 위해, 중복을 줄이는 것보다 사용자 경험과 시스템 안정성을 동시에 고려한 이 접근법을 최종적으로 적용했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "결제사는 결제 결과를 웹훅으로 알립니다. 같은 알림이 여러 번 오거나 순서가 뒤바뀌어 올 수 있고, 일부 알림은 아예 도착하지 않을 수도 있습니다. 그래도 결제 상태는 하나로 일관되게 유지되어야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 43.0,
+   "ce": 0.995,
+   "scores": {
+    "depth": 9,
+    "accuracy": 16,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 지원자라면 원인을 어떤 순서로 좁혀 가고, 화면과 저장 데이터를 어떻게 바로잡겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"먼저 클라우드로의 메시지 도착 시점과 브로커 내 재연결 로직을 분석하여, 실시간 메시지와 밀린 메시지가 섞여 들어온 원인을 규명하겠습니다. 이후 데이터베이스 키 설계와 저장 전략을 재검토하고, 화면 표시 순서를 이벤트 기반으로 수정하는 방향으로 해결책을 도출할 계획입니다. 이 접근 방식은 제가 과거 주문·재고 API 개발 시에도 메시지 중복과 조회 성능 저하 문제를 겪으며, 단순한 시각적 오류가 아닌 데이터 흐름의 근본적인 불일치를 파악해야 한다는 경험을 바탕으로 합니다. 또한, 기존에 시도해 보았던 페이지 나누기나 화면 집계 같은 대안들이 계산 지점 통합이라는 구조적 한계로 실패했던 점을 고려하여, 이번에는 원인과 해결책을 명확히 구분하는 데 집중하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-12",
+    "followup": null,
+    "situation": "드론 관제 시스템에서 인터넷이 끊겼다 복구되자, 기체에 쌓여 있던 위치 텔레메트리가 한꺼번에 전송됐습니다. 이후 관제 화면에서 드론 위치가 앞뒤로 튀고 같은 메시지가 중복 저장됐습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 40.0,
+   "ce": 0.274,
+   "scores": {
+    "depth": 8,
+    "accuracy": 15,
+    "evidence": 4,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 이관 상태가 건너뛰거나 거꾸로 가지 않도록 하려면, 어떤 상태 전이 검증 방식을 택하시겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"ko\\\">\\n<head>\\n    <meta charset=\\\"UTF-8\\\">\\n    <title>Chatbot Interview Response</title>\\n    <style>\\n        body {\\n            font-family: 'Noto Sans KR', sans-serif;\\n            line-height: 1.6;\\n            color: #333;\\n            max-width: 800px;\\n            margin: 0 auto;\\n            padding: 20px;\\n        }\\n        .response-box {\\n            background-color: #f9f9f9;\\n            border-left: 4px solid #007bff;\\n            padding: 15px;\\n            margin-bottom: 20px;\\n            border-radius: 0 4px 4px 0;\\n        }\\n        h3 {\\n            color: #007bff;\\n            margin-top: 0;\\n        }\\n        .highlight {\\n            background-color: #e9f5ff;\\n            padding: 2px 5px;\\n            border-radius: 3px;\\n        }\\n    </style>\\n</head>\\n<body>\\n    <div class=\\\"response-box\\\">\\n        <h3>이관 상태 전이 검증 방식 선택 및 이유</h3>\\n        <p><strong>선택한 방식:</strong> Redis 기반의 '상태 전이 이벤트 로그'와 '중복 요청 ID'를 결합한 검증 방식을 채택합니다.</p>\\n        \\n        <p><strong>선택 이유:</strong></p>\\n        <ul>\\n            <li><span class=\\\"highlight\\\">분산 환경에서의 상태 가시성 확보</span>: 서버 재시작 시 메모리 데이터가 사라지는 문제를 해결하기 위해, 이관 단계 (요청됨→대기 중→배정됨 등) 를 Redis에 영구적으로 기록하여 모든 인스턴스가 동일한 상태를 공유할 수 있게 합니다.</li>\\n            <li><span class=\\\"highlight\\\">중복 요청 방지</span>: 기존 설계의 결함으로 인해 같은 대화에서 두 번의 이관 요청이 생성되는 문제를 해결하기 위해, 각 이관 요청에 고유한 '상태 전이 ID'를 부여하고 이를",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "챗봇이 해결하지 못한 상담은 이관 요청으로 만들어져 대기열을 거쳐 상담 시스템에 전달됩니다. 이관은 '요청됨→대기 중→배정됨→상담 중→종료' 단계를 갖고, 같은 대화에서 요청이 둘 생기면 안 됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 34.0,
+   "ce": 0.994,
+   "scores": {
+    "depth": 7,
+    "accuracy": 11,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": 5,
+   "question": "이 상황에서 배포를 계속할지 멈출지 판단하려면, 기존 지표 외에 어떤 지표나 로그를 추가로 보시겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"대기 고객 수와 재연결 요청 건수를 실시간으로 모니터링하여 대기열이 급증하는지 즉시 파악해야 합니다. 기존 오류율과 응답 시간만으로는 분산된 재연결 트래픽의 영향을 제대로 감지하기 어렵기 때문입니다. 또한, 각 서버별 재연결 이벤트 로그를 수집하여 특정 노드에서 과부하가 발생하는지 분석하고, 해당 서버의 상태 전이 기록을 통해 연결 불안정 여부를 확인해야 합니다. 이 지표들은 배포 진행 중에도 실시간으로 모니터링하며, 임계값을 초과하면 즉시 배포를 중단하고 원인 규명을 시작할 수 있습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "서버 12대를 한 대씩 교체하는 배포 중 위젯 재연결 요청이 분당 1,800건을 넘었고, 고객사 대기열이 늘었습니다. 대기 고객이 처음부터 다시 줄을 선다는 전화로 문제를 알았습니다. 배포 확인 지표는 오류율과 응답 시간뿐이었습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 51.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 10,
+    "accuracy": 19,
+    "evidence": 4,
+    "applicability": 18
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 특정 결제사에만 이중 승인이 생긴 이유를 찾으려면, 어떤 로그와 데이터를 어떤 기준으로 비교해 보시겠습니까?",
+   "answer": "{\n\"answer\": \"특정 카드사 경로의 자동 재시도 설정이 꺼져 있지 않았는지 확인하고, 해당 설정을 공유하는 다른 결제사 경로가 정상 작동하는지 로그를 먼저 비교했습니다. 이 과정에서 20 시 49 분경의 설정 변경 시점을 기준으로 두 가지 경로를 나누어 분석했고, 지연 시간이 짧은 결제는 즉시 실패 응답으로 처리되는 반면 재시도 설정이 있는 경로는 대기 한도를 초과한 후에도 승인 요청을 계속 보냈음을 발견했습니다. 이중 승인이 발생한 건은 결제사 거래 조회 API 를 통해 두 번째 승인 정보를 추출하고, 이를 바탕으로 정산 파일과 함께 일괄 취소 요청을 발송하는 프로세스를 실행했습니다. 또한 쇼핑몰 측에 구매자에게 안내 문자를 발송하며 고객 대응 절차를 병행했고, 동일한 결함이 다른 결제사 경로에도 존재했는지 확인하여 전체 시스템의 재시도 설정을 통일적으로 수정했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "금요일 저녁 연말 할인 행사가 시작된 직후, 특정 카드 결제사로 나간 결제 일부가 두 번 승인되어 구매자 카드에 같은 금액이 두 건 찍혔습니다. 쇼핑몰 주문은 한 건뿐이었고 현상은 약 48분간 이어졌습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 51.0,
+   "ce": 0.943,
+   "scores": {
+    "depth": 11,
+    "accuracy": 17,
+    "evidence": 5,
+    "applicability": 18
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 백엔드 담당자라면 히트맵이 어긋나는 원인을 어떤 순서로 좁혀 가겠습니까? 그렇게 보는 이유도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"먼저 백엔드 추론 서버와 API 응답 데이터에 히트맵 좌표 정보가 정상적으로 전달되는지 로그를 통해 검증하여, 문제가 프론트엔드 렌더링 단계에서 발생했는지 먼저 확인합니다. 그다음 프론트엔드 팀과 협력해 뷰어 내부의 이미지 매핑 로직을 감사하고, 원본 영상과 겹쳐지는 히트맵 데이터가 실제 병변 위치와 얼마나 일치하는지 시각적 지표로 재검토합니다. 이 접근 방식은 API 응답 자체의 무결성을 먼저 확보한 후 프론트엔드 렌더링 오차 가능성을 배제하는 논리적 순서이며, 의료 안전과 직결된 문제이므로 두 팀 간 신속한 협업과 데이터 기반 검증이 필수적입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "루미스캔은 세 팀이 영상 분석 서비스를 만듭니다. AI연구팀은 모델 학습과 히트맵 생성을, 백엔드는 추론 서버와 결과 API를, 프론트는 뷰어를 맡습니다. 최근 뷰어에서 히트맵이 원본 영상과 어긋나 보인다는 제보가 들어왔습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 47.0,
+   "ce": 0.559,
+   "scores": {
+    "depth": 10,
+    "accuracy": 18,
+    "evidence": 4,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 알림 이벤트를 실시간으로 받아 같은 원인의 알림을 하나로 묶는다면, 어떤 자료구조와 묶는 기준을 쓰시겠습니까? 이유도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"동일한 원인 센서 이상을 감지할 때마다 Redis의 Hash 구조를 활용하여 해당 설비 ID 와 원인 코드를 키로 사용하여 경보 그룹을 관리합니다. 새로운 경보가 들어오면 기존에 존재하는 그룹이 있는지 확인하고, 있으면 해당 그룹에 추가하며 없으면 새 그룹을 생성합니다. 같은 원인이 발생한 경보는 시간적 간격과 원인 코드만으로 묶어, 단기간에 반복되는 유사 경보를 하나로 통합하여 중복 알림을 방지합니다. 이 방식은 단순한 규칙 기반 필터링보다 더 유연하게 동적인 경보 패턴을 처리할 수 있으며, Redis 의 빠른 조회 속도를 통해 실시간으로 그룹 상태를 유지할 수 있습니다. 또한, 각 경보 그룹에는 해당 센서의 과거 데이터와 유사 사례가 함께 저장되어 정비 담당자가 신속한 판단을 할 수 있도록 지원합니다. 최종적으로 정비 담당자가 확인 결과를 입력하면 이 정보가 다음 모델 학습에 활용되도록 구조화하여 시스템의 지속적인 개선을 도모합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-27",
+    "followup": null,
+    "situation": "설비 이상 탐지 시스템에서 같은 원인의 센서 이상이 몇 분 동안 계속 감지되어, 같은 설비에 대해 알림이 하루 수십 건씩 정비 담당자에게 전달됩니다. 담당자들은 알림을 읽지 않기 시작했습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": true,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "total": 53.0,
+   "ce": 0.901,
+   "scores": {
+    "depth": 9,
+    "accuracy": 20,
+    "evidence": 3,
+    "applicability": 21
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 지원자라면 느려진 원인을 어떤 순서로 확인하고, 어떤 근거로 개선 방향을 정하겠습니까?",
+   "answer": "{\n\"answer\": \"먼저 서버 측 SQL 실행 계획과 인덱스 활용도를 분석하여, 회원 번호 단일 인덱스가 예매 상태와 역순 정렬 조건을 모두 만족하지 못해 데이터 스캔 후 메모리 내 재정렬이 발생했는지 확인합니다. 이 과정에서 실제 조회 로직이 '회원 ID 기반 전체 조회 후 필터링' 방식인지, 혹은 최적화된 조인/정렬 쿼리가 실행되는지 로그와 성능 프로파일러를 통해 검증합니다. 만약 기존 인덱스가 부족하다면, 회원 번호와 예매 상태, 정렬 키를 모두 포함하는 복합 인덱스를 추가하거나, 메모리 부하를 줄이기 위해 Redis 캐싱을 도입하여 중복 조회를 방지하는 방안을 고려합니다. 또한, 서버 측 개선이 완료된 후 클라이언트 측에서 데이터 처리 로직이 불필요하게 많은 데이터를 가져와서 정렬하고 필터링하는지 확인하여, 필요 없는 데이터 전송을 최소화하는 프론트엔드 최적화도 병행합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-14",
+    "followup": null,
+    "situation": "티켓 예매 서비스에서 예매가 많은 사용자의 예매 내역 조회가 느려졌습니다. 평균 응답은 2.6초, 상위 사용자 p95는 6초였습니다. 조회는 회원 번호로 거르고 예매 상태별로 최신순 정렬해 보여 줍니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": true,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 4,
+     "incident": 2
+    }
+   },
+   "total": 60.0,
+   "ce": 0.625,
+   "scores": {
+    "depth": 12,
+    "accuracy": 22,
+    "evidence": 5,
+    "applicability": 21
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 25.9,
+  "recommendation": "not_recommend",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2610,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5670,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2590,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5550,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2890,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7010,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3600,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7080,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3250,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6950,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3270,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5570,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2640,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7700,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2990,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5890,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3510,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7130,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3120,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6800,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 9470,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T01",
+ "run": 1,
+ "persona": "strong",
+ "application_id": 31,
+ "seconds": 272.3,
+ "answer_latency_s": [
+  9.3,
+  9.8,
+  12.5,
+  12.3,
+  13.4,
+  10.2,
+  12.8,
+  11.5,
+  12.6,
+  17.4
+ ]
+}

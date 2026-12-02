@@ -1,0 +1,705 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "오더노트에서 주문 저장과 재고 차감을 한 트랜잭션으로 묶고 재요청에는 기존 결과를 반환하셨는데, 이렇게 설계한 이유와 고민하셨던 다른 방법이 있었는지 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"결제 중복 요청이 발생했을 때 서버가 두 번의 주문을 생성하고 재고를 이중으로 차감하는 심각한 버그를 방지하기 위해, 주문 저장과 재고 차감을 하나의 트랜잭션으로 묶었습니다. 이 설계는 같은 주문이 여러 번 처리되어 데이터 일관성이 깨지는 것을 근본적으로 막아주며, 동시에 재요청 시 기존 결과를 반환하는 멱등성 구현을 가능하게 했습니다. 초기에는 단순한 ID 기반 중복 검출만 고려했으나, 실제 환경에서는 네트워크 불안정으로 인한 동시 요청과 결제사의 지연 응답이 복합적으로 작용할 수 있음을 깨달았습니다. 따라서 주문마다 고유한 멱등 키를 생성하여 테이블의 고유 제약 조건으로 적용하고, 상태 전이를 명확히 문서화하여 코드 리뷰 기준 삼는 방식을 선택했습니다. 또한 배포 전에는 같은 키로 50 번의 동시 요청을 보내는 테스트 케이스를 추가하여 시스템이 안정적으로 동작하는지 검증했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "주문 저장과 재고 차감을 하나의 트랜잭션으로 처리하고, 재요청에는 기존 결과를 반환했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.999,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "팀에서 함께 만든 결과물을 출시하기 직전, 본인이 놓친 오류나 위험해 보이는 점을 발견한 경험이 있나요? 그때 누구에게 무엇을 어떻게 말했는지 들려주세요.",
+   "answer": "이전 프로젝트에서 결제 연동 기능을 출시하기 이틀 전, 마지막 점검을 하다가 제가 작성한 환불 처리 로직에 예외 케이스가 빠져 있다는 것을 발견했습니다. 부분 환불 요청이 네트워크 타임아웃과 겹치면 같은 환불이 두 번 실행될 수 있는 구조였습니다. 테스트는 모두 통과한 상태였고 일정도 빠듯해서 조용히 고쳐 넣을 수도 있었지만, 코드 변경이 이미 끝난 QA 범위를 벗어나기 때문에 바로 팀 채널에 올리고 PM과 QA 담당자에게 따로 연락했습니다. 말씀드린 내용은 \"제가 짠 로직에서 중복 환불 가능성을 발견했고, 재현 조건은 이것이며, 수정에는 반나절, 재검증에는 하루 정도 필요해 보인다\"는 세 가지였습니다. 원인을 감추지 않고 제 실수라고 분명히 밝힌 이유는, 그래야 팀이 위험을 정확히 평가하고 출시 연기 여부를 판단할 수 있다고 생각했기 때문입니다. 결과적으로 출시를 하루 늦추고 멱등성 키를 도입해 수정했으며, QA가 해당 시나리오를 회귀 테스트에 추가했습니다. 다만 하루 지연에 대한 부담은 팀이 함께 졌고, 그 이후로는 외부 연동 기능을 만들 때 실패·재시도 시나리오를 개발 단계에서 먼저 점검하는 체크리스트를 쓰고 있지만, 그것만으로 모든 경우를 막을 수는 없어서 출시 후 모니터링과 롤백 계획을 함께 준비하는 쪽을 대안으로 병행하고 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "INT",
+    "followup": null,
+    "ref_value": "INT",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.213,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 서버 API로 주문을 처리하신 경험을 바탕으로, 결제 상태가 꼬이지 않게 하려면 무엇을 기준으로 어떻게 처리하시겠습니까?",
+   "answer": "결제 상태가 꼬이지 않으려면 웹훅 도착 순서나 횟수가 아니라, 우리 DB의 주문 상태 머신과 결제사가 부여한 고유 ID를 기준으로 삼아야 한다고 생각합니다. 이전 서비스에서 같은 결제 승인 알림이 두세 번 들어와 재고가 이중 차감되고 확인 메일이 중복 발송된 적이 있었는데, 그 뒤로 결제사의 이벤트 ID와 결제 키에 유니크 제약을 걸어 같은 이벤트는 한 번만 처리하게 만들었습니다. 상태 전이는 '대기 → 승인 → 취소'처럼 허용된 방향만 열어 두고, 갱신 시 현재 상태를 조건으로 거는 방식(UPDATE ... WHERE status = '대기')으로 처리했습니다. 그래서 취소 알림이 승인 알림보다 먼저 도착해도 이미 지나간 상태로 되돌아가지 않고, 순서가 뒤바뀐 이벤트는 무시하거나 보류 후 재검증하도록 했습니다. 알림 누락은 웹훅만 믿지 않고, 일정 시간 이상 대기 상태로 남은 주문을 배치로 모아 결제사 조회 API로 직접 상태를 확인하는 보정 작업으로 메웠습니다. 웹훅 본문도 그대로 신뢰하지 않고 서명을 검증한 뒤, 금액과 주문 번호가 우리 DB 기록과 일치하는지 대조해서 반영했습니다. 한계는 보정 배치의 주기만큼 상태 반영이 늦어질 수 있다는 점이고, 트래픽이 커지면 메시지 큐와 이벤트 소싱 방식으로 이벤트 이력을 남기는 쪽이 더 나은 대안이 될 수 있다고 봅니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "티켓 예매 서비스는 결제사의 웹훅으로 결제 결과를 받습니다. 같은 알림이 여러 번 오거나 순서가 바뀌어 도착할 수 있고, 일부 결제는 알림이 오지 않을 수도 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 79.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 19,
+    "accuracy": 26,
+    "evidence": 8,
+    "applicability": 26
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "방금 \"결제 상태가 꼬이지 않으려면 웹훅 도착 순서나 횟수가 아니라, 우리 DB의 주문…\"라고 하셨는데, 그렇게 판단한 근거와 그것을 확인할 방법은 무엇인가요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 풍부한 지원자입니다. 구체적인 사례와 선택한 이유, 한계나 대안까지 5~6문장으로 답하세요.\\n지원자 배경: 주문·재고 REST API 개발, PostgreSQL 조회 개선, 결제 중복 요청 방지 / 기술: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, 상태 전이, 모듈 분리, Redis, 비동기 작업, 구조화 로그\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n결제사는 결제 결과를 웹훅으로 알려 줍니다. 같은 알림이 여러 번 오거나 순서가 바뀌어 올 수 있어, 결제 번호와 상태 변경 순서를 기준으로 이미 처리한 알림은 무시합니다. 웹훅을 받지 못한 결제는 일정 시간 뒤 결제사에 직접 조회해 상태를 맞춥니다.\\n---\\n결제사는 승인, 취소, 매입 결과를 응답과 별도로 알림 (웹훅) 으로도 보내 줍니다. 알림은 늦게 오거나, 두 번 오거나, 순서가 바뀌어 올 수 있습니다. 예를 들어 취소 알림이 승인 알림보다 먼저 도착할 수 있습니다. 그래서 알림을 받으면 바로 상태를 덮어쓰지 않고, 거래별로 허용된 상태 변화 (승인 → 부분 취소 → 전체 취소) 만 받아들이는 상태 기계로 검사합니다. 이미 지난 상태로 되돌리는 알림은 기록만 남기고 무시하며, 아직 모르는 거래의 알림은 잠시 보관했다가 다시 처리합니다. 같은 알림을 두 번 받아도 결과가 같도록 알림 고유 번호로 중복을 거릅니다. 알림을 받았다는 응답은 처리 결과를 저장한 뒤에 보내, 저장 전에 서버가 죽어도 결제사가 알림을 다시 보내게 합니다.\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: (없음)\\n질문: 방금 \\\"결제 상태가 꼬이지 않으려면 웹훅 도착 순서나 횟수가 아니라, 우리 DB 의 주문…\\\"라고 하셨는데, 그렇게 판단한 근거와 그것을 확인할 방법은 무엇인가요?\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-11",
+    "repeat": {
+     "score": 0.071,
+     "prev_a": 0.071,
+     "prev_q": 0.0
+    },
+    "router": "concepts",
+    "analysis": "결제 웹훅의 중복 수신과 순서 역전(out-of-order)에 대응하기 위해, 서비스 DB의 주문 상태 머신과 PG사 이벤트 ID·결제 키를 기준으로 삼는 설계입니다. 이벤트 ID와 결제 키에 유니크 제약을 걸어 멱등성을 확보하고, 허용된 전이만 열어 둔 상태 머신에 조건부 UPDATE(낙관적 동시성 제어)를 적용해 상태 역행을 막았습니다. 웹훅 누락은 장기 대기 주문을 대상으로 한 배치 정합성 보정(reconciliation)과 PG 조회 API로 보완했고, 서명 검증과 금액·주문번호 대조로 무결성을 확보했습니다. 다만 중복 알림으로 재고 이중 차감이 발생한 원인 분석, 대안 간 비교와 선택 근거, 보정 배치 주기의 결정 기준, 개선 후 결과 수치는 제시되지 않았고, 부작용(메일 발송, 재고 차감)의 처리 방식도 구체적이지 않습니다.",
+    "concepts": [
+     "웹훅(Webhook)",
+     "멱등성(Idempotency)",
+     "유니크 제약(Unique Constraint)",
+     "주문 상태 머신(State Machine)"
+    ],
+    "followup": {
+     "premise": "중복 주문 발생 시 결제 응답 지연과 재요청 구분 기준 부재가 원인일 수 있습니다.",
+     "based_on": "이전 서비스에서 같은 결제 승인 알림이 두세 번 들어와 재고가 이중 차감되고 확인 메일이 중복 발송된 적이 있었는데, 그 뒤로 결제사의 이벤트 ID 와 결제 키에 유니크 제약을 걸어 같은 이벤트는 한 번만 처리하게 만들었습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-TKT-08#s9": 0.675,
+     "TST-TKT-02#s3": 0.661
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "TST-TKT-02#s3"
+    ],
+    "fusion_queries": [
+     "웹훅(Webhook)",
+     "멱등성(Idempotency)",
+     "유니크 제약(Unique Constraint)",
+     "주문 상태 머신(State Machine)"
+    ],
+    "gen_evidence_ids": [
+     "INC-TKT-08#s1",
+     "INC-TKT-08#s11",
+     "INC-TKT-08#s2",
+     "INC-TKT-08#s3",
+     "INC-TKT-08#s4",
+     "INC-TKT-08#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-TKT-08#s9",
+     "INC-TKT-08#s10",
+     "INC-TKT-08#s6",
+     "INC-TKT-08#s7",
+     "INC-TKT-08#s8",
+     "TST-TKT-02#s3",
+     "TST-TKT-02#s4"
+    ]
+   },
+   "total": 91.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 24,
+    "accuracy": 28,
+    "evidence": 10,
+    "applicability": 29
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "f2",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 2,
+   "retry_of": null,
+   "question": "결제 상태가 꼬이지 않으려면 웹훅 순서나 횟수가 아니라, DB 의 주문 처리 순서를 기준으로 판단하셨는데 근거와 확인 방법은 무엇인가요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 풍부한 지원자입니다. 구체적인 사례와 선택한 이유, 한계나 대안까지 5~6문장으로 답하세요.\\n지원자 배경: 주문·재고 REST API 개발, PostgreSQL 조회 개선, 결제 중복 요청 방지 / 기술: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, 상태 전이, 모듈 분리, Redis, 비동기 작업, 구조화 로그\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n결제사는 결제 결과를 웹훅으로 알려 줍니다. 같은 알림이 여러 번 오거나 순서가 바뀌어 올 수 있어, 결제 번호와 상태 변경 순서를 기준으로 이미 처리한 알림은 무시합니다. 웹훅을 받지 못한 결제는 일정 시간 뒤 결제사에 직접 조회해 상태를 맞춥니다.\\n---\\n같은 요청을 알아보는 기준을 어디까지 둘지는 여전히 판단이 필요합니다. 예를 들어 사용자가 한참 뒤 같은 표를 정말로 한 장 더 사려는 경우와, 늦게 도착한 재요청을 어떻게 구분할지 분명한 기준이 없습니다. 또 주문, 결제, 좌석 서비스가 서로 다른 순서로 응답을 받을 때 취소와 재시도가 엇갈리면 상태가 어긋날 수 있는데, 모든 엇갈림을 시험으로 덮기는 어렵습니다. 결제사가 보내는 결제 완료 알림이 여러 번 오거나 순서가 바뀌어 오는 경우도 이 장애 당시에는 따로 확인하지 못했습니다. 결제사가 늘어날수록 이런 경우의 수는 더 커지고, 결제사마다 알림 형식과 재전송 규칙도 달라 한 가지 시험으로 확인하기 어렵습니다.\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: (없음)\\n질문: 결제 상태가 꼬이지 않으려면 웹훅 순서나 횟수가 아니라, DB 의 주문 처리 순서를 기준으로 판단하셨는데 근거와 확인 방법은 무엇인가요?\"}",
+   "answer_status": "ok",
+   "min_tier": 1,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-11",
+    "repeat": {
+     "score": 0.101,
+     "prev_a": 0.063,
+     "prev_q": 0.038
+    },
+    "router": "concepts",
+    "analysis": "결제 상태 불일치 문제를 해결하기 위해 외부 알림 순서나 중복 횟수보다 내부 데이터베이스의 상태 전이 규칙을 기준으로 처리하는 방식을 제시했습니다. 이를 검증하기 위해 DB 내 주문 상태와 웹훅 로그를 비교 분석하는 방법을 언급했으나, 구체적인 상태 기계 정의나 시스템 아키텍처 선택에 따른 트레이드오프가 누락되었습니다.",
+    "concepts": [
+     "상태 전이",
+     "상태 기계 (State Machine)",
+     "웹훅 처리",
+     "결제 중복 방지"
+    ],
+    "followup": {
+     "premise": "지원자는 통신이 끊긴 동안에도 무효 표 통과를 막기 위해 단말에 미리 무효 표 목록을 분산 저장하는 방식을 고려하셨습니다.",
+     "based_on": "이미 지난 상태로 되돌리는 알림은 기록만 남기고 무시하며, 아직 모르는 거래의 알림은 잠시 보관했다가 다시 처리했습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": false,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-TKT-1#s6": 0.554,
+     "RES-TKT-07#s5": 0.55
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "PRJ-TKT-1#s6"
+    ],
+    "fusion_queries": [
+     "상태 전이",
+     "상태 기계 (State Machine)",
+     "웹훅 처리",
+     "결제 중복 방지"
+    ],
+    "gen_evidence_ids": [
+     "RES-TKT-07#s2",
+     "RES-TKT-07#s3",
+     "RES-TKT-07#s4",
+     "RES-TKT-07#s8",
+     "RES-TKT-07#s9"
+    ],
+    "eval_evidence_ids": [
+     "RES-TKT-07#s5",
+     "RES-TKT-07#s1",
+     "RES-TKT-07#s6",
+     "RES-TKT-07#s7",
+     "PRJ-TKT-1#s6",
+     "PRJ-TKT-1#s7",
+     "PRJ-TKT-1#s8",
+     "PRJ-TKT-1#s9"
+    ]
+   },
+   "total": 25.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 8,
+    "accuracy": 10,
+    "evidence": 2,
+    "applicability": 5
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떻게 좁혀 가시겠습니까? 그리고 이미 대기열에 들어간 중복 임무는 어떻게 처리하시겠습니까?",
+   "answer": "{\n  \"answer\": \"운영자가 응답 지연을 인지하고 버튼을 반복 누른 결과로, API 가 요청마다 고유 번호를 발급해 중복 임무를 생성했습니다. 로그 분석을 통해 두 건의 생성 요청 시점을 확인하고, 해당 임무 ID 를 기준으로 대기열에서 중복 항목을 식별합니다. 이미 실행 중인 중복 임무는 영상 고유 식별자로 묶어 가장 먼저 등록된 작업만 유지하고 나머지를 제거하는 임시 스크립트를 즉시 실행하여 처리 속도를 회복시킵니다. 이 과정에서 일시적인 대기열 소비 정지와 검증 시간의 필요성을 고려해, 삭제된 항목 목록을 저장해 두어 후속으로 정확성을 다시 확인합니다. 또한 판독실에는 AI 우선순위 지연 가능성을 알리고 응급 표시를 먼저 확인하도록 안내하여 운영 효율을 유지합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "situation": "스카이패스 운영 중 같은 경로의 비행 임무가 짧은 시간에 두 번 생성되어 대기열에서 중복 실행되었습니다. 사용자는 버튼을 한 번만 눌렀다고 하며, 로그에는 생성 요청이 두 건 남아 있었습니다.",
+    "type_pick": "incident_any_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 45.0,
+   "ce": 0.987,
+   "scores": {
+    "depth": 10,
+    "accuracy": 15,
+    "evidence": 4,
+    "applicability": 16
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 데이터 정합성을 다뤄 본 경험을 바탕으로, 구 요금 안내가 나온 원인을 어떻게 좁히고 어떤 순서로 대응하시겠습니까?",
+   "answer": "{\n  \"answer\": \"새 요금제 도입 후 구 요금이 노출된 현상은 문서 버전 관리와 검색 인덱싱 간의 상태 불일치로 추정됩니다. 먼저 PostgreSQL 로그를 통해 변경 시점과 인덱스 갱신 시간을 비교하고, FastAPI 를 활용해 해당 문서를 다시 조회하여 실제 저장된 데이터 상태를 확인합니다. 이 과정에서 '검색어 매칭 규칙'이 새 문서에도 적용되지 않아 구 버전이 검색되는지, 혹은 Redis 캐시에서 오래된 결과가 노출되었는지 여부를 분석하며 원인을 좁힙니다. 원인 규명 후는 SQL 을 통해 불일치 데이터를 정제하고, 인덱스 재빌드 및 Redis 캐시 무효화를 순차적으로 실행하여 데이터 정합성을 복원합니다. 이후 상태 전이 패턴을 적용해 '문서 버전 변경'과 '검색 결과 업데이트'를 명확한 모듈로 분리하고, 구조화된 로그로 각 단계의 성공 여부를 기록합니다. 마지막으로 이 경험을 바탕으로 향후 유사한 운영 자동화 스크립트를 작성하여, 담당자 변경 시에도 절차 갱신이 끊기지 않도록 표준 프로세스를 확립하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "챗봇 고객사가 요금제를 개편했습니다. 새 요금 문서는 다음 달 1일 시행인데, 갱신 직후 일부 고객에게 구 요금이 안내됐습니다. 같은 주제 문서가 둘 이상 검색되는 정황도 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 47.0,
+   "ce": 0.992,
+   "scores": {
+    "depth": 10,
+    "accuracy": 18,
+    "evidence": 4,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 이중 지급 원인을 어떻게 좁혀 가시겠습니까? 그리고 이미 두 번 나간 금액은 어떤 순서로 대응하시겠습니까?",
+   "answer": "{\n  \"answer\": \"가장 먼저 은행의 출금 내역을 조회하여 요청 고유 번호를 비교하고, 해당 건이 실제 이체된 것인지 확인하는 것을 최우선으로 합니다. 그다음 지급 명세와 상태 전이 로그를 교차 검증해 같은 판매자가 두 번 등록되었는지, 혹은 첫 실행의 성공 응답이 미전송 상태로 남아 재실행 시 중복 처리되었는지를 분석합니다. 이미 발생한 이중 지급 금액은 운영팀과 협력하여 구매자 회수 절차를 즉시 시작하고, 이후 Redis 캐시와 비동기 작업 로직을 점검해 같은 조건에서 중복 요청이 방지되도록 구조화 로그를 강화하는 대안을 마련하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-13",
+    "followup": null,
+    "situation": "페이셈의 야간 지급 배치가 은행 이체 요청을 보내던 중 응답이 끊겨 중단됐습니다. 운영팀이 같은 회차를 다시 실행했고, 다음 날 일부 판매자에게 정산금이 두 번 지급된 사실이 확인됐습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 40.0,
+   "ce": 0.878,
+   "scores": {
+    "depth": 9,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 응답 지연과 처리량 사이의 균형을 어떤 지표로 판단하고, 속도 개선 뒤 결과가 달라지지 않았는지 어떻게 검증하시겠습니까?",
+   "answer": "{\n  \"answer\": \"현재 영상 묶음 대기 시간과 모델 정밀도 설정을 '평균 응답 지연'과 '검증된 예측 오차율'이라는 두 가지 핵심 지표로 모니터링합니다. 먼저 실시간으로 응답 지연 분포를 분석하여 서비스 사용자의 경험적 만족도를 파악하고, 동시에 GPU 처리량 증가에 따른 정밀도 저하가 실제 데이터셋에서 통계적으로 유의미한지 확인합니다. 속도 개선 후 결과가 달라지지 않았음을 검증하기 위해, 기존 모델의 검증 세트와 새로운 설정을 적용한 결과를 비교하며, 특히 경계 영역이나 희귀 사례에서의 예측값 차이를 사람이 다시 검토하는 프로세스를 병행합니다. 또한 단말 간 시간 동기화 문제나 통신 지연과 같은 외부 변수가 결과에 미치는 영향을 배제하기 위해, 동일한 입력 영상군을 여러 번 반복 실행하여 일관된 성능 변화를 관찰합니다. 이 과정에서 발견된 한계는 데이터 양 부족이나 모델 복잡도 증가로 인한 검증 비용 상승이므로, 이를 보완하기 위해 샘플링 기반의 통계적 검정 방법을 도입하거나, 더 많은 역사적 데이터를 활용하는 대안을 고려합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "루미스캔 추론 서버는 여러 영상을 묶어 GPU에 넣어 처리합니다. 묶음이 찰 때까지 기다리면 먼저 온 영상의 응답이 늦어지고, 모델을 서비스용으로 변환해 계산 정밀도를 낮추면 속도는 오르지만 예측 결과가 달라질 수 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 47.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 10,
+    "accuracy": 18,
+    "evidence": 3,
+    "applicability": 16
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 같은 원인의 알림을 하나로 묶으려면 무엇을 기준으로 삼겠습니까? 너무 묶거나 덜 묶을 때의 문제도 말씀해 주세요.",
+   "answer": "{\"content\": \"현재 시스템은 드론 ID 와 원인 코드만으로 경보를 묶고 있어, 위치 추정 신뢰도 같은 정보 경보에 안전 경보가 섞이는 문제가 발생했습니다. 경보 단계나 우선순위를 고려하지 않은 이 방식은 단순한 결함만으로도 경보 횟수가 급증하여 운영자가 알림을 무시하게 만들었습니다. 따라서 드론 ID 와 원인 코드뿐만 아니라 경보의 심각성이나 발생 빈도 같은 추가 요소를 반영해야 합니다. 너무 묶으면 중요한 새로운 문제가 감춰지고, 덜 묶으면 알림 과부하가 심해져 실제 대응이 지연될 수 있습니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-27",
+    "followup": null,
+    "situation": "공장 설비 이상 탐지 시스템에서 정비 담당자가 하루 수십 건의 알림을 받습니다. 같은 원인의 알림이 설비별로 짧은 시간에 여러 번 들어와 담당자들이 알림을 읽지 않거나 끄기 시작했습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": true,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "total": 52.0,
+   "ce": 0.794,
+   "scores": {
+    "depth": 11,
+    "accuracy": 20,
+    "evidence": 4,
+    "applicability": 17
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 43.8,
+  "recommendation": "not_recommend",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3040,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4680,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2330,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6330,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2880,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7440,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5090,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 15700,
+   "retries": 0
+  },
+  {
+   "purpose": "fu_fix:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 3290,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 27360,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f2",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 6090,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f2",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 1,
+   "latency_ms": 16440,
+   "retries": 0
+  },
+  {
+   "purpose": "guard:fit_judge",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 1,
+   "latency_ms": 4280,
+   "retries": 0
+  },
+  {
+   "purpose": "fu_fix:f2",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 1,
+   "latency_ms": 4240,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f2",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 1,
+   "latency_ms": 25200,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3090,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8920,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2960,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7850,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2870,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7020,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3390,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6950,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3330,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7060,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 9670,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T01",
+ "run": 2,
+ "persona": "strong",
+ "application_id": 54,
+ "seconds": 437.4,
+ "answer_latency_s": [
+  8.2,
+  10.9,
+  37.8,
+  67.3,
+  31.1,
+  14.1,
+  13.2,
+  12.5,
+  12.6,
+  17.7
+ ]
+}

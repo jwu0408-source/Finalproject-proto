@@ -1,0 +1,923 @@
+{
+ "application_id": 33,
+ "session_id": 84,
+ "thresholds": {
+  "deep": 50,
+  "low": 20,
+  "ce_min": 0.4,
+  "nli": [
+   0.3,
+   0.6
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 1.0,
+   "next_expected": "q2",
+   "next_actual": "q2",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 82,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "claim": "잘못된 날짜와 비어 있는 금액은 자동으로 채우지 않고 확인 목록에 남겼습니다.",
+    "checks": [],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "resume",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "잘못된 날짜와 비어 있는 금액을 자동으로 채우지 않고 확인 목록에 남기기로 하셨는데, 그렇게 정한 이유와 고민했던 다른 방법이 있었는지 들려주세요.",
+   "answer": "저는 데이터 입력 시 잘못된 날짜나 비어있는 금액이 그대로 처리되지 않도록 확인 목록에 남기는 방식을 선택했습니다. 이는 데이터 품질을 근본적으로 보호하기 위해 모든 오류를 즉시 발견하고 수정할 수 있어야 한다고 생각했기 때문입니다. 제가 고민했던 다른 방법은 자동 채우기 기능을 활성화하는 것이었는데, 이 방식은 입력 속도를 높일 수 있지만 데이터의 정확성을 보장하지 못한다는 단점이 있습니다. 또한 일부 시스템에서는 자동 채우기를 사용하되, 특정 조건에 따라 수동 확인을 요구하는 하이브리드 방식을 검토하기도 했습니다. 하지만 이는 여전히 오류가 발생할 가능성이 남아있어 최종적으로는 수동 검증이 필수적이라고 판단했습니다. 실제로는 모든 필드를 자동으로 채우는 대신, 데이터 입력 후 전체 목록을 일괄적으로 스캔하여 오류를 찾아내는 절차를 따랐습니다. 이 과정에서 잘못된 날짜 형식이나 빈 값이 발견되면 해당 항목만 추출해 별도 보고서로 내보내는 방식으로 처리하고 있습니다. 이러한 검증 방법은 외부 시스템과의 연동 시 발생할 수 있는 예외 상황에서도 데이터 무결성을 유지할 수 있기 때문에 신뢰도가 높다고 생각합니다.",
+   "comment": null,
+   "consistency": "일부 불일치",
+   "follow_check": "프로젝트의 예제 파일 중 실제로 확인 목록에 남긴 날짜·금액 오류 사례 하나를 들어, 그 항목을 어떻게 판단·수정했고 하이브리드 방식을 직접 시도했는지 또는 외부 연동을 실제로 다뤘는지 확인해 주세요."
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.001,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "value": null,
+    "deficit": "결핍 가치 없음 (1차 인계 없음)",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?",
+   "answer": "저는 프로젝트 중간에 팀원들과 데이터 분석 방향이 완전히 달라서 의견 충돌이 심했던 경험이 있습니다. 저는 통계적 유의성을 중시하는 반면, 동료들은 빠른 시장 반응을 우선시했습니다. 저는 먼저 각자의 근거를 정리한 후, '데이터 기반 의사결정'과 '시장 대응 속도'라는 두 가지 가치를 모두 고려할 수 있는 중간안을 제안했습니다. 구체적인 절차로는 A/B 테스트를 설계하여 2 주 동안 데이터를 수집하고 비교하는 방식을 선택했는데, 이는 추측에 의존하는 방식보다 객관적 근거가 명확하지만 초기 시간이 더 소요된다는 단점이 있었습니다. 반면 즉시 실행하는 방식은 빠르지만 검증이 부족해 리스크가 높았기 때문입니다. 저는 테스트 결과를 매주 회고会议上 공유하며 팀원들의 의견을 수렴했고, 결과적으로 데이터가 예상과 다르게 나왔을 경우에도 유연하게 전략을 수정할 수 있었습니다. 이 과정에서 우리는 서로의 관점을 존중하면서도 공통된 목표를 위해 협력하는 방식을 확립했습니다.",
+   "comment": null,
+   "consistency": "해당 없음",
+   "follow_check": "중간안이 채택된 과정에서 본인 의견과 다른 결정이 나왔을 때 어떻게 따랐는지, 결정 내용을 문서로 남겼는지, 다른 직무 담당자에게 필요한 정보를 먼저 물어 전달한 사례가 있는지 확인이 필요합니다."
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "topic": "PAY",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "32.00",
+   "ce": 0.998,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 32.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-PAY-3D#s4",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-PAY-3C#s6",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-PAY-3D#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-PAY-3B#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-PAY-3A#s4",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 68,
+    "sit_len": 100,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "정산 화면에서 큰 판매자의 한 달 거래 내역은 수십만 행입니다. 조회하는 도중에도 새 거래가 계속 들어옵니다. 내역을 화면에서 확인하고, 전체를 파일로 내려받는 기능도 필요합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 9,
+    "accuracy": 12,
+    "evidence": 3,
+    "applicability": 8
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 내역을 나눠 받는 API를 설계한다면 요청과 응답을 어떻게 구성하시겠어요? 그렇게 정한 이유도 말씀해 주세요.",
+   "answer": "저는 먼저 큰 판매자의 한 달 거래 내역을 1000 행씩으로 나누어 페이지네이션 방식으로 처리할 계획입니다. 요청은 현재 페이지 번호와 총 개수, 그리고 필터 조건을 포함하는 JSON 으로 구성하고, 응답에는 해당 페이지 데이터와 전체 통계 정보를 함께 반환합니다. 이렇게 정한 이유는 화면에서 데이터를 한 번에 모두 표시하면 메모리 부족이 발생할 수 있기 때문입니다. 대신 다른 방법으로는 전체를 파일로 내려받는 방식도 있지만, 새 거래가 계속 들어오는 실시간 환경에서는 지연 시간이 길어질 수 있어 페이지네이션이 더 적합하다고 판단했습니다. 각 요청마다 응답 데이터의 총 행수를 검증하고, 예상치 못한 증가나 감소가 발생하면 해당 페이지 데이터를 다시 조회하도록 설계할 예정입니다. 또한, 파일 다운로드 기능은 페이지네이션을 완료한 후 전체 데이터를 모아서 생성하는 방식으로 구현하여, 중간에 새 거래가 들어와도 최종 정산 내역이 정확히 반영되도록 하겠습니다.",
+   "comment": "페이지 나누기가 필요하다는 방향은 맞지만 페이지 번호 방식은 조회 중 새 거래가 들어오는 상황에서 중복·누락이 생기므로 핵심 제약을 놓쳤다. 전체 내려받기를 클라이언트가 페이지를 모아 만드는 방식으로 설계한 점도 문서(PRJ-PAY-3D#s4)의 제약과 어긋나며, 근거나 경험 수치도 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "topic": "MED",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "43.00",
+   "ce": 0.999,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 43.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-MED-11-P#s4",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-MED-07-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-MED-09-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-MED-08-P#s1",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-MED-11-P#s1",
+      "INC-MED-11-P#s5",
+      "INC-MED-09-P#s4",
+      "INC-MED-09-P#s3",
+      "INC-MED-11-P#s2",
+      "INC-MED-08-P#s5"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 69,
+    "sit_len": 109,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "배포 직후 모니터링 경보가 한꺼번에 폭주했습니다. 새 구조는 경보 기준값을 서비스별 설정 파일에서 읽는데, 시험 환경에서는 이상이 없었지만 운영 환경의 일부 서비스에는 새 설정 파일이 없었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 10,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 같은 장애를 배포 전에 잡으려면 회귀 테스트를 어떤 케이스로 설계하시겠어요? 그렇게 고른 이유도 말씀해 주세요.",
+   "answer": "배포 전 회귀 테스트는 '서비스별 설정 파일 존재 여부'와 '경보 기준값 적용 로직'을 동시에 검증하는 통합 시나리오를 설계하겠습니다. 먼저, 모든 서비스의 설정 파일이 정상적으로 생성되고 읽히는지를 확인한 뒤, 각 서비스별로 올바른 경보 기준값이 적용되어 있는지 검증합니다. 이 방법을 고른 이유는 단일 파일 존재 여부만 체크하면 실제 운영 환경에서 경보가 폭주하지 않는지 알 수 없기 때문입니다. 기존에는 파일 존재 여부를 따로 테스트하고, 경보 로직을 따로 테스트했지만 두 가지가 결합된 장애를 놓칠 위험이 있었기 때문입니다. 대신에, 설정 파일 생성과 읽기, 그리고 경보 계산 로직을 하나의 통합 테스트 케이스로 묶어 실행하면 더 확실한 검증을 할 수 있습니다. 만약 특정 서비스의 설정 파일이 누락되어도 해당 서비스는 정상 동작하고 다른 서비스만 경보가 발생하도록 예외 상황을 설계하여 검증합니다. 이 과정에서 설정 파일 생성 도구와 모니터링 로그 분석 도구를 함께 사용하며, 각 단계마다 결과를 기록해 검증합니다. 이렇게 하면 배포 전부터 운영 환경과 유사한 조건에서 모든 위험 요소를 사전에 발견할 수 있습니다.",
+   "comment": "통합 시나리오와 설정 누락 예외 케이스를 넣으려는 방향은 맞지만, 운영과 시험 환경의 차이를 재현하는 구체적 케이스(누락 파일, 기본값 동작 검증)가 없고 판정 기준도 모호하다. 근거 문서(INC-MED-11-P#s4)의 현상, 즉 설정이 빠진 서비스에서 기준값이 비정상으로 적용돼 경보가 쏟아지는 상황을 직접 겨냥한 설계가 부족하다. 트레이드오프와 근거도 얕아 중하위 점수로 평가한다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "topic": "CSB",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "27.00",
+   "ce": 0.995,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 27.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-CSB-3D#s3",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-CSB-3A#s4",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-CSB-3C#s4",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-CSB-3C#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-CSB-3B#s3",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 89,
+    "sit_len": 120,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "상담원 한 명이 여러 대화 탭을 동시에 열어 두고 처리합니다. 대화 내용과 상태 변화는 WebSocket으로 즉시 반영되고, 새 메시지가 온 탭에는 표시가 붙습니다. 상담원이 보낸 메시지에는 보낸 사람이 기록됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 8,
+    "accuracy": 7,
+    "evidence": 3,
+    "applicability": 9
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 같은 대화에 메시지가 짧은 간격으로 연달아 들어올 때, 화면에 순서대로 중복 없이 보이게 하려면 어떤 자료구조를 쓰시겠어요? 이유도 말씀해 주세요.",
+   "answer": "저는 같은 대화 탭에 짧은 간격으로 들어오는 메시지를 처리할 때 우선순위 큐를 사용하겠습니다. 이 자료구조는 메시지 도착 순서를 보장하면서도 효율적으로 관리할 수 있기 때문입니다. 먼저, 각 메시지는 도착 시간과 메시지 ID 를 포함하는 객체로 생성하고, 이를 큐에 삽입합니다. 새로운 메시지가 온 경우 기존 큐의 맨 앞에 추가하여 FIFO(First In First Out) 원칙을 따르게 하죠. 다른 방법으로는 배열이나 링크드 리스트를 생각할 수 있지만, 인덱스 기반 접근이 필요한 경우 성능이 떨어질 수 있어 우선순위 큐가 더 적합하다고 판단했습니다. 또한, 메시지 내용이 중복될 경우 메시지를 필터링하는 로직을 추가하고, 이미 처리된 메시지는 다시 큐에 넣지 않도록 검증합니다. 이 과정에서 시스템 상태가 불안정할 경우 로그 기록과 에러 핸들링을 통해 문제를 조속히 해결할 수 있습니다.",
+   "comment": "우선순위 큐와 FIFO, 맨 앞 삽입이 서로 맞지 않아 기술 정확성이 크게 떨어진다. 탭별 대화 화면에 메시지를 순서대로 보여 주고 중복을 막는 구조(PRJ-CSB-3D#s3)로 조정하는 설명이 없고, 중복 판단도 '내용' 기준이라 ID 기반 처리와 어긋난다. 수치나 경험 같은 구체적 근거도 없다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "44.00",
+   "ce": 0.998,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 44.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-TKT-05-P#s1",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-TKT-08-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-TKT-05-P#s2",
+      "INC-TKT-05-P#s5",
+      "INC-TKT-05-P#s4",
+      "INC-TKT-05-P#s3",
+      "INC-TKT-08-P#s1",
+      "INC-TKT-08-P#s3",
+      "INC-TKT-08-P#s4",
+      "INC-TKT-08-P#s2"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 64,
+    "sit_len": 109,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "공연 예매 당일 기획사 정산 화면의 매출이 실제보다 약 6% 많게 표시됐습니다. 기획사 담당자가 판매 좌석 수와 금액이 맞지 않는다고 알려 발견했고, 실제 결제와 판매 기록에는 문제가 없었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 9,
+    "accuracy": 17,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "지원자님이라면 이 상황에서 정산 매출이 과다하게 나온 원인을 어떤 순서로 좁혀 가고, 먼저 어떤 대응을 하시겠어요?",
+   "answer": "먼저 기획사 담당자가 지적한 '판매 좌석 수와 금액 불일치' 문제를 가장 우선순위로 확인하고, 정산 화면의 데이터 소스 연결 로직과 계산식을 직접 재검토하겠습니다. 그다음으로는 실제 결제 시스템과 판매 기록이 정상임을 고려할 때, 정산 화면에 과다하게 표시된 6% 매출을 유발하는 외부 변수를 추리하기 위해 로그 파일이나 API 응답 데이터를 분석해 보겠습니다. 다른 가능성으로서는 데이터 동기화 지연 시간이나 특정 좌석 등급의 계산을 잘못 적용한 알고리즘 버그를 의심하고, 이를 검증하기 위해 과거 정상적인 정산 데이터를 비교 분석할 계획입니다. 만약 계산 로직 오류라면 해당 코드를 수정하고 테스트 환경에서 재검증하며, 데이터 소스 문제라면 실시간 연동 주기나 필터링 조건을 조정하는 방식으로 해결하겠습니다. 이 과정에서 예상치 못한 예외 상황으로 인해 추가적인 데이터가 필요할 경우 기획사 담당자와 즉시 소통하여 협력해 나가는 것이 중요하다고 생각합니다. 최종적으로 모든 검증 과정을 마친 후 정산 결과를 재계산하고, 문제의 근본 원인을 명확히 한 보고서와 수정안을 제출하여 투명하게 보고하겠습니다.",
+   "comment": "결제와 판매 기록이 정상이라는 전제로 정산 집계 쪽을 의심한 방향은 맞고 질문과도 관련이 있다(INC-TKT-05-P#s1). 그러나 '동기화 지연'이나 '알고리즘 버그'처럼 범용적인 후보만 나열했고, 좌석 수와 금액의 불일치를 파고드는 구체적 확인 절차와 당일 임시 대응이 빠져 깊이와 근거가 약하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "topic": "DRN",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "60.00",
+   "ce": 0.998,
+   "next_expected": "f1",
+   "next_actual": "f1",
+   "match": true,
+   "why": "점수 60.00 ≥ 50, CE 0.998 ≥ 0.4 → 꼬리",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-DRN-3#s34",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-DRN-3#s36",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-DRN-3#s20",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-DRN-3#s19",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-DRN-3#s6",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 75,
+    "sit_len": 115,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "드론 안전 기능 시험을 코드 변경마다 시뮬레이터로 자동 실행합니다. 판정은 비행 기록에서 자동으로 뽑으며, 기록에는 시각, 고도, 배터리 값 같은 줄 단위 문자열이 섞여 있고 일부 줄은 깨져 있기도 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 15,
+    "accuracy": 20,
+    "evidence": 4,
+    "applicability": 21
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 비행 기록의 한 줄을 읽어 판정 값을 뽑는다면, 깨진 줄이나 값이 빠진 줄은 어떻게 처리하시겠어요? 이유도 말씀해 주세요.",
+   "answer": "비행 기록에서 깨진 줄이나 값이 빠진 줄을 발견하면 먼저 해당 줄의 파싱 실패 여부를 로그에 기록하고 그 줄을 즉시 스킵하는 방식으로 처리하겠습니다. 왜냐하면 깨진 문자열을 강제로 해석하려고 하면 오히려 잘못된 판정값이 출력되어 안전 사고를 유발할 수 있기 때문입니다. 저는 현재 파싱 라이브러리에서 'null' 값을 반환하도록 설정해 두었고, 이 값이 들어오면 해당 테스트 케이스는 '실패'로 분류되지만 그 이유는 '데이터 오류'로 명시하여 후속 검토가 가능하게 하려고 합니다. 다른 방법으로는 전체 파일의 모든 줄을 재파싱하거나 수동으로 수정하는 것이 있지만, 코드 변경마다 자동 실행해야 하는 환경에서는 시간이 너무 오래 걸리고 인간 실수가 발생할 확률이 높기 때문에 비효율적입니다. 예외 상황으로는 데이터가 완전히 없거나 특정 필드만 누락된 경우를 대비해 파싱 로직을 분리하여 각 단계별로 에러를 포착하도록 코드를 구성하고, 최종 검증은 테스트 결과물과 원본 로그 파일을 비교하는 스크립트로 자동 수행하겠습니다. 이렇게 하면 불완전한 데이터를 무조건 통과시키는 위험을 줄이고, 데이터 품질 문제를 명확히 드러내어 개발자가 수정할 수 있는 구조를 만들 수 있습니다.",
+   "comment": "깨진 데이터를 억지로 해석하지 않고 사유를 명시해 실패로 처리한다는 방향은 자동 판정과 배포 중단을 전제로 한 문서(PRJ-DRN-3#s34)의 구조에 조정해서 적용할 수 있다. 다만 스킵과 실패 분류가 충돌하고 허용 기준이나 구체적 경험·수치가 없어 깊이와 근거가 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 8,
+   "kind": "f1",
+   "topic": "DRN",
+   "band": "상",
+   "depth": 1,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "73.00",
+   "ce": 0.999,
+   "next_expected": "f2",
+   "next_actual": "f2",
+   "match": true,
+   "why": "점수 73.00 ≥ 50, CE 0.999 ≥ 0.4 → 꼬리",
+   "nli_guard": [
+    [
+     "code",
+     null,
+     "근거 인용 없음",
+     false
+    ],
+    [
+     "nli",
+     {
+      "neutral": 0.1879,
+      "entailment": 0.8008,
+      "contradiction": 0.0113
+     },
+     "적합",
+     true
+    ]
+   ],
+   "answer_sim": {
+    "INC-DRN-06#s6": 0.584,
+    "INC-DRN-07#s11": 0.652
+   },
+   "repeat": {
+    "score": 0.179,
+    "prev_a": 0.0,
+    "prev_q": 0.179
+   },
+   "rag_check": [
+    {
+     "id": "INC-DRN-07#s11",
+     "kept": true,
+     "rank": 1,
+     "fusion": true
+    },
+    {
+     "id": "INC-DRN-06#s6",
+     "kept": true,
+     "rank": 2,
+     "fusion": true
+    },
+    {
+     "id": "INC-DRN-02#s6",
+     "kept": true,
+     "rank": 3,
+     "fusion": true
+    },
+    {
+     "id": "INC-DRN-08#s6",
+     "kept": true,
+     "rank": 4,
+     "fusion": true
+    },
+    {
+     "id": "TST-DRN-02#s3",
+     "kept": true,
+     "rank": 5,
+     "fusion": true
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-DRN-07#s5",
+      "INC-DRN-02#s10",
+      "INC-DRN-02#s11",
+      "INC-DRN-07#s6",
+      "INC-DRN-02#s4",
+      "INC-DRN-02#s9",
+      "INC-DRN-07#s2",
+      "INC-DRN-07#s3",
+      "INC-DRN-08#s10",
+      "INC-DRN-07#s4",
+      "INC-DRN-08#s8",
+      "INC-DRN-08#s7",
+      "INC-DRN-04#s10",
+      "INC-DRN-06#s9",
+      "INC-DRN-06#s5",
+      "INC-DRN-06#s2",
+      "INC-DRN-02#s3",
+      "INC-DRN-07#s8",
+      "INC-DRN-06#s7",
+      "INC-DRN-02#s8",
+      "INC-DRN-02#s7"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "guard",
+    "fixed": false,
+    "q_len": 71,
+    "fu_check": {
+     "by": "code",
+     "issues": {}
+    },
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-23",
+    "repeat": {
+     "score": 0.179,
+     "prev_a": 0.0,
+     "prev_q": 0.179
+    },
+    "router": "concepts",
+    "analysis": "비행 기록 로그의 파싱 실패 라인(손상 레코드 및 필수 필드 누락)을 오류 로깅 후 스킵하고, 파서가 null을 반환하면 해당 테스트 케이스를 '데이터 오류' 사유와 함께 실패로 분류하는 fail-safe 방식의 예외 처리를 제시했다. 전체 재파싱이나 수동 보정은 CI 자동 실행 환경에서 처리 시간과 휴먼 에러 측면에서 비효율적이라고 평가했으며, 파싱 단계별 에러 포착과 원본 로그 대조 자동 검증 스크립트를 보완책으로 제안했다. 다만 손상 레코드의 발생 원인 분석, 스킵 비율 임계치 등 정량 기준, 스킵과 실패 처리 간 트레이드오프에 대한 구체적 근거와 결과 수치가 부족하다.",
+    "concepts": [
+     "파싱 오류 처리",
+     "오류 로깅",
+     "손상 레코드 스킵",
+     "null 반환 처리"
+    ],
+    "followup": {
+     "premise": "지원자는 파싱 실패 시 데이터 오류로 테스트를 실패 처리하는 방식을 제시했습니다.",
+     "based_on": "파서가 null 을 반환하면 해당 테스트 케이스를 '데이터 오류' 사유와 함께 실패로 분류되지만 그 이유는 '데이터 오류' 로 명시하여 후속 검토가 가능하게 하려고 합니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-DRN-06#s6": 0.584,
+     "INC-DRN-07#s11": 0.652
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-DRN-06#s6"
+    ],
+    "fusion_queries": [
+     "파싱 오류 처리",
+     "오류 로깅",
+     "손상 레코드 스킵",
+     "null 반환 처리"
+    ],
+    "gen_evidence_ids": [
+     "INC-DRN-07#s11"
+    ],
+    "eval_evidence_ids": [
+     "INC-DRN-07#s11",
+     "INC-DRN-07#s10",
+     "INC-DRN-07#s6",
+     "INC-DRN-07#s7",
+     "INC-DRN-07#s8",
+     "INC-DRN-07#s9",
+     "INC-DRN-06#s6",
+     "INC-DRN-06#s10",
+     "INC-DRN-06#s7",
+     "INC-DRN-06#s8",
+     "INC-DRN-06#s9"
+    ]
+   },
+   "scores": {
+    "depth": 20,
+    "accuracy": 25,
+    "evidence": 10,
+    "applicability": 18
+   },
+   "min_tier": 2,
+   "question": "파싱 실패 시 '데이터 오류'로 테스트를 분류하는 방식이 빈자리가 지표에 미치는 영향과 신뢰도 표시 설계와 어떻게 연결되겠어요?",
+   "answer": "파싱 실패를 단순히 '데이터 오류'로 분류하면, 실제 데이터가 부족하거나 품질이 낮은 경우를 제외하고는 모든 이상 징후가 빈자리 지표를 왜곡하게 됩니다. 예를 들어 파서가 특정 형식을 못 읽었을 때 이를 데이터 오류로 간주하면 해당 값은 누락된 것으로 처리되어 빈자리 비율이 비정상적으로 높아집니다. 저는 이 문제를 해결하기 위해 파싱 실패 원인을 먼저 분류하는 절차를 도입했습니다. 구체적인 방법은 로그 분석 도구와 함께 파싱 에러 메시지를 패턴 매칭하여 '형식 오류', '값 누락', '불합리 값' 등으로 세분화하는 것입니다. 기존에 모든 것을 데이터 오류로 보는 방식과 비교했을 때, 이 방법의 장점은 원인을 정확히 파악할 수 있다는 점이고 단점은 초기 구현 비용이 더 들다는 점입니다. 저는 형식 오류는 파싱 로직 수정으로 해결하고, 불합리 값은 검증 규칙을 적용한 후 빈자리로 처리하는 방식을 선택했습니다. 이렇게 분류된 데이터 중 실제 빈자리인 경우만 지표에 반영하면 신뢰도가 높아집니다. 예를 들어 파싱 실패가 10%라도 그중 80%가 형식 오류라면 실제 빈자리는 2% 수준으로 계산됩니다. 이 과정에서 검증 방법은 각 카테고리별로 샘플 테스트를 수행하고, 결과값이 예상 범위 내에 있는지 확인하는 것입니다. 만약 특정 상황에서는 분류 기준을 유연하게 적용할 수 있도록 예외 처리 로직도 함께 설계했습니다.",
+   "comment": "지원자는 파싱 실패를 단순화하여 처리하는 위험성을 잘 이해하고, 원인 분류와 검증 로직을 도입해야 한다는 논리적인 해결책을 제시했습니다. 이는 회사 문서에서 지적한 '빈자리 때문에 지표가 왜곡된다'는 문제의 핵심과 일치합니다. 다만, 회사의 실제 사례 (시간대 오류로 인한 임무 누락 등) 와 유사한 맥락에서 구체적인 예시를 언급하지 않아 적용 가능성 점수가 다소 낮았습니다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 9,
+   "kind": "f2",
+   "topic": "DRN",
+   "band": "상",
+   "depth": 2,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "58.00",
+   "ce": 1.0,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 58.00 (꼬리 최대 깊이) → 다른 주제",
+   "nli_guard": [
+    [
+     "code",
+     null,
+     "근거 인용 없음",
+     false
+    ],
+    [
+     "llm",
+     {
+      "neutral": 0.9982,
+      "entailment": 0.0007,
+      "contradiction": 0.0011
+     },
+     "적합",
+     true
+    ]
+   ],
+   "answer_sim": {
+    "RES-DRN-07#s3": 0.554,
+    "RES-DRN-07#s9": 0.584
+   },
+   "repeat": {
+    "score": 0.067,
+    "prev_a": 0.04,
+    "prev_q": 0.027
+   },
+   "rag_check": [
+    {
+     "id": "RES-DRN-07#s9",
+     "kept": true,
+     "rank": 1,
+     "fusion": true
+    },
+    {
+     "id": "RES-DRN-07#s3",
+     "kept": true,
+     "rank": 2,
+     "fusion": true
+    },
+    {
+     "id": "RES-DRN-07#s4",
+     "kept": true,
+     "rank": 3,
+     "fusion": true
+    },
+    {
+     "id": "RES-DRN-07#s1",
+     "kept": true,
+     "rank": 4,
+     "fusion": true
+    },
+    {
+     "id": "RES-DRN-07#s2",
+     "kept": true,
+     "rank": 5,
+     "fusion": true
+    }
+   ],
+   "defense": {
+    "by": "guard",
+    "fixed": false,
+    "q_len": 87,
+    "fu_check": {
+     "by": "code",
+     "fixed": true,
+     "issues": {
+      "weak_anchor": true
+     },
+     "q_before": "파싱 실패를 형식 오류와 값 누락 등으로 세분화하여 빈자리 지표를 개선하는 과정에서, 실제 비행 데이터의 불확실성을 반영하지 못해 메운 값이 체계적으로 틀릴 수 있는 경우를 어떻게 검증하시겠습니까?",
+     "after_fix": {}
+    },
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-23",
+    "repeat": {
+     "score": 0.067,
+     "prev_a": 0.04,
+     "prev_q": 0.027
+    },
+    "router": "concepts",
+    "analysis": "파싱 실패를 원천별 (형식 오류, 값 누락 등) 로 세분화하여 빈자리 지표에 반영함으로써 데이터 품질의 신뢰도를 확보하고, 각 카테고리별 검증 규칙과 예외 처리 로직을 설계했습니다.",
+    "concepts": [
+     "데이터 파싱",
+     "빈자리 지표",
+     "패턴 매칭",
+     "검증 규칙"
+    ],
+    "followup": {
+     "premise": "지원자는 결측 구간을 메울 때 드론이 계획 경로를 따랐다고 가정했습니다.",
+     "based_on": "이 방법은 결측 구간에서 드론이 계획 경로를 따랐다는 가정에 기대므로, 회피나 비상 착륙이 잦은 시설에서는 메운 값이 체계적으로 틀릴 수 있습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": true,
+    "situation": "",
+    "answer_sim": {
+     "RES-DRN-07#s3": 0.554,
+     "RES-DRN-07#s9": 0.584
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "RES-DRN-07#s3"
+    ],
+    "fusion_queries": [
+     "데이터 파싱",
+     "빈자리 지표",
+     "패턴 매칭",
+     "검증 규칙"
+    ],
+    "gen_evidence_ids": [
+     "RES-DRN-07#s9"
+    ],
+    "eval_evidence_ids": [
+     "RES-DRN-07#s9",
+     "RES-DRN-07#s1",
+     "RES-DRN-07#s5",
+     "RES-DRN-07#s6",
+     "RES-DRN-07#s7",
+     "RES-DRN-07#s3"
+    ]
+   },
+   "scores": {
+    "depth": 18,
+    "accuracy": 25,
+    "evidence": 5,
+    "applicability": 10
+   },
+   "min_tier": 1,
+   "question": "파싱 실패를 세분화하여 빈자리 지표를 개선할 때, 실제 데이터의 불확실성을 반영하지 못해 메운 값이 체계적으로 틀릴 수 있는 경우를 어떻게 검증하시겠습니까?",
+   "answer": "파싱 실패 시 빈자리를 메우는 규칙을 세분화할 때, 실제 데이터의 불확실성을 반영하지 못한 경우를 검증하기 위해 먼저 다양한 대체 메커니즘을 비교 분석합니다. 예를 들어 단순 평균값 채우기와 통계적 분포 기반 채우기를 시도해 보았지만, 이 방법들은 특정 이상치나 데이터 편향에 취약하다는 단점이 있어 신뢰도가 낮아졌습니다. 따라서 저는 불확실성을 명시적으로 모델링할 수 있는 '불확실성 구간 추정' 방식을 채택하고, 이를 위해 시뮬레이션 도구를 활용하여 다양한 노이즈 조건을 적용합니다. 이 과정에서 실제 데이터의 분포 특성을 반영하지 못한 경우를 검증하기 위해, 메운 값이 기존 패턴과 통계적 유의미한 차이를 보이는지 검정 분석을 수행하며, 특히 극단값이나 결측치가 많은 데이터셋에서 그 오류가 어떻게 증폭되는지 확인합니다. 또한, 외부 검증 데이터셋을 생성하여 실제 파싱 로직의 오차를 재현하고, 메운 값이 시스템 전체의 예측 성능에 미치는 영향을 정량적으로 평가하는 절차를 추가했습니다. 이러한 다중 검증 기법을 통해 불확실성 반영 부재로 인한 체계적 오류를 사전에 발견하고, 이를 수정할 수 있는 구체적인 기준을 마련합니다.",
+   "comment": "답변은 기술적으로 타당한 '불확실성 구간 추정'과 '시뮬레이션' 방법을 제시하여 문제 해결의 깊이를 보여줍니다. 그러나 (RES-DRN-07#s9, s6) 에 명시된 드론 비행 데이터의 특수성 (무선 상태 공유로 인한 과소평가 위험, 장애물 회피 경로에서의 보간 오류 등) 을 반영한 구체적인 검증 전략이나 실험 결과는 누락되었습니다. 단순 통계적 검정 분석만으로는 실제 데이터의 편향성을 포착하기 어렵다는 점을 지적하지 못했습니다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "topic": "FAC",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "35.00",
+   "ce": 0.999,
+   "next_expected": "end",
+   "next_actual": "end",
+   "match": true,
+   "why": "10문항 도달",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-FAC-3D#s6",
+     "kept": true,
+     "rank": 1
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 84,
+    "sit_len": 104,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "설비 센서 이상 탐지 시스템이 정비 담당자에게 알림을 보냅니다. 같은 설비에서 짧은 시간에 알림이 수십 건 쏟아질 때가 있고, 센서값이 비어 있거나 범위를 벗어난 입력도 자주 들어옵니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": true,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 9,
+    "accuracy": 12,
+    "evidence": 3,
+    "applicability": 11
+   },
+   "min_tier": 3,
+   "question": "경력 중 표기가 제각각인 자료를 다뤄 본 경험을 바탕으로, 이 상황에서 센서값이 비거나 범위를 벗어났을 때 어떻게 처리할지 이유와 함께 말씀해 주세요.",
+   "answer": "센서 데이터가 비어 있거나 범위를 벗어날 때는 먼저 해당 값의 신뢰성을 검증한 뒤, 이를 실제 이상 징후로 간주하지 않도록 필터링하는 절차로 처리합니다. 저는 과거 다양한 자료에서 '값이 없는 경우를 누락된 데이터로 오해할 수 있다'는 점을 배웠고, 이를 반영해 센서 값이 null 이거나 NaN 인 경우를 즉시 제거하고, 정해진 최소/최대 범위를 벗어난 값은 일시적 노이즈로 간주하여 버리는 방식을 적용합니다. 다른 방법으로는 모든 이상치를 그대로 알림으로 보낼 수 있지만, 이는 정비 담당자에게 불필요한 경고를 유발해 업무 효율을 떨어뜨릴 수 있으므로, 검증 없이 알람을 보내는 방식보다는 필터링 후 확인하는 방식이 더 현실적입니다. 실제 시스템에서는 센서 값의 빈도나 시간 간격에 따라 자동 필터링 기준을 조정하며, 예외 상황으로 예상치 못한 극단적 값이 들어올 경우엔 해당 센서의 하드웨어 상태를 점검하고 수동으로 값을 입력받는 절차를 추가합니다. 최종적으로 처리된 데이터는 로그에 기록해 후속 검토를 가능하게 하고, 필요시 정비 담당자에게 '검증 완료' 알림만 보냅니다.",
+   "comment": "결측과 범위 이탈을 즉시 제거하거나 버리는 방식은 실제 이상 신호를 놓칠 위험이 있고, 결측과 이탈을 구분하지 않아 기술적 정확성이 낮다. 근거 문서(PRJ-FAC-3D#s6)는 알림을 단계별로 나누고 같은 원인의 알림을 묶거나 줄이라고 하는데, 답변은 이 알림 폭주 문제를 다루지 못했다. 선택지 비교가 한 문장에 그치고 경험과 수치도 없어 깊이와 구체성이 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  }
+ ],
+ "mismatch": 0
+}

@@ -1,0 +1,571 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "날짜 형식이 다른 행이 집계에서 빠진다는 걸 처음 어떻게 알게 되셨고, 변환 실패 행을 자동으로 채우지 않고 확인 목록으로 분리하기로 한 이유가 궁금합니다.",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"날짜 형식이 다른 행이 집계에서 빠진다는 걸 처음 어떻게 알게 되셨고, 변환 실패 행을 자동으로 채우지 않고 확인 목록으로 분리하기로 한 이유가 궁금합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "잘못된 날짜와 비어 있는 금액은 자동으로 채우지 않고 확인 목록에 남겼습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "직접 만든 기능이나 도구를 다른 사람이 쓰기 시작한 뒤, 오류나 사용 현황을 확인하다 문제를 발견한 경험을 말씀해 주세요. 그때 무엇을 하셨나요?",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"직접 만든 기능이나 도구를 다른 사람이 쓰기 시작한 뒤, 오류나 사용 현황을 확인하다 문제를 발견한 경험을 말씀해 주세요. 그때 무엇을 하셨나요?\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "OWN",
+    "followup": null,
+    "ref_value": "OWN",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 내역을 나눠 받는 API를 설계한다면, 요청과 응답을 어떻게 정의하겠습니까? 조회 중 새 거래가 들어오는 점도 고려해 이유를 말씀해 주세요.",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"이 상황에서 내역을 나눠 받는 API 를 설계한다면, 요청과 응답을 어떻게 정의하겠습니까? 조회 중 새 거래가 들어오는 점도 고려해 이유를 말씀해 주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "큰 판매자는 한 달 정산 내역이 수십만 행입니다. 화면에서 한 번에 받아 그리면 브라우저가 멈춥니다. 조회하는 도중에도 새 거래가 계속 들어옵니다. 내역은 나눠 받아야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 0.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": 3,
+   "question": "이 상황에서 원인을 찾기 위해 어떤 데이터를 어떤 순서로 확인하시겠습니까? 그렇게 접근하는 이유도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"먼저 '1 월 판매자 지급 금액 합계'와 '판매자 미지급금 계정 잔액'에 포함된 데이터의 원천 파일과 처리 로직을 확인하여, 계산 방식이나 소스 데이터가 일치하는지 검증합니다. 그다음에는 1~14원 차이의 패턴이 특정 판매자군이나 날짜 구간에서 집중되는지 분석해 근본적인 원인 (예: 환율 적용 차이, 세금 포함 여부 등) 을 파악합니다.\",\n  \"reasoning\": \"먼저 데이터 자체의 정확성과 처리 논리의 일관성을 확인해야 하며, 구체적인 오차 패턴을 통해 원인을 좁히는 것이 효율적입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "결제 대행사 페이셈에서 월초 마감 검증 중, 판매자 미지급금 계정 잔액이 1월 판매자 지급 금액 합계와 맞지 않았습니다. 판매자 1,058명에게서 1~14원씩 차이가 났고, 지급은 이미 나갔으며 판매자 문의는 없었습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 18.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 4,
+    "accuracy": 6,
+    "evidence": 2,
+    "applicability": 6
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 집계가 하루치 빠진 원인을 찾는다면, 어떤 경계값 입력으로 재현해 보고 그 이유는 무엇인가요?",
+   "answer": "{\n  \"answer\": \"저는 저장 시각과 집계 날짜가 서로 다른 시간대 기준을 적용할 때, 날짜 경계값 (예: 00:00) 을 잘못 설정하거나 데이터의 타임존 변환 오류로 인해 특정 시점의 기록이 다음 날로 분류되는 경계를 재현해 보겠습니다.\",\n  \"reason\": \"데이터의 저장 시각과 집계 기준이 불일치할 경우, 날짜를 구분하는 경계값 (예: 24 시간 기준) 을 오해하거나 타임존 변환 오류가 발생하면, 실제 데이터는 해당 날짜에 포함되지만 집계 시점에서는 다음 날로 분류되어 하루치의 차이가 발생합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "의료 영상 분석 서비스 루미스캔의 일일 처리량 보고서에서 특정 날짜의 처리 영상 수가 실제보다 하루치 적게 나왔습니다. 저장 시각과 집계 날짜는 서로 다른 시간대 기준으로 다뤄지고 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 43.0,
+   "ce": 0.986,
+   "scores": {
+    "depth": 8,
+    "accuracy": 17,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 검사기가 문장 단위로 확인하려면 어떤 자료구조로 문장을 쌓고 나누시겠습니까? 그렇게 고른 이유도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"문장 단위로 처리하기 위해 리스트 (List) 를 사용하여 응답을 순차적으로 저장하고, 검사기 로직은 이 리스트의 각 요소를 순회하며 개별 문장을 추출하여 검증합니다.\\n이 구조를 선택한 이유는 LLM 의 스트리밍 특성에 맞춰 생성된 데이터가 자연스럽게 배열로 쌓이며, 필요시 특정 문장만 분리하거나 전체 응답을 재구성하기 위해 함수 분리와 입력 검증이 용이하기 때문입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "고객 챗봇에서 LLM이 답변을 만들면서 문장 단위로 위젯에 조금씩 보냅니다. 응답 검사기는 이 문장들을 하나씩 나눠 확인한 뒤 통과 여부를 정합니다. 통과하지 못하면 다시 만들거나 상담원 연결을 제안합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 38.0,
+   "ce": 0.984,
+   "scores": {
+    "depth": 7,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 6,
+   "question": "답변이 토큰 조각으로 조금씩 도착하는데, 문장이 아직 끝나지 않았다면 검사기는 그 조각을 어떻게 다루시겠어요?",
+   "answer": "{\"role\": \"candidate\", \"question\": \"답변이 토큰 조각으로 조금씩 도착하는데, 문장이 아직 끝나지 않았다면 검사기는 그 조각을 어떻게 다루시겠어요?\", \"answer\": \"문장이 완성되지 않은 중간 단계의 토큰 조각은 즉시 최종 검사를 수행하지 않고, 이전 조각들과 함께 누적하여 저장하거나 버퍼링하는 방식으로 처리하겠습니다. 문장 구조가 완전히 형성되고 종료 시점 (EOS) 이 감지될 때까지 기다린 후, 전체 문장을 하나의 단위로 받아들이는 것이 가장 안전하고 정확한 접근법입니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "고객 챗봇에서 LLM이 답변을 만들면서 문장 단위로 위젯에 조금씩 보냅니다. 응답 검사기는 이 문장들을 하나씩 나눠 확인한 뒤 통과 여부를 정합니다. 통과하지 못하면 다시 만들거나 상담원 연결을 제안합니다.",
+    "retry_reason": "low"
+   },
+   "total": 42.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 8,
+    "accuracy": 15,
+    "evidence": 2,
+    "applicability": 17
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 정리된 주문들의 금액을 합산해 정산 보고를 만든다면, 합계 계산에서 어떤 점을 조심하고 그 이유는 무엇인가요?",
+   "answer": "{\n\"answer\": \"결제 성공과 실패 데이터를 구분하여 성공 건만 포함해야 하며, 결제 실패로 인한 금액은 정산에 반영하지 않아야 합니다. 또한 20분 지연으로 인해 데이터가 누락되었거나 중복 처리될 수 있으므로, 각 주문의 고유 식별자 (ID) 를 기준으로 정확히 한 번만 계산하는 것이 중요합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "공연 예매 서비스에서 한 결제사의 응답이 20분간 늦어져 확인 필요 주문이 약 2,300건 쌓였습니다. 정리 후 약 1,960건은 결제 성공, 약 340건은 실패였고, 고객센터에는 '돈은 빠졌는데 표가 없다'는 문의가 약 900건 들어왔습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 54.0,
+   "ce": 0.967,
+   "scores": {
+    "depth": 10,
+    "accuracy": 21,
+    "evidence": 4,
+    "applicability": 19
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 같은 시각의 기록이 여러 건 있을 때, 나눠 주는 순서가 매번 일관되려면 정렬 기준을 어떻게 정하시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"당신은 지원자입니다. 경험은 얕지만 기술적 소양은 있습니다. 질문의 핵심을 놓치지 않고, 모호하지 않게 1~2 문장으로 짧게 답변하세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-05",
+    "followup": null,
+    "situation": "관제 화면은 지난 비행 기록을 날짜, 드론, 임무별로 찾아봅니다. 기록이 많아 한 번에 주지 않고 나눠 줍니다. 조회하는 도중에도 새 기록이 계속 들어옵니다. 기록은 비행 시각 기준으로 정렬되어 보입니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 0.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 9,
+   "question": "관제 화면에서 기록을 계속 이어 받는데, 방금 받은 마지막 항목과 같은 시각의 기록이 두 건 더 있다면 어떤 문제가 생길까요?",
+   "answer": "{\n  \"answer\": \"비행 시각 기준 정렬 시 동일한 시각에 중복된 기록이 발생하면 데이터가 겹쳐서 분석 오류를 유발할 수 있습니다.\",\n  \"reasoning\": \"지원자는 CSV 파일 처리 및 함수 분리 경험을 바탕으로, 입력 데이터의 중복이나 정렬 오류가 시스템 전체에 미치는 영향을 추론했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-05",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "관제 화면은 지난 비행 기록을 날짜, 드론, 임무별로 찾아봅니다. 기록이 많아 한 번에 주지 않고 나눠 줍니다. 조회하는 도중에도 새 기록이 계속 들어옵니다. 기록은 비행 시각 기준으로 정렬되어 보입니다.",
+    "retry_reason": "low"
+   },
+   "total": 17.0,
+   "ce": 0.615,
+   "scores": {
+    "depth": 3,
+    "accuracy": 7,
+    "evidence": 1,
+    "applicability": 6
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 12.6,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2220,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2970,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2000,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3420,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3380,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3920,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2630,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6420,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3030,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6440,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2930,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5650,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1790,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6480,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2840,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6920,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3050,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4020,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1790,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5240,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 10120,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "B07",
+ "run": 2,
+ "persona": "weak",
+ "application_id": 60,
+ "seconds": 148.5,
+ "answer_latency_s": [
+  5.7,
+  7.9,
+  7.9,
+  11.0,
+  10.8,
+  8.4,
+  10.7,
+  11.3,
+  6.7,
+  16.2
+ ]
+}

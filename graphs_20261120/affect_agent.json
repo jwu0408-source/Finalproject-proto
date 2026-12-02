@@ -1,0 +1,47 @@
+{
+ "nodes": [
+  "__end__",
+  "__start__",
+  "agent",
+  "check",
+  "tools"
+ ],
+ "edges": [
+  {
+   "from": "__start__",
+   "to": "agent",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "agent",
+   "to": "check",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "agent",
+   "to": "tools",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "check",
+   "to": "__end__",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "check",
+   "to": "agent",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "tools",
+   "to": "agent",
+   "conditional": false,
+   "label": null
+  }
+ ]
+}

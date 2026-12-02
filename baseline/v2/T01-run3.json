@@ -1,0 +1,608 @@
+{
+ "session": {
+  "start_band": "상",
+  "band_source": "coding_result",
+  "topic_order": [
+   "MED",
+   "TKT",
+   "DRN",
+   "CSB",
+   "PAY",
+   "FAC"
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "오더노트에서 주문 저장과 재고 차감을 하나의 트랜잭션으로 묶으셨는데, 그렇게 결정한 이유와 고려했던 다른 방법이 있었는지 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"주문 저장과 재고 차감을 단일 트랜잭션으로 묶은 이유는 결제 중복 요청 시 두 번의 재고가 차감되는 치명적 오류를 방지하기 위함입니다. 이전에는 서로 다른 트랜잭션이므로 같은 주문이 두 번 처리될 경우 재고가 0 이 되어 팔 수 없는 좌석이 남는 문제가 발생했기 때문입니다. 고려했던 대안으로는 멱등 키를 도입하여 중복 요청을 서버에서 필터링하는 방식이나, 결제 확인·취소·재시도 사이의 상태 전이를 명시적으로 문서화하여 코드 리뷰 기준 삼는 것이었습니다. 최종적으로 트랜잭션 병합은 데이터 일관성을 보장하고, 동시에 상태 전이 표와 멱등 키 검증 테스트를 추가하여 시스템의 견고성을 높이는 데 결정적이었습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "주문 저장과 재고 차감을 하나의 트랜잭션으로 처리하고, 재요청에는 기존 결과를 반환했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "출시나 배포를 앞두고 본인이 만든 결과물에서 오류나 위험해 보이는 점을 발견했던 경험을 말씀해 주세요. 그때 무엇을 했고 팀에 어떻게 알렸나요?",
+   "answer": "결제 연동 기능을 배포하기 이틀 전, 제가 작성한 환불 처리 로직을 마지막으로 점검하다가 부분 환불과 전체 환불이 동시에 요청되는 경우 중복 환불이 이뤄질 수 있다는 점을 발견했습니다. 정상 흐름에서는 문제가 없어서 리뷰와 테스트를 모두 통과한 상태였지만, 동시성 상황은 테스트 케이스에 아예 없었던 터라 제가 직접 시나리오를 만들어 재현해 보았고, 실제로 드물게 발생한다는 것을 확인했습니다. 저는 발견 즉시 숨기거나 혼자 조용히 고치기보다 팀 채널에 재현 절차, 영향 범위(금전 손실 가능성), 제가 놓친 원인을 먼저 공유했습니다. 일정을 하루 미룰지, 기능을 제한해서 예정대로 나갈지를 PM과 함께 논의했고, 제 판단으로는 금전 문제라 일정보다 안전이 우선이라고 의견을 냈습니다. 결국 환불 요청에 멱등 키와 행 단위 잠금을 적용해 수정하고, 동시 요청 테스트를 추가한 뒤 하루 늦게 배포했습니다. 다만 잠금 방식은 트래픽이 크게 늘면 병목이 될 수 있어서, 이후 큐 기반 순차 처리로 바꾸는 방안을 백로그에 남겼고, 그 부분은 아직 완전히 검증하지 못한 한계로 남아 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "INT",
+    "followup": null,
+    "ref_value": "INT",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.01,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "career#1에서 주문 데이터를 다루신 경험을 바탕으로, 이 상황에서 A의 낮은 지표를 모델 문제로 결론 내리기 전에 어떤 순서로 데이터를 나눠 확인하시겠어요?",
+   "answer": "{\n  \"answer\": \"병원별 환자군과 응급 비율을 고려해 데이터 세그먼트를 나누고, 영상 수가 적은 병원은 제외하여 비교할 수 있는 최소 단위만 분석합니다. 촬영 부위와 같은 조건이 동일한 그룹 내에서 A 와 B 의 성능 차이를 확인한 뒤, 병원 간 구조적 차이가 모델 문제인지 운영 방식 차이인지 구분합니다. 주문·재고 API 개발 경험에서 배운 바와 같이, 단순 집계보다는 세분화된 데이터로 접근해야 올바른 결론을 내릴 수 있습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "루미스캔 영상 판독 지표(정확도 등)를 병원 A와 B에서 비교했더니 A가 크게 낮았습니다. 병원마다 환자군, 응급 비율, 장비가 다릅니다. 지표는 병원 단위로만 집계되고 있고, 일부 병원은 영상 수가 적습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "weakness_summary",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 58.0,
+   "ce": 0.969,
+   "scores": {
+    "depth": 11,
+    "accuracy": 21,
+    "evidence": 4,
+    "applicability": 22
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떤 순서로 좁혀 가시겠습니까? 또 이미 이중 확정된 좌석은 어떻게 수습하시겠어요?",
+   "answer": "{\n  \"answer\": \"우선 재시작 후 동일한 메시지를 다시 수신한 원인인 '메시지 큐의 중복 처리'를 확인하고, 그다음으로 두 사용자에 대한 확정 이벤트가 서로 다른 순서로 처리되었는지 로그와 상태 전이 기록을 통해 순서 문제를 진단합니다. 이미 이중 확정된 좌석은 현재 취소 대기 중인 경우 즉시 취소 처리하고, 입장 예정인 경우에도 해당 사용자에게는 확정 상태를 유지하되 나머지 사용자는 재배정 가능 상태로 변경하여 혼란을 최소화합니다. 이후 좌석 확정 작업자의 재시작 로직에 대해 '메시지 수신 후 상태 변경 확인'과 '중복 메시지 필터링'을 추가하고, 인기 예매 시 기록 쌓기로 인한 지연 문제를 해결하기 위해 Redis 를 활용한 비동기 처리와 구조화 로그를 도입하여 정합성과 처리량을 동시에 확보합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-12",
+    "followup": null,
+    "situation": "티켓 예매 줄서기 서비스에서 좌석 확정 이벤트를 소비하던 작업자가 재시작된 뒤 같은 메시지를 다시 받았습니다. 그 결과 한 좌석이 두 사용자에게 확정됐고, 그중 일부는 이미 취소 대기 상태였습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 42.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 9,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떤 순서로 좁혀 가시겠어요? 또 이미 노출된 데이터는 어떻게 수습하시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 풍부한 지원자입니다. 구체적인 사례와 선택한 이유, 한계나 대안까지 5~6문장으로 답하세요.\\n지원자 배경: 주문·재고 REST API 개발, PostgreSQL 조회 개선, 결제 중복 요청 방지 / 기술: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, 상태 전이, 모듈 분리, Redis, 비동기 작업, 구조화 로그\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n새 펌웨어가 노출 기본값을 바꿔 밝은 화면의 QR이 하얗게 날아간 것이 원인이었습니다. 휴대폰 화면 밝기가 높을수록 QR의 검은 칸까지 밝게 찍혀 스캐너가 칸을 구분하지 못했습니다. 종이에 인쇄된 QR이나 어두운 화면은 내는 빛이 적어 영향이 작았습니다. 그 공연 전 주에 공연장 단말 일부부터 새 펌웨어를 올리는 단계 배포를 시작했기 때문에, 새 버전 단말이 놓인 게이트에서만 실패가 늘었습니다. 기여 요인은 두 가지입니다. 배포 전 시험 입장은 실내 조명 아래 몇 장으로만 했습니다. 또 스캐너의 노출 값을 단말 설정이 아니라 펌웨어 기본값에 맡겨 두어, 변경 내역에 노출 값 변경이 적혀 있었는데도 단말 동작이 바뀐다는 점을 아무도 확인하지 않았습니다.\\n---\\n데이터팀 당번은 신입을 포함해 돌아가며 맡고, 매일 오전 9 시 30 분에 점검표 네 항목 (키 불일치 행, 빈 판독, 처리량 급감, 비식별 검사 실패) 을 확인해 운영 채널에 남깁니다. INC-MED-12 이후 집계 작업은 날짜 묶음이 닫힌 뒤에만 돌므로, 당번은 그 표시부터 봅니다. 기준을 넘으면 원인이 병원 쪽 전송 지연인지 우리 쪽 집계 작업인지 먼저 나눕니다. 한 달 결과는 TST-MED-04처럼 정리합니다.\\n\\n점검 결과에는 항목별 값과 기준을 넘었는지를 함께 적어, 다음 당번이 전날 상황을 이어서 볼 수 있게 합니다. 기준을 넘은 날은 나눠 본 원인도 함께",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-22",
+    "followup": null,
+    "situation": "스카이패스는 고객사마다 여러 창고가 있고, 운영자는 맡은 창고의 드론과 기록만 볼 수 있어야 합니다. 일부 운영자가 권한을 회수당한 직후에도 다른 창고의 기록을 조회했다는 제보가 들어왔습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 5.0,
+   "ce": 0.016,
+   "scores": {
+    "depth": 1,
+    "accuracy": 2,
+    "evidence": 1,
+    "applicability": 1
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": 5,
+   "question": "이 상황에서 원인을 어떤 순서로 좁혀 가시겠습니까? 또 화면의 위치 순서가 꼬이지 않게 어떻게 대응하시겠어요?",
+   "answer": "{\n  \"answer\": \"먼저 클라우드로 한꺼번에 도착한 메시지의 일련번호와 도착 시각 중 어떤 키를 사용했는지 확인하여, 시간 기반 저장으로 인한 중복 기록의 원인을 규명하겠습니다. 그다음 서버 로그와 실제 화면 그리기 순서를 비교해 데이터 흐름과 렌더링 로직 사이의 불일치를 파악하고, 응급 영상 등 예외적인 위치 데이터를 처리하는 규칙을 재검토하겠습니다. 대응책으로는 메시지 도착 시 일련번호를 우선적으로 사용하여 중복을 방지하고, 순서 갱신이 멈추면 마우스 이벤트만 믿지 않고 일정 간격으로 실제 화면 위치를 다시 확인해 목록 밖이면 자동으로 초기화하도록 개선하겠습니다. 또한 화면이 받은 데이터와 실제로 그린 순서를 짧게 기록해 두 값이 오래 다르면 운영 채널에 즉시 알림을 띄우고, 여러 화면 전환이나 큰 영상 여는 도중 발생하는 마우스 이동 시나리오도 테스트 케이스로 추가하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-05",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "드론 관제 시스템에서 인터넷이 끊겼다 복구되자, 기체가 쌓아 둔 위치 정보가 한꺼번에 전송되었습니다. 이후 관제 화면에서 드론이 과거 위치로 되돌아가 보이고 같은 위치가 중복 저장되었습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 36.0,
+   "ce": 0.792,
+   "scores": {
+    "depth": 8,
+    "accuracy": 12,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떤 순서로 좁혀 가시겠습니까? 또 이미 남은 빈 대화와 순번을 잃은 고객은 어떻게 수습하시겠어요?",
+   "answer": "{\n  \"answer\": \"배포 시 상담원 연결 대기 중 재접속이 발생해 순번 유실과 빈 대화가 발생한 것으로 판단됩니다. 먼저 Redis 기반의 상태 전이 로직과 비동기 작업 처리 흐름을 추적하여, 재접속 시 기존 큐에서 순번을 제거하지 않고 새 서버로 올바르게 전달되는지 확인하겠습니다. 동시에 PostgreSQL 의 조회 성능 개선 작업으로 인한 데이터 불일치 가능성도 SQL 로그와 구조화 로그를 분석해 원인을 좁힙니다. 수습 측면에서는 이미 보존된 대화 내용을 바탕으로 고객에게 재접속 사실을 알리고, 카드사 등 긴급 요청자에게는 직접 연락을 유도하는 프로세스를 재설계하겠습니다. 빈 대화 배정 로직은 상담원 연결 대기 중이 아닌 경우에만 적용되도록 수정하고, 순번 유실 방지를 위해 상태 전이 시점의 데이터 무결성을 강화할 계획입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "상담 챗봇 서비스가 서버를 한 대씩 내리며 배포하는 중이었습니다. 상담원 이관 대기 중이던 일부 고객의 위젯이 다른 서버로 재접속했고, 상담 시스템에는 내용 없는 빈 대화가 남았습니다. 고객은 대기 순번을 잃었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 42.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 8,
+    "accuracy": 16,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "중복 요청을 다뤄 본 경험을 바탕으로, 이 상황에서 결제 재시도 시 멱등 키를 언제 어떻게 다뤄야 하는지, 그 판단 근거를 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"네트워크 불안정성으로 인해 동일한 결제 요청이 서버에 두 번 도착할 수 있으므로, 각 결제 시도마다 고유한 멱등 키를 생성하여 데이터베이스에 저장합니다. 재시도 시에는 이 저장된 멱등 키를 그대로 활용하고 새 키를 만들지 않아서, 이미 처리된 요청은 중복 승인 없이 처음 결과를 반환합니다. 중요한 판단 근거는 멱등 키를 '요청 전송 시'가 아닌 '결제 시도 시작 시' 한 번만 생성해야 하며, 재시도 간격을 정해 두어 결제사 부하를 분산시키는 것입니다. 연결이 끊긴 경우 즉시 재시도가 아니라 실패 상태로 대기하고 응답 확인을 통해 상태를 확정하며, 장애 시뮬레이션 테스트에서 이중 승인 문제를 완벽하게 차단했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "페이셈은 결제 요청마다 고유한 멱등 키를 붙입니다. 모바일 구매자 앱에서 결제 중 네트워크가 끊겨 같은 결제가 재시도되면 구매자 카드에서 돈이 두 번 빠질 위험이 있고, 결제사가 느릴 때는 재시도가 몰려 부하가 더 커집니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 66.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 12,
+    "accuracy": 25,
+    "evidence": 5,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 같은 원인의 알림인지 판단하는 기준을 어떻게 정하고, 어떤 자료구조로 묶어 처리하시겠어요? 그 선택의 이유도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"같은 원인을 판단하기 위해 센서 ID 와 측정값의 변화율, 그리고 과거 경보 로그를 결합하여 유사한 패턴을 매칭하는 기준을 정했습니다. 이를 위해 Redis 의 Set 구조와 ZSet(순차 우선순위) 을 활용하여 동일한 설비 내 중복 경보를 실시간으로 그룹화하고, 일정 시간 동안 지속되지 않는 일시적 이상은 자동으로 필터링합니다. 선택의 이유는 Redis 가 비동기 작업과 빠른 조회 속도를 제공하므로, 대량의 센서 데이터를 즉시 처리하고 담당자가 중요한 위험 신호만 선별할 수 있도록 효율성을 극대화하기 때문입니다. 또한, 매칭된 경보 그룹에는 과거 유사 사례와 현재 측정값의 편차 비율을 함께 저장하여 정비 담당자가 직관적으로 판단할 수 있도록 구조화했습니다. 이 과정에서 발생한 학습 데이터는 PostgreSQL 에 영구 저장되며, 다음 모델의 예측 정확도 향상을 위한 피드백 루프로 활용됩니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-27",
+    "followup": null,
+    "situation": "설비 이상 탐지 시스템에서 같은 원인으로 센서 알림이 설비마다 수십 건씩 쏟아집니다. 정비 담당자는 알림을 읽지 않거나 꺼 버리기 시작했고, 중요한 알림이 묻힐 위험이 커졌습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "total": 41.0,
+   "ce": 0.993,
+   "scores": {
+    "depth": 8,
+    "accuracy": 14,
+    "evidence": 3,
+    "applicability": 16
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "지원자님이 이 상황의 담당자라면 원인을 어떤 순서로 좁혀 가시겠어요? 또 촬영이 멈춘 장치는 어떻게 수습하시겠어요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<thinking>\\n\\nThe user wants me to act as an experienced job applicant responding to a specific interview question.\\n\\n**Context:**\\n- **Role:** Experienced Job Applicant (Python, FastAPI, PostgreSQL, Redis, etc.)\\n- **Task:** Answer the interview question about troubleshooting a camera gateway issue in 5-6 sentences.\\n- **Question:** As the person in charge of this situation, how would you narrow down the cause? How would you handle the device that stopped filming?\\n- **Situation:** Camera gateway sends video to hospital server. After a long network outage, storage is full and filming stopped. Cleanup jobs are still running.\\n- **Reference Knowledge:** The camera gateway handles video reception, temporary storage, transmission, and emergency triage inference. Network outages cause backlog. Heat can stop inference. Resources (storage, transmission, heat, inference) compete. Currently, only one rule exists for emergency prioritization, making it hard to predict delays when multiple constraints exist.\\n- **Hypotheses from Reference:** 1. Network switch reset after power outage (but remote access and status reports were working). 2. Camera equipment transmission target settings reset (records show \\\"connection refused\\\"). 3. Reception service not running (only old config files in auto-start list).\\n- **Constraint:** Do not cite documents. Write as if the applicant personally experienced this. No numbers. 5-6 sentences.\\n\\n**Analysis of the Situation:**\\n1. **Symptom:** Filming stopped, storage full, cleanup running.\\n2. **Network Issue:** Long outage, but remote access/status reports were working (contradicts hypothesis 1). Transmission target settings show \\\"connection refused\\\" (supports hypothesis 2).\\n3. **Service Issue:** Reception service not running (supports hypothesis 3).\\n4. **Cleanup:** Running, but storage is full. This suggests the cleanup isn't fast enough or the ingestion rate is too high.\\n5. **Inference:** Heat might be an issue if inference stopped, but the main symptom is filming stopping due to storage/network.\\n\\n**Troubleshooting Steps (Logical Order):**\\n1. Check device status/logs first (is it overheating? is the service down?).\\n2. Check network connectivity and transmission settings (why \\\"connection refused\\\"?).\\n3. Check storage usage and",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "situation": "촬영실 게이트웨이는 촬영 영상을 병원 서버로 전송하고, 전송이 끝난 파일은 정리 작업이 지웁니다. 어느 날 네트워크가 오래 끊긴 뒤 저장 공간이 가득 차 촬영이 중단됐습니다. 정리 작업은 계속 돌고 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": true,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 4,
+     "incident": 2
+    }
+   },
+   "total": 8.0,
+   "ce": 0.994,
+   "scores": {
+    "depth": 2,
+    "accuracy": 3,
+    "evidence": 0,
+    "applicability": 3
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 25.7,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2530,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6880,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1940,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5980,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3530,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6990,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3190,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8040,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3030,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5710,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3200,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7780,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2660,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7270,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2950,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6560,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2790,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7080,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3360,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5710,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 10830,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T01",
+ "run": 3,
+ "persona": "strong",
+ "application_id": 64,
+ "seconds": 399.6,
+ "answer_latency_s": [
+  9.8,
+  11.1,
+  12.2,
+  13.2,
+  12.0,
+  12.7,
+  12.5,
+  11.5,
+  12.7,
+  19.0
+ ],
+ "with_coding": true,
+ "offtopic_items_injected": [],
+ "coding_band_given": "상"
+}

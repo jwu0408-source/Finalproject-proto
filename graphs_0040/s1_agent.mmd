@@ -1,0 +1,39 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__(<p>__start__</p>)
+	wait_ct2(wait_ct2)
+	S1\2egrade(S1.grade)
+	S1\2ereview_12(S1.review_12)
+	S1\2ehyde(S1.hyde)
+	S1\2eretrieve(S1.retrieve)
+	S1\2ecritic(S1.critic)
+	S1\2egenerate(S1.generate)
+	S1\2ecross_verify(S1.cross_verify)
+	S1\2ewait_ct_end(S1.wait_ct_end)
+	S1\2efinalize(S1.finalize)
+	a_init(a_init)
+	interviewer(interviewer)
+	tools(tools<hr/><small><em>__tools = review_code, make_hyde, search_units, run_critic, write_problem, fix_problem, verify_problem, use_fallback</em></small>)
+	a_rule(a_rule)
+	__end__(<p>__end__</p>)
+	S1\2egrade --> a_init;
+	S1\2ewait_ct_end -.-> S1\2efinalize;
+	__start__ --> wait_ct2;
+	a_init --> interviewer;
+	a_rule --> S1\2ewait_ct_end;
+	interviewer -.-> a_rule;
+	interviewer -.-> tools;
+	tools -.-> S1\2ewait_ct_end;
+	tools -.-> interviewer;
+	wait_ct2 -.-> S1\2egrade;
+	S1\2efinalize --> __end__;
+	S1\2ewait_ct_end -.-> S1\2ewait_ct_end;
+	interviewer -.-> interviewer;
+	wait_ct2 -.-> wait_ct2;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

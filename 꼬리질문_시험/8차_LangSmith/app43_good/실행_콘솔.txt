@@ -1,0 +1,32 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 17000.17it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   8%|▊         | 32/393 [00:00<00:01, 310.66it/s]Loading weights:  18%|█▊        | 69/393 [00:00<00:00, 338.58it/s]Loading weights:  26%|██▌       | 103/393 [00:00<00:01, 277.19it/s]Loading weights:  41%|████      | 161/393 [00:00<00:00, 380.76it/s]Loading weights:  51%|█████▏    | 202/393 [00:00<00:00, 253.22it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 494.29it/s]
+C:\big21\interview\.venv-app\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/202 [00:00<00:04, 42.33it/s]Loading weights:  57%|█████▋    | 115/202 [00:00<00:00, 616.89it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 635.61it/s]
+[    18s] 온프레미스 모델: qwen3.5:4b
+[    18s] 지원 건 43 상태 ('coding',)
+[    35s] 면접 시작. 첫 질문 payload 키: ['item', 'kind', 'kind_name', 'min_tier', 'phase', 'question', 'situation', 'topic', 'total', 'track']
+[    47s] 문항 1 [q1] 주제#0 답변유형=good (생성 12s, 644자) 질문: 잘못된 날짜와 비어 있는 금액을 자동으로 채우지 않고 확인 목록에 남기기로 하셨는데, 그렇게 정한 이유와 고민하셨던 다른 방법
+[    53s]    답변 처리 7s
+[    61s] 문항 2 [q2] 주제#0 답변유형=good (생성 7s, 486자) 질문: 함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?
+[    70s]    답변 처리 9s
+[    79s] 문항 3 [main] 주제#1 답변유형=good (생성 9s, 657자) 질문: 영업지원 때 월말 매출 파일을 다루던 경험을 떠올려, 이 상황에서 내역을 나눠 받을 때 어떤 문제가 생길 수 있고 어떤 기준으
+[    93s]    답변 처리 14s
+[   102s] 문항 4 [main] 주제#2 답변유형=good (생성 9s, 609자) 질문: 지원자님이 이 상황의 담당자라면 원인을 어떤 순서로 좁혀 가시겠어요? 시험 환경에서 드러나지 않은 이유도 함께 말씀해 주세요.
+[   115s]    답변 처리 13s
+[   124s] 문항 5 [main] 주제#3 답변유형=good (생성 8s, 550자) 질문: 이 상황에서 애매하거나 예상 밖인 발화가 들어올 때, 챗봇이 어떻게 동작해야 하는지 판단 기준과 이유를 말씀해 주세요.
+[   136s]    답변 처리 13s
+[   144s] 문항 6 [main] 주제#4 답변유형=good (생성 8s, 566자) 질문: 이 상황에서 같은 이벤트가 다시 들어와도 금액이 중복되지 않게 하려면 집계 방식을 어떻게 설계하시겠어요? 선택 이유도 말씀해 
+[   181s]    답변 처리 37s
+[   190s] 문항 7 [f1] 주제#4 답변유형=good (생성 9s, 663자) 질문: 처리 완료 플래그를 저장하는 방식과 원자적 갱신 문제를 어떻게 해결하시겠어요. 또 재시작 시 중복 처리가 다시 발생하지 않도록
+[   271s]    답변 처리 81s
+[   283s] 문항 8 [f2] 주제#4 답변유형=good (생성 12s, 789자) 질문: 인기 구역에 요청이 몰려 작성자가 병목이 되는 상황을 고려할 때, 지원자는 어떤 기준으로 구역을 나누고 이를 어떻게 동적으로 
+[   317s]    답변 처리 34s
+[   334s] 문항 9 [main] 주제#5 답변유형=good (생성 17s, 654자) 질문: 이 상황에서 지점 수가 늘어 계산이 오래 걸린다면, 어떤 기준으로 계산 시간과 경로 품질 사이의 균형을 정하시겠어요?
+[   347s]    답변 처리 13s
+[   361s] 문항 10 [main] 주제#6 답변유형=good (생성 14s, 664자) 질문: 이 상황에서 같은 설비의 반복 알림을 줄이려면 알림 데이터를 어떤 자료구조로 관리하고 어떤 기준으로 묶겠습니까? 이유도 말씀해
+[   379s]    답변 처리 18s
+[   379s] 면접 종료 (진행 10문항 응답)
+저장 완료. 불일치 0 문항 10

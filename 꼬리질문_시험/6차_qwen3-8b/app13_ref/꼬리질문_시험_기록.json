@@ -1,0 +1,1044 @@
+{
+ "application_id": 13,
+ "session_id": 79,
+ "thresholds": {
+  "deep": 70,
+  "low": 40,
+  "ce_min": 0.4,
+  "nli": [
+   0.3,
+   0.6
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.947,
+   "next_expected": "q2",
+   "next_actual": "q2",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 76,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "resume",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스를 선택한 과정과 다른 후보를 두고 고민한 점을 들려주세요.",
+   "answer": "먼저 전제를 말씀드리면, 구체적인 수치는 기억이 정확하지 않아 말씀드리지 않고, 테이블 구조와 쿼리 패턴은 일반적인 주문 조회 화면을 가정해서 설명드리겠습니다. 저는 느린 쿼리 로그에서 대상 쿼리를 먼저 뽑고, 운영과 비슷한 데이터로 채운 테스트 DB에서 EXPLAIN과 EXPLAIN ANALYZE로 현재 실행 계획을 확인했습니다. 조건은 '매장 ID로 필터링하고, 기간 범위와 상태를 걸고, 최신순 정렬 후 페이징'하는 형태였는데, 기존에는 단일 인덱스 하나만 타서 많은 행을 읽고 filesort가 발생하는 것이 문제였습니다. 후보는 세 가지였습니다. 첫째는 단일 컬럼 인덱스를 각각 추가하는 방법인데, 옵티마이저가 하나만 고르거나 index merge를 하면서 정렬 비용이 남았습니다. 둘째는 (매장ID, 상태, 주문일시) 복합 인덱스, 셋째는 (매장ID, 주문일시, 상태) 순서였습니다. 복합 인덱스는 동등 조건 컬럼을 앞에, 범위와 정렬 컬럼을 뒤에 두는 원칙에 따라 판단했고, 상태를 앞에 두면 상태 미선택 조회에서 활용이 어렵고 상태 값이 몇 종류뿐이라 선택도도 낮아 (매장ID, 주문일시, 상태) 쪽을 비교했습니다. 두 안 모두 실제 쿼리 패턴별로 실행 계획을 비교해 읽은 행 수, 정렬 단계 유무, 실행 시간을 봤고, 정렬을 인덱스로 해결하면서 상태 조건 유무와 관계없이 쓰일 수 있는 안을 선택했습니다. 다만 인덱스가 늘면 쓰기 비용과 저장 공간이 늘어나므로, 중복되는 기존 인덱스는 사용 여부를 확인한 뒤 정리했습니다. 예외 상황으로는 특정 매장에 데이터가 몰려 통계가 왜곡되는 경우를 확인했고, 이때 옵티마이저가 엉뚱한 인덱스를 고르면 통계 갱신이나 힌트를 최후의 수단으로 고려하기로 했습니다. 검증은 배포 전 스테이징에서 동일 쿼리를 반복 측정하고, 배포 후에는 느린 쿼리 로그와 응답 시간 모니터링으로 개선 여부와 쓰기 지연 부작용이 없는지 확인했습니다.",
+   "comment": null,
+   "consistency": "일부 불일치",
+   "follow_check": "오더노트에서 실제로 쓴 쿼리와 적용한 인덱스, 실행 계획에서 읽은 행 수·정렬 단계 변화, 테스트 환경(로컬 10만 건 대비 스테이징·운영 배포 여부)을 지원자 본인의 기록이나 팀 문서로 확인해 주세요."
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.019,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "value": null,
+    "deficit": "결핍 가치 없음 (1차 인계 없음)",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?",
+   "answer": "이전 팀 프로젝트에서 사내 공지 앱의 알림 기능을 만들 때, 동료 개발자와 구현 방식이 달랐던 경험을 말씀드리겠습니다. 저는 구현이 빠른 폴링 방식을 주장했고, 동료는 서버 푸시 방식을 주장했습니다. 저는 먼저 상대 의견이 왜 나왔는지 물었고, 동료가 실시간성과 배터리 소모를 걱정한다는 걸 알게 됐습니다. 그래서 감정적으로 논쟁하지 않고, 기준을 일정, 유지보수 부담, 사용자 경험 세 가지로 정해 표로 비교했습니다. 폴링은 구현이 단순하고 일정 부담이 적지만 지연과 불필요한 요청이 생기는 단점이 있었고, 푸시는 반응이 빠르지만 인프라 설정과 장애 대응이 복잡했습니다. 정확한 트래픽 수치는 없어서, 사용자 수가 크지 않다는 가정 아래 작은 프로토타입으로 두 방식을 간단히 시험해 보자고 제안했습니다. 결과적으로 1차 출시는 폴링으로 하되, 알림 모듈을 분리해 나중에 푸시로 교체할 수 있게 설계하자고 합의했습니다. 예외 상황으로 합의가 안 될 경우를 대비해 팀장님께 기준표를 공유해 판단받기로 했지만, 다행히 그럴 필요는 없었습니다. 출시 후에는 알림 지연과 오류 로그를 확인하며 검증했고, 지연 문제가 커지면 전환하기로 기준을 정해 두었습니다. 이 경험으로 의견 충돌은 누가 맞느냐가 아니라 기준을 함께 세우고 검증 가능한 방법으로 푸는 과정이라는 걸 배웠습니다.",
+   "comment": null,
+   "consistency": "해당 없음",
+   "follow_check": "합의 내용을 문서로 남겼는지, 본인 의견과 다른 결정이 났을 때 따른 경험이 있는지, 그리고 다른 직무(BE, FE 등)에 필요한 정보를 먼저 묻고 넘겨준 사례가 있는지 추가로 확인해 주세요."
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "78.00",
+   "ce": 0.996,
+   "next_expected": "f1",
+   "next_actual": "f1",
+   "match": true,
+   "why": "점수 78.00 ≥ 70, CE 0.996 ≥ 0.4 → 꼬리",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-TKT-3#s11",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-TKT-3#s38",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-TKT-3#s10",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-TKT-3#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-TKT-3#s29",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 80,
+    "sit_len": 99,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "티켓 예매 서비스는 결제사의 결제 결과 알림을 HTTP 요청으로 받습니다. 같은 결제의 알림이 여러 번 오거나 순서가 뒤바뀌어 오고, 일부 결제는 알림이 아예 도착하지 않습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 19,
+    "accuracy": 27,
+    "evidence": 5,
+    "applicability": 27
+   },
+   "min_tier": 3,
+   "question": "백엔드 API에서 중복 요청과 상태 전이를 다룬 경험을 바탕으로, 이 상황에서 결제 상태가 틀어지지 않게 어떤 기준으로 판단할지 말씀해 주세요.",
+   "answer": "저는 결제 상태를 '알림이 온 순서'가 아니라 '결제 번호와 상태 변경 순서'를 기준으로 판단하겠습니다. 웹훅은 중복되거나 뒤바뀌어 올 수 있다고 전제하고, 결제 번호별로 마지막에 반영한 상태 순서를 저장해 두겠습니다. 이미 처리한 알림이거나 더 오래된 알림이면 무시하고 200으로 응답합니다. 승인 이후에 늦게 도착한 '대기' 알림이 상태를 되돌리는 일을 막기 위해, 상태 전이도 허용된 방향으로만 가능하게 제한합니다. 요청 쪽 중복은 주문마다 고유한 멱등 키를 만들어 결제사에 함께 보내는 방식으로 막겠습니다. 서버는 이 키로 이미 처리한 요청인지 먼저 확인하고, 처리 중이면 기다렸다가 같은 결과를 돌려줍니다. 그래서 사용자가 버튼을 다시 누르거나 앱이 재전송해도 주문이 두 개 생기거나 이중 결제가 일어나지 않습니다. 결제사 응답이 없거나 알림이 아예 오지 않은 건은 실패로 단정하지 않고 '확인 필요' 상태로 둡니다. 그리고 일정 시간 뒤 결제사에 직접 조회해 최종 상태를 맞추고, 같은 요청을 다시 보내지는 않습니다. 결과를 모르는 상태에서 재전송하면 중복 결제가 되기 때문입니다. 특정 결제사만 응답이 25초까지 늘고 확인 필요 건이 쌓이는 상황이라면, 그 결제사에 대한 타임아웃과 재시도 상한을 두어 다른 결제사 처리에 영향이 번지지 않게 하고, 조회 작업은 분산해서 돌리겠습니다. 사용자 화면에는 '결제 확인 중'을 명확히 보여 주고 카드 승인 문자가 와도 주문이 확인 중임을 안내하겠습니다. 검증은 같은 알림을 여러 번, 순서를 섞어 보내는 테스트와 알림 누락 시나리오로 하고, 운영에서는 주문 수 대비 승인 수, 확인 필요 건의 체류 시간을 대조해 확인하겠습니다.",
+   "comment": "상태 변경 순서 기준의 중복·역순 무시, 허용된 전이만 반영, 누락 건의 직접 조회라는 핵심이 근거 문서(PRJ-TKT-3#s11)의 방식과 맞고 기술적으로도 정확하다. 멱등 키, 재전송 금지, 결제사별 격리까지 더해 깊이도 좋다. 다만 본인 경험과 수치가 없고 동시성 처리와 파라미터 선택 근거가 약해 구체성 점수는 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 4,
+   "kind": "f1",
+   "topic": "TKT",
+   "band": "상",
+   "depth": 1,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "65.00",
+   "ce": 1.0,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 65.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [
+    [
+     "nli",
+     {
+      "neutral": 0.0268,
+      "entailment": 0.9728,
+      "contradiction": 0.0005
+     },
+     "적합",
+     false
+    ]
+   ],
+   "answer_sim": {
+    "INC-TKT-08#s9": 0.712,
+    "TST-TKT-02#s3": 0.663
+   },
+   "repeat": {
+    "score": 0.432,
+    "prev_a": 0.373,
+    "prev_q": 0.059
+   },
+   "rag_check": [
+    {
+     "id": "INC-TKT-08#s9",
+     "kept": true,
+     "rank": 1,
+     "fusion": true
+    },
+    {
+     "id": "TST-TKT-02#s3",
+     "kept": true,
+     "rank": 2,
+     "fusion": true
+    },
+    {
+     "id": "INC-TKT-05#s7",
+     "kept": true,
+     "rank": 3,
+     "fusion": true
+    },
+    {
+     "id": "INC-TKT-02#s8",
+     "kept": true,
+     "rank": 4,
+     "fusion": true
+    },
+    {
+     "id": "INC-TKT-09#s11",
+     "kept": true,
+     "rank": 5,
+     "fusion": true
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-TKT-08#s10",
+      "INC-TKT-08#s6",
+      "INC-TKT-08#s7",
+      "INC-TKT-08#s11",
+      "INC-TKT-02#s11",
+      "INC-TKT-05#s6",
+      "INC-TKT-10#s9",
+      "INC-TKT-09#s7",
+      "INC-TKT-06#s4",
+      "INC-TKT-10#s7",
+      "INC-TKT-02#s6",
+      "INC-TKT-05#s10",
+      "INC-TKT-02#s9",
+      "INC-TKT-08#s3",
+      "INC-TKT-02#s2",
+      "INC-TKT-10#s6",
+      "INC-TKT-08#s2",
+      "INC-TKT-09#s6",
+      "INC-TKT-01#s6",
+      "INC-TKT-06#s6",
+      "INC-TKT-05#s9",
+      "INC-TKT-04#s4",
+      "INC-TKT-08#s4",
+      "INC-TKT-09#s9",
+      "INC-TKT-17#s4"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "guard",
+    "fixed": false,
+    "q_len": 71,
+    "fu_check": {
+     "by": "code",
+     "issues": {}
+    },
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-11",
+    "repeat": {
+     "score": 0.432,
+     "prev_a": 0.373,
+     "prev_q": 0.059
+    },
+    "router": "concepts",
+    "analysis": "결제 웹훅의 중복 수신 및 순서 역전(out-of-order)을 전제로, 결제 ID별 마지막 반영 상태 시퀀스를 저장해 중복·구버전 이벤트를 무시하고(200 응답) 상태 머신으로 허용된 상태 전이만 가능하게 하는 멱등 이벤트 처리를 제시했다. 요청 측은 주문별 멱등 키(Idempotency Key)를 PG사에 전달하고 서버에서 처리 이력을 선조회하며, 타임아웃·웹훅 누락 건은 '확인 필요(PENDING_VERIFICATION)' 상태로 두고 재전송 없이 PG 조회 API로 정합성을 맞추는 보상 조회(reconciliation) 방식이다. 특정 PG 지연에는 PG별 타임아웃·재시도 상한(격리)과 조회 작업 분산으로 장애 전파를 차단하고, 중복·순서 섞임·누락 테스트와 주문 대비 승인 수 및 확인 필요 건 체류 시간 모니터링을 제안했으나, 지연의 근본 원인 분석, 대안 간 비교와 트레이드오프, 구체적 수치 기준(타임아웃·재시도 값, 조회 주기), 결과 지표가 부족하다.",
+    "concepts": [
+     "웹훅 중복 수신",
+     "이벤트 순서 역전(out-of-order)",
+     "멱등성(Idempotency)",
+     "멱등 키(Idempotency Key)"
+    ],
+    "followup": {
+     "premise": "결제사 응답 지연으로 인해 결제 알림이 늦게 도착하는 상황이 발생했고, 중복 주문이 발생했습니다.",
+     "based_on": "저는 결제 상태를 '알림이 온 순서'가 아니라 '결제 번호와 상태 변경 순서'를 기준으로 판단하겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-TKT-08#s9": 0.712,
+     "TST-TKT-02#s3": 0.663
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "TST-TKT-02#s3"
+    ],
+    "fusion_queries": [
+     "웹훅 중복 수신",
+     "이벤트 순서 역전(out-of-order)",
+     "멱등성(Idempotency)",
+     "멱등 키(Idempotency Key)"
+    ],
+    "gen_evidence_ids": [
+     "INC-TKT-08#s1",
+     "INC-TKT-08#s11",
+     "INC-TKT-08#s2",
+     "INC-TKT-08#s3",
+     "INC-TKT-08#s4",
+     "INC-TKT-08#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-TKT-08#s9",
+     "INC-TKT-08#s10",
+     "INC-TKT-08#s6",
+     "INC-TKT-08#s7",
+     "INC-TKT-08#s8",
+     "TST-TKT-02#s3",
+     "TST-TKT-02#s4"
+    ]
+   },
+   "scores": {
+    "depth": 15,
+    "accuracy": 20,
+    "evidence": 10,
+    "applicability": 20
+   },
+   "min_tier": 2,
+   "question": "결제 상태를 결제 번호와 상태 변경 순서로 판단하는 방식이, 결제사 응답 지연으로 인한 중복 주문 문제에도 적용될 수 있을까요?",
+   "answer": "결제 상태를 결제 번호와 상태 변경 순서로 판단하는 방식은 결제사 응답 지연으로 인한 중복 주문 문제에도 어느 정도 적용될 수 있습니다. 결제 번호를 기준으로 주문을 식별하고, 상태 변경 순서를 통해 결제 상태를 추적하면, 중복 결제를 방지할 수 있습니다. 다만, 결제사 응답 지연 시 상태 변경 정보가 지연되어 도착할 수 있으므로, 상태 변경 순서를 기준으로 판단할 때는 시간대나 지연 시간을 고려해야 합니다. 이와 달리, 결제 상태를 실시간으로 확인하는 방식은 정확도가 높지만, 시스템 부하가 커질 수 있습니다. 따라서, 결제 번호와 상태 변경 순서를 병행하여 판단하는 방식이 현실적인 접근일 수 있습니다. 예외 상황에서는 결제 상태를 별도의 검증 로직으로 확인하여 중복 주문을 방지해야 합니다.",
+   "comment": "답변은 결제 번호와 상태 변경 순서를 기준으로 판단하는 방식의 적용 가능성에 대해 기본적인 이해를 보여주고 있으며, 현실적인 접근 방식을 제시함. 다만, 회사 근거 문서에 나온 멱등 키, 트랜잭션 처리, 상태 전이표 등 구체적인 기술적 해결 방안에 대한 언급이 부족하여, 기술적 정확성과 적용 가능성 점수에 영향을 미침. doc_id=INC-TKT-08#s9에 나온 멱등 키와 트랜잭션 처리 방식은 답변에 반영되지 않았음.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "topic": "DRN",
+   "band": "상",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "59.00",
+   "ce": 0.997,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 59.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-DRN-04-P#s4",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-DRN-02-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-DRN-08-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-DRN-07-P#s4",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-DRN-04-P#s3",
+      "INC-DRN-04-P#s1",
+      "INC-DRN-02-P#s3",
+      "INC-DRN-04-P#s2",
+      "INC-DRN-02-P#s4",
+      "INC-DRN-07-P#s3"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 61,
+    "sit_len": 121,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "situation": "스카이패스의 임무 대기열에서 같은 경로의 임무가 두 번 만들어져 중복 실행되었습니다. 운영자가 임무 생성 버튼을 누른 뒤 응답이 느려지자 다시 누른 것으로 보이며, 서버 로그에는 두 요청이 거의 동시에 찍혀 있습니다.",
+    "type_pick": "incident_any_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 12,
+    "accuracy": 21,
+    "evidence": 5,
+    "applicability": 21
+   },
+   "min_tier": 3,
+   "question": "지원자라면 이 상황에서 중복 실행의 원인을 어떤 순서로 좁혀 가고, 이미 실행된 임무는 어떻게 대응하시겠어요?",
+   "answer": "먼저 서버 로그에서 두 요청의 시간, 요청 ID, 사용자 정보를 확인해서 정말 같은 운영자가 같은 내용으로 두 번 보낸 건지부터 볼 것 같습니다. 그다음 임무 생성 API가 요청을 받았을 때 같은 경로의 임무가 이미 있는지 확인하는 부분이 있는지 살펴보고, 응답이 느려진 이유도 같이 찾아보겠습니다. 이미 실행된 임무는 우선 실행 중인 것을 확인해서 하나는 중단하고, 같은 경로로 중복 실행된 결과가 있으면 정리해서 운영자에게 상황을 공유하겠습니다. 그리고 재발하지 않도록 버튼을 누르면 바로 비활성화하고, 서버에서도 같은 요청이 중복으로 들어오지 않게 막는 쪽으로 개선하겠습니다.",
+   "comment": "원인 확인 순서와 사후 대응, 재발 방지의 큰 흐름은 맞고 질문에 충실히 답했다. 다만 동시 요청에서 단순 존재 확인이 깨질 수 있다는 점과 서버 측 멱등 처리의 구체 방식, 트레이드오프, 경험 근거가 빠져 깊이와 구체성이 낮다. 중복 요청을 구분해 한 번만 처리해야 한다는 INC-DRN-04-P#s4의 현상과는 방향이 맞다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "topic": "CSB",
+   "band": "상",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "19.00",
+   "ce": 0.944,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 19.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-CSB-3B#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-CSB-3C#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-CSB-3A#s6",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-CSB-3C#s6",
+     "kept": true,
+     "rank": 4
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 74,
+    "sit_len": 120,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "고객사 챗봇이 요금제 개편 후에도 이전 요금을 안내한다는 문의가 들어왔습니다. 같은 주제의 문서가 새 버전으로 갱신됐고, 이전 버전은 시행일이 지나면 효력을 잃습니다. 시행일이 미래인 문서는 예정 안내로만 쓰입니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 3,
+    "accuracy": 8,
+    "evidence": 1,
+    "applicability": 7
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 주문 상태 전이와 데이터 제약을 다룬 경험을 바탕으로, 문서의 유효 여부를 어떤 기준으로 판정하고 어떻게 검증하시겠어요?",
+   "answer": "음, 주문 상태 전이 쪽 경험은 있긴 한데 이 상황에 정확히 어떻게 적용해야 할지는 잘 모르겠습니다. 아마 새 문서가 나왔으니 이전 문서는 안 쓰이게 하고, 잘 나오는지 한번 확인해 보면 되지 않을까 싶습니다.",
+   "comment": "모른다고 인정하고 막연한 방향만 제시했다. 유효 판정 기준, 시행일 경계, 중복 유효 문서 검사, 검증 방법이 모두 빠졌다. 이전 문서를 안 쓰이게 하고 결과를 확인한다는 일반론은 PRJ-CSB-3B#s5의 상황과 어긋나지 않지만 구체성이 거의 없다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 7,
+   "kind": "retry",
+   "topic": "CSB",
+   "band": "중",
+   "depth": 0,
+   "retry_of": 6,
+   "retry_reason": "low",
+   "total": "81.00",
+   "ce": 0.998,
+   "next_expected": "f1",
+   "next_actual": "f1",
+   "match": true,
+   "why": "점수 81.00 ≥ 70, CE 0.998 ≥ 0.4 → 꼬리",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-CSB-02-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-CSB-03-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-CSB-04-P#s6",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-CSB-01-P#s5",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-CSB-02-P#s6",
+      "INC-CSB-03-P#s6",
+      "INC-CSB-01-P#s6"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 56,
+    "sit_len": 105,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "배포 중 서버를 내리자 상담원 이관 대기 중이던 고객 위젯이 다른 서버로 재접속했습니다. 대화는 복원됐지만 상담 시스템에는 원래 이관 요청이 빈 대화로 남고 새 이관 요청이 또 생겼습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 19,
+    "accuracy": 26,
+    "evidence": 9,
+    "applicability": 27
+   },
+   "min_tier": 3,
+   "question": "지원자라면 이 상황에서 원인을 어떤 순서로 좁혀 가고, 재발을 막기 위해 무엇을 먼저 점검하시겠어요?",
+   "answer": "먼저 증상을 세 군데에서 맞춰 보겠습니다. 고객 화면에서는 대기 안내가 사라지고 순번이 뒤로 밀렸고, 상담원 화면에는 빈 대화가 배정됐고, 지표에서는 재연결이 급증했는데 오류율은 평소와 같았습니다. 이걸 보면 서버 장애가 아니라 상태가 이어지지 않은 문제라고 가정하고 좁혀 갑니다. 다음으로 타임라인을 봅니다. 배포 시작 직후 재연결이 늘었고 고객사 쪽 이관 요청이 평소의 약 2배가 됐으니, 서버를 내릴 때 재연결한 대화에서 새 이관 요청이 또 생겼다고 보고 한 대화의 로그를 따라가 확인합니다. 그러면 원래 이관 요청 ID가 어디에 저장돼 있었는지가 핵심인데, 이관 진행 상태가 서버 한 대의 메모리에만 있고 바깥 세션에는 대화 내용과 의도만 있었다면 설명이 맞습니다. 새 서버는 대화는 복원하지만 이관 중이라는 사실을 몰라서 '이관 필요' 규칙을 다시 태워 새 요청을 만들고, 원래 요청은 빈 대화로 남습니다. 여기에 종료 유예 10초가 짧았고, 이관 요청에 중복 방지 키가 없었고, 시험에 이관 대기 상황이 없었던 점이 겹쳤다고 봅니다. 재발 방지로 가장 먼저 점검할 것은 이관 요청 ID, 대기 순번, 이관 단계를 바깥 저장소로 옮기는 일입니다. 대안으로 유예 시간만 늘리는 방법은 쉽지만 대기가 길면 결국 끊기니 임시방편이고, 상태를 외부화하는 게 근본 해결입니다. 그다음 대화 ID 기준 중복 방지 키를 넣어 재연결해도 요청이 한 번만 생기게 하고, 이관 중이면 규칙 평가 전에 상태를 먼저 확인하게 하겠습니다. 검증은 이관 대기 대화가 많은 상태에서 서버를 한 대씩 내리는 시험을 넣고, 배포 중에는 오류율뿐 아니라 이관 요청 수와 빈 대화 수, 순번 변화를 지표로 보면서 이상하면 바로 멈추게 하겠습니다.",
+   "comment": "증상 대조, 타임라인, 로그 추적으로 원인을 좁히고 상태 외부화와 중복 방지 키를 제시한 흐름이 논리적이며, 유예 시간 연장이라는 대안을 한계와 함께 비교했다. 이는 INC-CSB-02-P#s5에 나온 상태 유실과 규칙 재실행 현상에 잘 맞는다. 다만 본인 경험이나 실측 근거가 부족하고 외부화의 트레이드오프와 동시성 문제가 빠져 깊이와 구체성에서 일부 감점했다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 8,
+   "kind": "f1",
+   "topic": "CSB",
+   "band": "상",
+   "depth": 1,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "88.00",
+   "ce": 1.0,
+   "next_expected": "f2",
+   "next_actual": "f2",
+   "match": true,
+   "why": "점수 88.00 ≥ 70, CE 1.0 ≥ 0.4 → 꼬리",
+   "nli_guard": [
+    [
+     "nli",
+     {
+      "neutral": 0.1987,
+      "entailment": 0.7903,
+      "contradiction": 0.011
+     },
+     "적합",
+     false
+    ]
+   ],
+   "answer_sim": {
+    "INC-CSB-02#s9": 0.798,
+    "PRJ-CSB-2#s10": 0.678
+   },
+   "repeat": {
+    "score": 0.27,
+    "prev_a": 0.208,
+    "prev_q": 0.062
+   },
+   "rag_check": [
+    {
+     "id": "INC-CSB-02#s9",
+     "kept": true,
+     "rank": 1,
+     "fusion": true
+    },
+    {
+     "id": "PRJ-CSB-2#s10",
+     "kept": true,
+     "rank": 2,
+     "fusion": true
+    },
+    {
+     "id": "TST-CSB-02#s2",
+     "kept": true,
+     "rank": 3,
+     "fusion": true
+    },
+    {
+     "id": "TST-CSB-02#s3",
+     "kept": true,
+     "rank": 4,
+     "fusion": true
+    },
+    {
+     "id": "PRJ-CSB-2#s12",
+     "kept": true,
+     "rank": 5,
+     "fusion": true
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-CSB-02#s10",
+      "INC-CSB-02#s7",
+      "INC-CSB-02#s6",
+      "INC-CSB-02#s8",
+      "INC-CSB-02#s11",
+      "INC-CSB-02#s5",
+      "INC-CSB-02#s3",
+      "INC-CSB-02#s2",
+      "INC-CSB-02#s4",
+      "INC-CSB-02#s1"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "guard",
+    "fixed": false,
+    "q_len": 65,
+    "fu_check": {
+     "by": "code",
+     "issues": {}
+    },
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-06",
+    "repeat": {
+     "score": 0.27,
+     "prev_a": 0.208,
+     "prev_q": 0.062
+    },
+    "router": "concepts",
+    "analysis": "지원자는 고객·상담원 화면과 지표(재연결 급증, 오류율 정상)를 대조해 서버 장애가 아닌 세션 상태 비연속성 문제로 가정하고, 배포 타임라인과 단일 대화 로그 추적으로 가설을 검증했다. 근본 원인은 핸드오프(상담원 이관) 진행 상태가 서버 인스턴스 로컬 메모리에만 있어, 롤링 배포 중 graceful shutdown 유예(10초) 내에 재연결된 세션에서 규칙 엔진이 이관 요청을 재평가해 중복 생성하고 원본 요청이 빈 대화로 남은 것이다. 재발 방지는 상태 외부화(분산 세션 저장소), 대화 ID 기반 멱등성 키, 규칙 평가 전 상태 확인, 이관 대기 상황의 통합 테스트와 배포 중 지표 기반 중단(롤백) 기준으로 제시했으나, 대안 간 선택 비교와 정량 결과가 부족하다.",
+    "concepts": [
+     "세션 상태 비연속성",
+     "인스턴스 로컬 메모리 상태",
+     "상태 외부화(분산 세션 저장소)",
+     "롤링 배포"
+    ],
+    "followup": {
+     "premise": "지원자는 상태 외부화와 중복 방지 키, 규칙 평가 전 상태 확인을 통해 재발을 방지할 방안을 제시했습니다.",
+     "based_on": "재발 방지로 가장 먼저 점검할 것은 이관 요청 ID, 대기 순번, 이관 단계를 바깥 저장소로 옮기는 일입니다. 대안으로 유예 시간만 늘리는 방법은 쉽지만 대기가 길면 결국 끊기니 임시방편이고, 상태를 외부화하는 게 근본 해결입니다. 그다음 대화 ID 기준 중복 방지 키를 넣어 재연결해도 요청이 한 번만 생기게 하고, 이관 중이면 규칙 평가 전에 상태를 먼저 확인하게 하겠습니다. 검증은 이관 대기 대화가 많은 상태에서 서버를 한 대씩 내리는 시험을 넣고, 배포 중에는 오류율뿐 아니라 이관 요청 수와 빈 대화 수, 순번 변화를 지표로 보면서 이상하면 바로 멈추게 하겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-CSB-02#s9": 0.798,
+     "PRJ-CSB-2#s10": 0.678
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "PRJ-CSB-2#s10"
+    ],
+    "fusion_queries": [
+     "세션 상태 비연속성",
+     "인스턴스 로컬 메모리 상태",
+     "상태 외부화(분산 세션 저장소)",
+     "롤링 배포"
+    ],
+    "gen_evidence_ids": [
+     "INC-CSB-02#s1",
+     "INC-CSB-02#s11",
+     "INC-CSB-02#s2",
+     "INC-CSB-02#s3",
+     "INC-CSB-02#s4",
+     "INC-CSB-02#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-CSB-02#s9",
+     "INC-CSB-02#s10",
+     "INC-CSB-02#s6",
+     "INC-CSB-02#s7",
+     "INC-CSB-02#s8",
+     "PRJ-CSB-2#s10",
+     "PRJ-CSB-2#s11",
+     "PRJ-CSB-2#s14",
+     "PRJ-CSB-2#s15",
+     "PRJ-CSB-2#s17",
+     "PRJ-CSB-2#s3",
+     "PRJ-CSB-2#s4",
+     "PRJ-CSB-2#s7",
+     "PRJ-CSB-2#s8"
+    ]
+   },
+   "scores": {
+    "depth": 20,
+    "accuracy": 28,
+    "evidence": 12,
+    "applicability": 28
+   },
+   "min_tier": 2,
+   "question": "이 상황에서 이관 요청 상태가 서버 메모리에만 저장돼서 발생한 문제라면, 어떤 시나리오에서 다시 발생할 수 있을까요?",
+   "answer": "이관 요청 상태가 서버 메모리에만 저장돼서 발생한 문제라면, 서버 재시작이나 서버 장애로 인해 메모리 데이터가 초기화될 경우 다시 발생할 수 있습니다. 예를 들어, 서버가 정기적으로 재부팅되거나, 장애로 인해 서비스가 중단된 후 복구될 때, 이전 상태 정보가 사라져 이관 요청이 중단되거나 누락될 수 있습니다. 이와 같은 상황에서는 메모리에 저장된 데이터를 지속적으로 저장할 수 있는 DB나 캐시 시스템을 사용하는 것이 더 안정적입니다. 메모리 저장 방식은 성능이 빠르지만, 데이터 지속성에 약점이 있어, 이에 대한 대비가 필요합니다. 예외 상황에서는 로그를 통해 발생한 문제를 추적하고, 서버 상태를 모니터링하여 문제 발생 전에 대응할 수 있도록 해야 합니다.",
+   "comment": "답변은 기술적으로 정확하고, 회사 기술 스택과 실제 장애 사례에 맞는 해결 방안을 제시하고 있다. 다만, 트레이드오프나 다른 방법을 왜 선택하지 않았는지에 대한 설명이 부족하여 깊이가 한계가 있다. 근거 문서 doc_id: PRJ-CSB-2#s3, PRJ-CSB-2#s4, PRJ-CSB-2#s7",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 9,
+   "kind": "f2",
+   "topic": "CSB",
+   "band": "상",
+   "depth": 2,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "70.00",
+   "ce": 1.0,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 70.00 (꼬리 최대 깊이) → 다른 주제",
+   "nli_guard": [
+    [
+     "code",
+     null,
+     "근거 인용 없음",
+     false
+    ],
+    [
+     "llm",
+     {
+      "neutral": 0.8759,
+      "entailment": 0.1219,
+      "contradiction": 0.0022
+     },
+     "적합",
+     true
+    ]
+   ],
+   "answer_sim": {
+    "RES-CSB-03#s6": 0.56,
+    "RES-CSB-03#s8": 0.608
+   },
+   "repeat": {
+    "score": 0.417,
+    "prev_a": 0.188,
+    "prev_q": 0.229
+   },
+   "rag_check": [
+    {
+     "id": "RES-CSB-03#s8",
+     "kept": true,
+     "rank": 1,
+     "fusion": true
+    },
+    {
+     "id": "RES-CSB-03#s6",
+     "kept": true,
+     "rank": 2,
+     "fusion": true
+    },
+    {
+     "id": "RES-CSB-03#s4",
+     "kept": true,
+     "rank": 3,
+     "fusion": true
+    },
+    {
+     "id": "RES-CSB-03#s9",
+     "kept": true,
+     "rank": 4,
+     "fusion": true
+    },
+    {
+     "id": "RES-CSB-03#s1",
+     "kept": true,
+     "rank": 5,
+     "fusion": true
+    }
+   ],
+   "defense": {
+    "by": "guard",
+    "fixed": false,
+    "q_len": 84,
+    "fu_check": {
+     "by": "code",
+     "fixed": true,
+     "issues": {
+      "weak_anchor": true
+     },
+     "q_before": "이관 요청 상태를 외부 저장소에 옮기면, 상담원 여유 정보 실시간 공유가 어려운 상황에서는 어떻게 해결할 수 있을까요?",
+     "after_fix": {}
+    },
+    "over_len": false,
+    "len_forced": "safe_template",
+    "forbid_hits": []
+   },
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-06",
+    "repeat": {
+     "score": 0.417,
+     "prev_a": 0.188,
+     "prev_q": 0.229
+    },
+    "router": "concepts",
+    "analysis": "메모리 저장 방식의 데이터 지속성 부족으로 인한 이관 요청 상태 손실 문제는 캐시 동시 만료 또는 서버 재시작 시 발생할 수 있으며, DB 또는 캐시 시스템을 통한 지속성 보장이 필요하다. 로그 및 모니터링을 통한 예방적 대응이 요구된다.",
+    "concepts": [
+     "메모리 저장",
+     "캐시 동시 만료",
+     "서버 재시작",
+     "DB 지속성"
+    ],
+    "followup": {
+     "premise": "상담원 쪽 여유를 알려면 고객사 상담 시스템의 정보가 실시간으로 필요합니다.",
+     "based_on": "이관 요청 ID, 대기 순번, 이관 단계를 바깥 저장소로 옮기는 일입니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": true,
+    "situation": "",
+    "answer_sim": {
+     "RES-CSB-03#s6": 0.56,
+     "RES-CSB-03#s8": 0.608
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "RES-CSB-03#s6"
+    ],
+    "fusion_queries": [
+     "메모리 저장",
+     "캐시 동시 만료",
+     "서버 재시작",
+     "DB 지속성"
+    ],
+    "gen_evidence_ids": [
+     "RES-CSB-03#s8"
+    ],
+    "eval_evidence_ids": [
+     "RES-CSB-03#s8",
+     "RES-CSB-03#s1",
+     "RES-CSB-03#s5",
+     "RES-CSB-03#s6",
+     "RES-CSB-03#s7"
+    ]
+   },
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 10,
+    "applicability": 20
+   },
+   "min_tier": 1,
+   "question": "방금 \"이관 요청 상태가 서버 메모리에만 저장돼서 발생한 문제라면, 서버 재시작이나…\"라고 하셨는데, 그 판단이 맞는지 어떤 실험으로 확인하시겠습니까?",
+   "answer": "이관 요청 상태가 서버 메모리에만 저장돼서 발생한 문제라는 판단이 맞는지 확인하기 위해, 먼저 서버 메모리에 저장된 상태 정보를 로그 파일이나 디버깅 도구로 추적해보겠습니다. 이 과정에서 메모리에 저장된 데이터가 실제로 요청 상태에 영향을 주는지 확인할 수 있습니다. 또한, 서버 재시작 전후로 요청 상태가 어떻게 변하는지 비교해보는 실험도 필요합니다. 서버 재시작 전에 요청 상태를 기록하고, 재시작 후에 다시 확인해보면, 메모리에 저장된 데이터가 사라졌는지 확인할 수 있습니다. 이 방법은 다른 방법인 데이터베이스 저장 방식을 사용하는 경우와 비교해보면, 메모리 저장 방식은 성능이 좋지만 데이터 지속성이 떨어진다는 장점과 단점이 있습니다. 예외 상황에서는 서버 재시작이 불가능한 경우, 대체로 로그 기반의 상태 관리 방식을 사용해야 하며, 이 경우 메모리 저장 방식이 적절하지 않을 수 있습니다.",
+   "comment": "답변은 '이관 요청 상태가 서버 메모리에만 저장돼서 발생한 문제'라는 판단을 확인하기 위한 실험 설계를 제시했으며, 메모리 저장 방식의 장단점을 언급했습니다. 하지만 실험 검증 방법이나 시나리오, 회사 근거 문서와의 연계가 부족해, 적용 가능성과 문제 해결의 깊이가 낮습니다. doc_id=RES-CSB-03#s5, doc_id=RES-CSB-03#s6, doc_id=RES-CSB-03#s7에 나온 이관 정책, 모델, 실험 결과 등과의 연계가 필요합니다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "topic": "PAY",
+   "band": "상",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "85.00",
+   "ce": 0.999,
+   "next_expected": "end",
+   "next_actual": "end",
+   "match": true,
+   "why": "10문항 도달",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-PAY-05-P#s6",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-PAY-04-P#s6",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-PAY-01-P#s7",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-PAY-03-P#s6",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "INC-PAY-02-P#s5",
+     "kept": true,
+     "rank": 5
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-PAY-05-P#s4",
+      "INC-PAY-01-P#s5",
+      "INC-PAY-02-P#s3",
+      "INC-PAY-03-P#s4"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "sit_len": 111,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-13",
+    "followup": null,
+    "situation": "정산 지급 배치가 도중에 끊겨 운영자가 재실행했습니다. 일부 판매자에게 같은 정산금이 두 번 이체됐고, 은행 응답이 중간 건에서 끊긴 정황이 있었습니다. 지급 건별 처리 이력은 일부만 남아 있습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 21,
+    "accuracy": 27,
+    "evidence": 10,
+    "applicability": 27
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 이중 지급의 원인을 어떤 순서로 확인하고, 이미 나간 돈은 어떻게 대응하시겠습니까?",
+   "answer": "먼저 지금 나가는 피해를 막겠습니다. 지급 배치의 재실행을 잠가서 같은 일이 반복되지 않게 하고, 이미 나간 건은 은행 출금 내역을 기준으로 확인합니다. 우리 처리 이력은 일부만 남아 있어서 믿을 수 없기 때문입니다. 그다음 은행 출금 건과 지급 대상을 판매자별로 대조해서 두 번 나간 판매자를 확정합니다. 이번에는 37명이었고 모두 첫 실행의 세 번째 500건 묶음 앞부분이라는 패턴이 나왔습니다. 이 패턴과 타임라인을 맞춰 보면 원인이 좁혀집니다. 09:12에 시간 초과로 배치가 끊겼고, 상태가 묶음이 끝난 뒤에야 기록되는 구조라 롤백이 일어났습니다. 그 결과 은행이 이미 처리한 건이 미전송으로 남았다는 가설이 나옵니다. 재실행이 그 건을 다시 보냈고, 전송마다 은행 요청 번호가 새로 만들어져서 은행의 중복 거절도 작동하지 않았습니다. 이 가설은 코드와 은행 요청 번호 로그로 검증하겠습니다. 이미 나간 돈은 해당 판매자와 고객사에 사정을 알리고 반환을 요청하겠습니다. 회계에서는 오지급 회수 예정 계정으로 분개를 덧붙여 잔액을 정리하고, 회수될 때마다 그 계정을 줄여 미회수 잔액을 추적합니다. 재발 방지는 지급 건마다 상태를 기록하고, 이체 요청 직전에 전송 중을 먼저 저장하는 방식입니다. 정산 회차와 판매자 번호로 유일한 지급 키를 만들고, 은행 요청 번호도 그 키에서 정해진 방식으로 만들어 재전송 시 은행이 거절하게 하겠습니다. 재실행 때는 전송 중인 건을 다시 보내지 않고 은행 결과 조회로 먼저 확정하도록 절차서를 고치겠습니다. 재실행을 완전히 잠그는 방법은 안전하지만, 실패할 때마다 개발자를 불러야 하고 다른 지급이 늦어지는 비용이 있어서 임시 조치로만 두겠습니다. 마지막으로 은행 응답이 중간 건에서 끊기는 장애 주입 시험을 하고, 재실행을 세 번 해도 이중 지급이 0건인지 확인한 뒤 잠금을 풀겠습니다.",
+   "comment": "지급 이력이 불완전하다는 제약을 올바르게 처리해 은행 기준으로 대조하고, 가설과 검증, 즉시 조치, 회계 처리, 재발 방지까지 순서 있게 답했다. 재발 방지 설계는 INC-PAY-05-P#s6의 상태 관리, 유일 키, 조회 후 확정, 장애 주입 시험 방향과 잘 맞고 정확하다. 다만 수치의 출처와 본인 역할이 불분명하고 회수 실패 시 대안이 빠져 근거와 깊이에서 일부 감점했다.",
+   "consistency": null,
+   "follow_check": null
+  }
+ ],
+ "mismatch": 0
+}

@@ -1,0 +1,753 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "프로젝트에서 준비 작업을 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 적으셨는데, 이렇게 나눈 기준과 실제로 조율이 필요했던 부분을 말씀해 주시겠어요?",
+   "answer": "검수·손질·가열·배식으로 나눈 기준은 식재료가 다음 단계로 넘어가는 시점에 누가 책임지고 확인하는지가 분명해야 한다고 생각해서였습니다. 특히 가열은 온도와 시간 확인이 필요해서 따로 떼어 담당자와 확인 시각을 적어두었고, 그렇게 해야 문제가 생겼을 때 어느 단계에서 놓쳤는지 추적할 수 있다고 판단했습니다. 실제로 조율이 필요했던 건 손질이 늦어졌을 때 가열 시작 시각이 밀리는 부분이었는데, 그때는 배식 시간을 고정해 두고 가열 담당과 손질 담당이 중간에 한 번 서로 진행 상황을 말해주는 방식으로 맞췄습니다. 다만 그 중간 확인은 표에 처음부터 넣은 게 아니라 하다가 추가한 것이라 사전에 변수를 충분히 예상하지는 못했고, 지금 생각하면 단계별 여유 시간도 미리 잡아뒀어야 했다고 느낍니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "준비 작업을 식재료 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "조리원 등 함께 일한 분들과 방식에 대해 의견이 갈렸던 경험을 들려주세요. 그때 어떻게 정리하고 공유했고, 결정 후에는 어떻게 하셨나요?",
+   "answer": "급식 배식 방식을 두고 조리원분들과 의견이 갈린 적이 있습니다. 저는 배식 줄이 길어지는 문제를 줄이려고 메뉴별로 배식 위치를 나누자고 했고, 조리원분들은 기존 방식이 익숙하고 위생 관리가 쉽다며 반대하셨습니다. 그래서 제 의견만 밀기보다 각자 걱정하는 점을 따로 적어 같이 보고, 일주일 정도 일부 메뉴에서만 시험해 보자고 제안해 공유했습니다. 결정 후에는 시험 결과를 간단히 정리해 함께 확인하고 정한 방식대로 따랐지만, 위생 쪽 우려를 완전히 해소하지는 못해 그 부분은 계속 점검하며 보완하고 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "COL",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.992,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 로그 문자열에서 어떤 정보를 뽑아 어떤 기준으로 같은 원인의 알림인지 판단하시겠어요? 그 이유도 말씀해 주세요.",
+   "answer": "로그 문자열에서는 설비 ID, 센서 종류, 에러 코드나 이상 유형, 발생 시각 정도를 먼저 뽑겠습니다. 이 네 가지를 묶어서 같은 설비·같은 이상 유형이 일정 시간창(예를 들어 몇 분) 안에 반복되면 같은 원인의 알림으로 보고 하나로 합치되, 몇 건이 묶였는지와 첫 발생·마지막 발생 시각은 남기려고 합니다. 이유는 설비 ID만으로 묶으면 서로 다른 고장이 섞여 중요한 알림이 묻힐 수 있고, 시각 기준이 없으면 며칠 뒤 재발한 건까지 같은 건으로 처리되기 때문입니다. 다만 시간창 길이는 설비 특성을 보고 정해야 해서 처음에는 기존 로그로 몇 가지 값을 시험해 볼 것 같고, 하나의 근본 원인이 여러 센서에 다른 증상으로 나타나는 경우는 이 방식만으로는 못 묶는다는 한계가 있어서 정비 담당자 피드백을 받아 규칙을 보완해야 한다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "설비 이상 탐지 시스템이 센서 이상을 알림으로 보내는데, 한 설비에서 같은 원인으로 수십 건이 짧은 시간에 쏟아집니다. 정비 담당자들은 알림을 읽지 않기 시작했고, 서버 로그에는 알림 발생 기록이 남습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 72.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 16,
+    "accuracy": 25,
+    "evidence": 6,
+    "applicability": 25
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "단일 원인 다중 증상으로 묶어내는 방식이 필요할 때, 로그만으로는 부족해 보이는 경우 어떻게 접근하시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n당신은 지원자입니다. 평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n같은 원인의 경보를 묶는 규칙이 경보 단계를 보지 않고 드론 ID 와 원인 코드만으로 묶었습니다. 같은 드론이 직전에 보낸 \\\"위치 추정 신뢰도 낮음\\\" 정보 경보 묶음 안에 안전 경보가 횟수 하나로 더해졌습니다. 시험은 드론 한 대로만 해서 경보가 섞이는 상황이 드러나지 않았습니다.\\n기여 요인도 있었습니다. 묶음 규칙은 다중 드론 운영을 앞두고 경보가 너무 많다는 운영자 요청에 맞춰 급히 추가된 기능이었습니다. 원인 코드 체계가 위치 추정 관련 경보를 단계와 상관없이 같은 코드로 묶고 있었습니다. 묶음의 대표 표시는 처음 들어온 경보를 따르게 되어 있어, 나중에 더 심각한 경보가 들어와도 표시가 바뀌지 않았습니다.\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: (없음)\\n질문: 단일 원인 다중 증상으로 묶어내는 방식이 필요할 때, 로그만으로는 부족해 보이는 경우 어떻게 접근하시겠습니까?\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-23",
+    "repeat": {
+     "score": 0.174,
+     "prev_a": 0.152,
+     "prev_q": 0.022
+    },
+    "router": "concepts",
+    "analysis": "로그 문자열 파싱으로 설비 ID, 센서 유형, 에러 코드(이상 유형), 타임스탬프를 필드로 추출하고, 동일 설비·동일 이상 유형이 슬라이딩/텀블링 시간 윈도우 내 반복되면 동일 원인 알림으로 판단해 중복 제거(알림 그룹화, dedup)하는 방식을 제시했다. 집계 건수와 최초·최종 발생 시각을 보존하고, 설비 ID 단독 그룹화 시 이종 장애 혼입 및 시간 기준 부재 시 재발 건 오병합 문제를 근거로 들었으며, 윈도우 길이는 과거 로그 기반 실험과 정비 담당자 피드백으로 튜닝하겠다고 했다. 다만 단일 근본 원인이 다중 센서에 상이한 증상으로 발현되는 경우(상관관계 분석, 근본 원인 분석)는 규칙 기반 방식의 한계로 인정했으며, 구체적인 대안 설계, 윈도우 후보값과 평가 지표, 결과 수치는 제시하지 못했다.",
+    "concepts": [
+     "로그 파싱 및 필드 추출",
+     "알림 중복 제거(Alert Deduplication)",
+     "알림 그룹화(Alert Grouping)",
+     "시간 윈도우 기반 집계"
+    ],
+    "followup": {
+     "premise": "지원자는 단일 원인 다중 증상을 로그 기반 규칙만으로 해결할 수 없다고 판단했습니다.",
+     "based_on": "단일 근본 원인이 여러 센서에 다른 증상으로 나타나는 경우는 이 방식만으로는 못 묶는다는 한계가 있어서 정비 담당자 피드백을 받아 규칙을 보완해야 한다고 생각합니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-FAC-2#s14": 0.609
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [],
+    "fusion_queries": [
+     "로그 파싱 및 필드 추출",
+     "알림 중복 제거(Alert Deduplication)",
+     "알림 그룹화(Alert Grouping)",
+     "시간 윈도우 기반 집계"
+    ],
+    "gen_evidence_ids": [
+     "PRJ-FAC-2#s1",
+     "PRJ-FAC-2#s12",
+     "PRJ-FAC-2#s13",
+     "PRJ-FAC-2#s15",
+     "PRJ-FAC-2#s2",
+     "PRJ-FAC-2#s3",
+     "PRJ-FAC-2#s6",
+     "PRJ-FAC-2#s9"
+    ],
+    "eval_evidence_ids": [
+     "PRJ-FAC-2#s14",
+     "PRJ-FAC-2#s10",
+     "PRJ-FAC-2#s11",
+     "PRJ-FAC-2#s4",
+     "PRJ-FAC-2#s5",
+     "PRJ-FAC-2#s7",
+     "PRJ-FAC-2#s8"
+    ]
+   },
+   "total": 66.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 8,
+    "applicability": 18
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 중복 입장의 원인을 찾으려면 어떤 데이터를 어떤 순서로 확인하시겠어요? 재발 방지를 위해 꼭 넣을 테스트 시나리오도 말씀해 주세요.",
+   "answer": "먼저 각 출입구 단말에 남은 로컬 입장 기록을 모아서, 해당 티켓 ID가 어느 단말에서 몇 시, 어떤 순서로 처리됐는지 보고 단말 시계가 맞는지도 같이 확인하겠습니다. 그다음 서버 쪽 로그와 단말이 재연결 후 올린 동기화 기록을 비교해서, 단말이 오프라인 상태에서 아예 중복 검사를 못 한 건지, 아니면 동기화 과정에서 충돌을 걸러내지 못한 건지 원인을 가르겠습니다. 제 경험상 이런 경우는 오프라인 동안 단말끼리 서로의 기록을 모르는 구조 때문일 가능성이 크다고 보지만, 시계 오차나 티켓 복제 같은 다른 가능성도 로그로 배제한 뒤에 결론 내리겠습니다. 테스트는 통신을 끊은 채 같은 티켓을 두 단말에 연달아 찍는 시나리오와, 복구 후 충돌 기록이 정상적으로 감지되고 표시되는지 확인하는 시나리오를 꼭 넣겠고, 오프라인 중에는 완전한 차단이 어렵다는 한계는 정책적으로 어디까지 허용할지 별도로 논의가 필요하다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "공연장 입장 시스템에서 통신이 끊긴 동안 여러 출입구 단말이 각자 입장 기록을 보관했습니다. 복구 후 확인해 보니 같은 입장권이 서로 다른 출입구에서 두 번 입장 처리되어 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 65.0,
+   "ce": 0.995,
+   "scores": {
+    "depth": 14,
+    "accuracy": 23,
+    "evidence": 6,
+    "applicability": 22
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 1원 차이가 왜 생기는지 예시 숫자로 설명하고, 금액을 다루는 코드에서 어떤 타입과 검증으로 막으시겠어요?",
+   "answer": "예를 들어 수수료가 10원이고 주문 금액이 30,000원인데 10,000원씩 세 번 환불하면, 매번 10 × (10,000/30,000) = 3.33원을 반올림해 3원씩 돌려줘서 합이 9원이 되고 1원이 남습니다. 반대로 소수점 이하가 0.5를 넘는 비율이면 반올림이 쌓여 원래 수수료보다 더 돌려주기도 합니다. 저라면 금액은 float 대신 정수 원 단위(또는 Decimal)로 다루고, 부분 환불마다 비율을 계산하는 대신 \"누적 환불 금액 기준 수수료 환불 총액\"을 계산한 뒤 이미 돌려준 수수료를 빼서 이번 몫을 정하는 방식으로 바꾸겠습니다. 그러면 마지막 환불에서 자동으로 잔여분이 맞춰지고, 전액 환불 시 합계가 원래 수수료와 정확히 일치하도록 검증 로직과 테스트를 넣겠습니다. 다만 이 방식도 중간 환불액이 1원 단위로 원 계산과 달라질 수 있어서 정책적으로 허용되는지 확인이 필요하고, 이미 틀어진 과거 데이터는 별도 보정 배치로 맞춰야 한다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "한 주문을 여러 번에 나눠 부분 환불하며, 환불마다 수수료를 비율로 계산해 반올림해 돌려줍니다. 전부 환불해도 돌려준 수수료 합이 원래 수수료와 1원 어긋나는 일이 있고, 거래가 수십만 건이라 원장 잔액이 틀어집니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 76.0,
+   "ce": 0.948,
+   "scores": {
+    "depth": 17,
+    "accuracy": 26,
+    "evidence": 8,
+    "applicability": 25
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "방금 \"예를 들어 수수료가 10원이고 주문 금액이 30,000원인데 10,000원씩 세…\"라고 하셨는데, 그렇게 판단한 근거와 그것을 확인할 방법은 무엇인가요?",
+   "answer": "{\"role\": \"answer\", \"content\": \"수수료 환급액 계산 방식의 근본 원인은 PS-Ledger 가 환불 발생 시마다 '환불 금액 × 수수료율' 을 반올림하여 분개하는 반면, 정산 서비스는 '원래 수수료 − 남은 판매 금액 × 수수료율'을 별도로 구하기 때문입니다. 두 번 이상의 환불이 발생하면 이러한 반올림 방식의 차이가 누적되어 1 원씩 어긋나는 현상이 발생합니다. 이를 확인하기 위해서는 각 시스템에서 실제 환불 횟수를 세고, 해당 주문에 대한 정산 명세와 분개 내역을 직접 대조하여 계산 과정의 차이를 시각화해야 합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-07",
+    "repeat": {
+     "score": 0.03,
+     "prev_a": 0.03,
+     "prev_q": 0.0
+    },
+    "router": "concepts",
+    "analysis": "부분 환불 시 건별로 비율을 곱해 수수료 환급액을 산출하고 매번 반올림하여 반올림 오차가 누적되는 문제(합계 불일치)를 구체적인 수치 예시로 설명했다. 해결책으로 부동소수점 대신 정수 원 단위 또는 Decimal 사용, 누적 환불액 기준 수수료 환급 총액에서 기환급 수수료를 차감하는 누적 차감(잔여분 보정) 방식, 전액 환불 시 합계 일치 검증과 테스트를 제시했고, 중간 환불액의 1원 편차에 대한 정책 확인과 과거 데이터 보정 배치도 언급했다. 다만 반올림 규칙(round half up, 은행가 반올림 등)과 비교 대안의 트레이드오프, 동시성·멱등성 처리, 정량적 영향 규모에 대한 분석은 부족하다.",
+    "concepts": [
+     "반올림 오차 누적",
+     "부분 환불 수수료 비례 배분",
+     "부동소수점 오차",
+     "정수 원 단위 금액 표현"
+    ],
+    "followup": {
+     "premise": "지원자는 누적 차감 방식을 제안했습니다.",
+     "based_on": "저라면 금액은 float 대신 정수 원 단위 (또는 Decimal) 로 다루고, 부분 환불마다 비율을 계산하는 대신 \"누적 환불 금액 기준 수수료 환불 총액\"을 계산한 뒤 이미 돌려준 수수료를 빼서 이번 몫을 정하는 방식으로 바꾸겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "TST-PAY-02#s3": 0.717,
+     "INC-PAY-02#s10": 0.728
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "TST-PAY-02#s3"
+    ],
+    "fusion_queries": [
+     "반올림 오차 누적",
+     "부분 환불 수수료 비례 배분",
+     "부동소수점 오차",
+     "정수 원 단위 금액 표현"
+    ],
+    "gen_evidence_ids": [
+     "INC-PAY-02#s1",
+     "INC-PAY-02#s11",
+     "INC-PAY-02#s2",
+     "INC-PAY-02#s3",
+     "INC-PAY-02#s4",
+     "INC-PAY-02#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-PAY-02#s10",
+     "INC-PAY-02#s6",
+     "INC-PAY-02#s7",
+     "INC-PAY-02#s8",
+     "INC-PAY-02#s9",
+     "TST-PAY-02#s3",
+     "TST-PAY-02#s4"
+    ]
+   },
+   "total": 60.0,
+   "ce": 0.037,
+   "scores": {
+    "depth": 10,
+    "accuracy": 25,
+    "evidence": 5,
+    "applicability": 20
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 지원자라면 어떤 입력 조건과 데이터 경계를 의심해 원인을 좁히고, 확인 전까지 어떤 임시 대응을 하시겠어요?",
+   "answer": "먼저 3%라는 일부 영상만 반전됐다는 점에서, 모델 자체보다는 입력 쪽 차이를 의심하겠습니다. 두 번째 병원 장비의 DICOM 메타데이터(Patient Orientation, Image Laterality, Photometric Interpretation 등)나 촬영 방식이 첫 병원과 달라서 전처리 단계의 방향 정규화나 좌우 플립이 잘못 적용됐을 가능성을 보고, 212장의 공통점(장비, 촬영 프로토콜, 업로드 경로, 특정 태그 값)을 비교해 원인을 좁히겠습니다. 확인 전에는 해당 병원의 히트맵 표시에 \"방향 검증 중\" 경고를 띄우거나, 의심 조건에 해당하는 영상은 히트맵을 숨기고 원본 판독만 쓰도록 안내하는 임시 대응을 우선하겠습니다. 오판독 기록이 없었다는 점은 다행이지만 판독의가 우연히 알아챈 것이라 안심할 수 없다고 보고, 9일치 전체 영상의 판독 결과와 히트맵을 재검증하는 것도 병행하겠습니다. 다만 저는 이런 방향 문제를 실제 운영에서 끝까지 추적해 본 경험은 많지 않아서, 실제로는 DICOM 담당자나 병원 쪽 장비 담당자와 빨리 협업해야 원인을 확정할 수 있을 것 같습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "의료 영상 AI 서비스에서 두 번째 병원 운영 후 9일간, 영상 약 3%(212장)의 히트맵이 좌우 반전되어 표시됐습니다. 판독의의 제보로 발견됐고, 오판독 기록은 없었으며 장애 등급 1로 분류됐습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 63.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 14,
+    "accuracy": 22,
+    "evidence": 5,
+    "applicability": 22
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "career 경험을 떠올려, 이 상황에서 어떤 조건을 맞춰 비교해야 공정할지 정하고 그 기준을 고객에게 어떻게 설명하시겠어요?",
+   "answer": "이전에 비슷한 비교를 한 적이 있는데, 평균만 보면 경로가 긴 임무가 많은 시설이 불리해 보인다는 점이 가장 걸렸습니다. 그래서 경로 길이 구간별로 나눠 같은 구간끼리 완료율을 비교하고, 동시 비행 대수가 비슷한 시간대만 따로 보는 방식을 택했습니다. 조명이나 바닥 재질은 시설 고유 조건이라 완전히 맞출 수는 없어서, 그 부분은 비교 결과에 섞여 있는 한계라고 같이 적었습니다. 고객께는 \"단순 평균도 드리되, 조건이 다른 시설을 그대로 비교하면 오해가 생길 수 있어서 경로 길이와 동시 비행 대수를 맞춘 표를 함께 드린다\"고 설명하겠습니다. 다만 구간별로 나누면 표본이 적어져 해석에 주의가 필요하다는 점도 같이 말씀드릴 것 같습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "드론 운영 데이터팀이 창고와 공장의 임무 완료율을 비교하려 합니다. 두 시설은 조명, 바닥 재질, 동시 비행 대수가 다르고, 임무마다 경로 길이도 제각각입니다. 고객은 단순 평균 비교표를 요구합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 71.0,
+   "ce": 0.973,
+   "scores": {
+    "depth": 16,
+    "accuracy": 25,
+    "evidence": 6,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "중복 비행으로 인한 배터리 소모가 다음 임무 취소로 이어진 사연에서, 단순 평균 비교를 넘어선 원인과 결과의 인과관계를 규명하기 위해 먼저 확인해야 할 핵심 변수는 무엇인가요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "",
+    "repeat": {
+     "score": 0.042,
+     "prev_a": 0.042,
+     "prev_q": 0.0
+    },
+    "router": "concepts",
+    "analysis": "지원자는 시설별 임무 완료율 비교에서 단순 평균이 경로 길이 분포 차이로 인한 교란(confounding)을 일으킬 수 있음을 인지하고, 경로 길이 구간별 층화(stratification) 비교와 동시 비행 대수(동시 운용 부하)가 유사한 시간대만 추출하는 조건 통제 방식을 선택했다. 조명·바닥 재질 등 통제 불가능한 시설 고유 변수는 잔여 교란 요인(residual confounding)으로 한계에 명시하고, 고객에게는 단순 평균과 보정 비교표를 병행 제공하며 층화에 따른 표본 크기 감소와 통계적 신뢰도 저하를 함께 고지하겠다고 답했다. 다만 층화 구간 기준의 선정 근거, 대안적 보정 기법(회귀 보정, 매칭 등)과의 비교, 표본 부족 시 구체적 대응(신뢰구간 제시 등), 과거 비교의 결과 수치가 제시되지 않았다.",
+    "concepts": [
+     "완료율(임무 성공률) 비교",
+     "교란 변수(confounding)",
+     "층화 분석(stratification)",
+     "경로 길이 구간화(binning)"
+    ],
+    "followup": {
+     "premise": "지원자는 임무 완료율 비교 시 교란 요인을 통제하기 위해 층화 분석과 변수 매칭 방식을 제안했다.",
+     "based_on": "단순 평균도 드리되, 조건이 다른 시설을 그대로 비교하면 오해가 생길 수 있어서 경로 길이와 동시 비행 대수를 맞춘 표를 함께 드린다"
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-DRN-08#s6": 0.537,
+     "INC-DRN-04#s10": 0.603
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-DRN-08#s6"
+    ],
+    "fusion_queries": [
+     "완료율(임무 성공률) 비교",
+     "교란 변수(confounding)",
+     "층화 분석(stratification)",
+     "경로 길이 구간화(binning)"
+    ],
+    "gen_evidence_ids": [
+     "INC-DRN-04#s1",
+     "INC-DRN-04#s11",
+     "INC-DRN-04#s2",
+     "INC-DRN-04#s3",
+     "INC-DRN-04#s4",
+     "INC-DRN-04#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-DRN-04#s10",
+     "INC-DRN-04#s6",
+     "INC-DRN-04#s7",
+     "INC-DRN-04#s8",
+     "INC-DRN-04#s9",
+     "INC-DRN-08#s6",
+     "INC-DRN-08#s10",
+     "INC-DRN-08#s7",
+     "INC-DRN-08#s8",
+     "INC-DRN-08#s9"
+    ]
+   },
+   "total": 81.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 18,
+    "accuracy": 28,
+    "evidence": 10,
+    "applicability": 25
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 59.6,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1990,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5630,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1850,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4400,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3040,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7010,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5270,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 17820,
+   "retries": 0
+  },
+  {
+   "purpose": "guard:fit_judge",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 2650,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 29590,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2830,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6920,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3000,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7790,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7410,
+   "retries": 1
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4540,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 15420,
+   "retries": 0
+  },
+  {
+   "purpose": "fu_fix:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 3030,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 20270,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3600,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6900,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2730,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6810,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4860,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 15270,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 26130,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 9870,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T02",
+ "run": 2,
+ "persona": "medium",
+ "application_id": 57,
+ "seconds": 296.3,
+ "answer_latency_s": [
+  8.5,
+  8.7,
+  36.8,
+  34.6,
+  11.6,
+  43.1,
+  25.2,
+  11.6,
+  31.2,
+  36.7
+ ]
+}

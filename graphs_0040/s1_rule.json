@@ -1,0 +1,108 @@
+{
+ "nodes": [
+  "S1.critic",
+  "S1.cross_verify",
+  "S1.finalize",
+  "S1.generate",
+  "S1.grade",
+  "S1.hyde",
+  "S1.retrieve",
+  "S1.review_12",
+  "S1.wait_ct_end",
+  "__end__",
+  "__start__",
+  "wait_ct2"
+ ],
+ "edges": [
+  {
+   "from": "S1.critic",
+   "to": "S1.generate",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "S1.cross_verify",
+   "to": "S1.generate",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "S1.cross_verify",
+   "to": "S1.wait_ct_end",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "S1.generate",
+   "to": "S1.cross_verify",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "S1.grade",
+   "to": "S1.review_12",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "S1.hyde",
+   "to": "S1.retrieve",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "S1.retrieve",
+   "to": "S1.critic",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "S1.retrieve",
+   "to": "S1.generate",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "S1.review_12",
+   "to": "S1.hyde",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "S1.wait_ct_end",
+   "to": "S1.finalize",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "S1.wait_ct_end",
+   "to": "S1.wait_ct_end",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "__start__",
+   "to": "wait_ct2",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "wait_ct2",
+   "to": "S1.grade",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "wait_ct2",
+   "to": "wait_ct2",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "S1.finalize",
+   "to": "__end__",
+   "conditional": false,
+   "label": null
+  }
+ ]
+}

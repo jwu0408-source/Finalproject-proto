@@ -1,0 +1,172 @@
+{
+ "runs": 10,
+ "first_attempt_verify_pass_rate": 0.8,
+ "verify_pass_per_attempt": 0.833,
+ "generate_attempts": [
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2
+ ],
+ "fallback_to_pool_rate": 0.0,
+ "critic_runs_total": 1,
+ "critic_runs_by_run": [
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "wait_seconds": [
+  140.6,
+  88.9,
+  112.6,
+  543.9,
+  94.1,
+  144.8,
+  93.6,
+  97.8,
+  162.6,
+  218.7
+ ],
+ "wait_p50_s": 126.6,
+ "wait_p95_s": 218.7,
+ "llm_calls_per_run": [
+  2,
+  3,
+  2,
+  3,
+  2,
+  2,
+  2,
+  2,
+  2,
+  3
+ ],
+ "llm_calls_by_model": {
+  "claude-sonnet-5-5": 11,
+  "claude-opus-5-5": 12
+ },
+ "grades": [
+  "L2",
+  "L2",
+  "L3",
+  "L4",
+  "L3",
+  "L2",
+  "L3",
+  "L2",
+  "L2",
+  "L2"
+ ],
+ "types": [
+  "dp",
+  "dp",
+  "unionfind",
+  "unionfind",
+  "bsearch",
+  "bsearch",
+  "bsearch",
+  "bsearch",
+  "bfsdfs",
+  "heap"
+ ],
+ "agent": {
+  "rejects": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "fallbacks": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "rule_path_runs": 1,
+  "agent_llm_calls": [
+   4,
+   5,
+   4,
+   5,
+   4,
+   4,
+   4,
+   4,
+   4,
+   6
+  ],
+  "tool_calls": [
+   4,
+   5,
+   4,
+   5,
+   4,
+   4,
+   4,
+   4,
+   4,
+   6
+  ],
+  "tokens_in": [
+   13638,
+   17242,
+   13618,
+   17584,
+   13597,
+   13712,
+   13717,
+   13699,
+   13768,
+   21757
+  ],
+  "tokens_out": [
+   194,
+   215,
+   167,
+   318,
+   202,
+   210,
+   213,
+   204,
+   199,
+   324
+  ],
+  "agent_llm_seconds": [
+   6.1,
+   6.1,
+   4.7,
+   6.6,
+   6.1,
+   6.3,
+   5.1,
+   5.5,
+   5.1,
+   9.0
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+# 정돌테크 면접 시스템 로컬 DB (pgvector 포함 Postgres 17)
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: jungdol-db
+    environment:
+      POSTGRES_USER: jungdol
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jungdol_local}
+      POSTGRES_DB: interview
+      TZ: Asia/Seoul
+    ports:
+      - "127.0.0.1:5432:5432"     # 이 PC에서만 접속
+    volumes:
+      - jungdol_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jungdol -d interview"]
+      interval: 5s
+      retries: 10
+volumes:
+  jungdol_pgdata:

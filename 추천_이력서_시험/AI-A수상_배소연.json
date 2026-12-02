@@ -1,0 +1,94 @@
+{
+  "candidate_code": "REC_AI_A",
+  "posting_code": "JP-AI-01",
+  "as_of": "2026-11-15",
+  "form_version": "v0.3",
+  "file_name": "REC_AI_A.pdf",
+  "file_sha256": "5245435f41495f415245435f41495f415245435f41495f415245435f41495f41",
+  "headline": "딥러닝으로 흉부 영상 모델을 학습하고 환자 단위 분할과 소견별 지표로 평가해 온 AI 개발자입니다.",
+  "pii": {
+    "name": "배소연",
+    "gender": "여",
+    "birth_date": "1996-08-23",
+    "phone": "010-0000-9000",
+    "email": "rec_ai_a@example.com",
+    "address": "서울특별시 (가상 주소)",
+    "github_url": "https://github.com/example"
+  },
+  "educations": [
+    {
+      "start_ym": "2015-03-01",
+      "end_ym": "2021-02-01",
+      "school": "하늘대학교",
+      "major": "전기정보공학과",
+      "gpa": 3.9,
+      "gpa_scale": 4.5,
+      "status": "졸업"
+    }
+  ],
+  "awards": [
+    {
+      "award_ym": "2025-07-01",
+      "name": "의료 영상 AI 챌린지 입상",
+      "issuer": "대한의료인공지능학회",
+      "description": "흉부 영상 분류에서 환자 단위 분할과 소견별 지표 평가를 본인이 설계하고 학습·평가를 맡음"
+    }
+  ],
+  "careers": [
+    {
+      "company": "루미헬스",
+      "role": "AI 모델 개발",
+      "start_ym": "2021-03-01",
+      "end_ym": "2025-12-01",
+      "months": 57,
+      "total_text": "총 4년 9개월",
+      "summary_line": "PyTorch 흉부 영상 분류 모델 학습, 환자 단위 분할, 소견별 민감도·특이도 평가",
+      "duty_detail": "PyTorch로 흉부 영상 소견 분류 모델을 학습하고 소견별 AUROC와 민감도·특이도로 평가했습니다. 같은 환자의 영상이 학습과 검증에 섞이지 않도록 환자 단위로 분할을 직접 설계하고 점검했으며, 드문 소견은 가중 손실과 오버샘플링으로 클래스 불균형을 다뤘습니다.",
+      "is_relevant": true
+    }
+  ],
+  "certs": [],
+  "trainings": [],
+  "skills": [
+    {
+      "field_raw": "딥러닝",
+      "skill_text_raw": "Python, PyTorch",
+      "description": "영상 분류 모델 학습·평가 파이프라인 구현",
+      "is_empty": false
+    },
+    {
+      "field_raw": "평가",
+      "skill_text_raw": "scikit-learn",
+      "description": "소견별 AUROC·민감도·특이도 계산",
+      "is_empty": false
+    },
+    {
+      "field_raw": "데이터",
+      "skill_text_raw": "Pandas, DICOM",
+      "description": "환자 단위 분할과 라벨 정리",
+      "is_empty": false
+    }
+  ],
+  "projects": [
+    {
+      "title": "흉부 영상 소견 분류",
+      "topic": "다중 소견 분류 모델",
+      "url": "https://example.com/p",
+      "start_date": "2023-03-01",
+      "end_date": "2023-12-31",
+      "team_size": 5,
+      "motivation": "판독 보조를 위해 여러 소견을 분류하는 모델을 만드는 프로젝트입니다.",
+      "env_raw": "Python, PyTorch, scikit-learn, DICOM",
+      "role": "모델 학습과 평가 담당.",
+      "process_result": "환자 ID 기준으로 학습·검증·시험 분할을 설계해 같은 환자가 섞이지 않는지 점검 스크립트로 확인했습니다. 환자 수가 적은 소견은 가중 손실과 오버샘플링으로 불균형을 처리하고, 민감도와 특이도를 함께 보며 임계값을 정했습니다. 희귀 소견 민감도가 0.41에서 0.68로 올랐습니다.",
+      "reflection": "분할 단계의 누수를 막지 않으면 지표가 과대평가된다는 점을 배웠습니다."
+    }
+  ],
+  "essays": {
+    "지원동기": "의료 영상 판독을 돕는 모델에 관심이 있습니다. 4년 넘게 PyTorch로 흉부 영상 모델을 학습하고 소견별 지표로 평가해 왔고, 이 경험을 판독 보조 모델 개발에 쓰고 싶어 지원했습니다.",
+    "기술수행경험": "같은 환자의 영상이 학습과 검증에 섞여 지표가 높게 나오는 문제를 발견해 환자 ID 기준 분할을 설계하고 점검 스크립트로 확인했습니다. 드문 소견은 가중 손실과 오버샘플링으로 다루고 민감도와 특이도를 함께 평가해 임계값을 정했습니다.",
+    "입사후포부": "먼저 판독 보조 모델의 데이터와 평가 기준을 익히고, 분할과 평가 점검을 자동화하겠습니다. 근거와 한계를 함께 공유하겠습니다.",
+    "성격장단점": "장점은 지표를 의심하고 검증하는 습관입니다. 단점은 실험을 오래 붙잡는 점이라 실험 단위로 기한을 정해 공유합니다."
+  },
+  "warnings": []
+}

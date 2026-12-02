@@ -1,0 +1,340 @@
+{
+ "T01": {
+  "runs": 3,
+  "path_exact_match": 0.0,
+  "path_position_match": 0.533,
+  "kind_position_match": 0.567,
+  "tech_score": [
+   32.1,
+   43.1,
+   51.0
+  ],
+  "tech_score_spread": 18.9,
+  "turns": [
+   10,
+   10,
+   10
+  ],
+  "llm_calls_per_interview": [
+   51,
+   52,
+   53
+  ],
+  "answer_latency_p50_s": 19.5,
+  "answer_latency_p95_s": 55.7,
+  "interview_seconds": [
+   535.4,
+   517.7,
+   541.2
+  ],
+  "retries": [
+   3,
+   2,
+   1
+  ],
+  "fallbacks": [
+   0,
+   0,
+   0
+  ],
+  "leak_rows": [
+   0,
+   0,
+   0
+  ],
+  "paths": {
+   "tail": [
+    1,
+    2,
+    3
+   ],
+   "retry": [
+    3,
+    2,
+    1
+   ],
+   "supp": [
+    0,
+    0,
+    0
+   ],
+   "retry_reasons": {
+    "off_target": 3,
+    "low": 3
+   },
+   "offtopic_injected": [
+    0,
+    0,
+    0
+   ],
+   "coding_weakness_runs": 3,
+   "band_source": [
+    "coding_result",
+    "coding_result",
+    "coding_result"
+   ],
+   "start_band": [
+    "상",
+    "상",
+    "상"
+   ],
+   "first_tech_topic": [
+    "MED",
+    "MED",
+    "MED"
+   ]
+  },
+  "agent": {
+   "rejects": [
+    0,
+    0,
+    0
+   ],
+   "fallbacks": [
+    0,
+    0,
+    0
+   ],
+   "agent_llm_calls": [
+    27,
+    26,
+    27
+   ],
+   "agent_llm_seconds": [
+    53.8,
+    43.5,
+    44.5
+   ],
+   "tool_calls": [
+    27,
+    26,
+    27
+   ]
+  }
+ },
+ "T02": {
+  "runs": 3,
+  "path_exact_match": 0.0,
+  "path_position_match": 0.467,
+  "kind_position_match": 0.733,
+  "tech_score": [
+   39.7,
+   40.5,
+   40.5
+  ],
+  "tech_score_spread": 0.8,
+  "turns": [
+   10,
+   10,
+   10
+  ],
+  "llm_calls_per_interview": [
+   28,
+   52,
+   30
+  ],
+  "answer_latency_p50_s": 24.9,
+  "answer_latency_p95_s": 48.4,
+  "interview_seconds": [
+   278.5,
+   363.2,
+   288.5
+  ],
+  "retries": [
+   1,
+   1,
+   1
+  ],
+  "fallbacks": [
+   0,
+   0,
+   0
+  ],
+  "leak_rows": [
+   0,
+   0,
+   0
+  ],
+  "paths": {
+   "tail": [
+    2,
+    3,
+    2
+   ],
+   "retry": [
+    1,
+    1,
+    1
+   ],
+   "supp": [
+    0,
+    0,
+    0
+   ],
+   "retry_reasons": {
+    "low": 3
+   },
+   "offtopic_injected": [
+    1,
+    0,
+    1
+   ],
+   "coding_weakness_runs": 3,
+   "band_source": [
+    "coding_result",
+    "coding_result",
+    "coding_result"
+   ],
+   "start_band": [
+    "중",
+    "중",
+    "중"
+   ],
+   "first_tech_topic": [
+    "PAY",
+    "PAY",
+    "PAY"
+   ]
+  },
+  "agent": {
+   "rejects": [
+    0,
+    0,
+    0
+   ],
+   "fallbacks": [
+    7,
+    0,
+    7
+   ],
+   "agent_llm_calls": [
+    5,
+    27,
+    5
+   ],
+   "agent_llm_seconds": [
+    7.2,
+    37.0,
+    8.3
+   ],
+   "tool_calls": [
+    5,
+    27,
+    5
+   ]
+  }
+ },
+ "B07": {
+  "runs": 3,
+  "path_exact_match": 0.0,
+  "path_position_match": 0.867,
+  "kind_position_match": 0.867,
+  "tech_score": [
+   16.2,
+   5.9,
+   23.7
+  ],
+  "tech_score_spread": 17.8,
+  "turns": [
+   10,
+   10,
+   10
+  ],
+  "llm_calls_per_interview": [
+   52,
+   50,
+   51
+  ],
+  "answer_latency_p50_s": 14.5,
+  "answer_latency_p95_s": 35.9,
+  "interview_seconds": [
+   239.7,
+   193.3,
+   258.4
+  ],
+  "retries": [
+   2,
+   3,
+   2
+  ],
+  "fallbacks": [
+   0,
+   0,
+   0
+  ],
+  "leak_rows": [
+   0,
+   0,
+   0
+  ],
+  "paths": {
+   "tail": [
+    1,
+    0,
+    2
+   ],
+   "retry": [
+    2,
+    3,
+    2
+   ],
+   "supp": [
+    0,
+    0,
+    0
+   ],
+   "retry_reasons": {
+    "low": 5,
+    "off_target": 2
+   },
+   "offtopic_injected": [
+    0,
+    0,
+    0
+   ],
+   "coding_weakness_runs": 3,
+   "band_source": [
+    "coding_result",
+    "coding_result",
+    "coding_result"
+   ],
+   "start_band": [
+    "하",
+    "하",
+    "하"
+   ],
+   "first_tech_topic": [
+    "MED",
+    "MED",
+    "MED"
+   ]
+  },
+  "agent": {
+   "rejects": [
+    0,
+    0,
+    0
+   ],
+   "fallbacks": [
+    0,
+    0,
+    0
+   ],
+   "agent_llm_calls": [
+    29,
+    29,
+    28
+   ],
+   "agent_llm_seconds": [
+    39.2,
+    38.6,
+    36.6
+   ],
+   "tool_calls": [
+    29,
+    29,
+    28
+   ]
+  }
+ }
+}

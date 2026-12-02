@@ -1,0 +1,714 @@
+{
+ "session": {
+  "start_band": "상",
+  "band_source": "coding_result",
+  "topic_order": [
+   "MED",
+   "TKT",
+   "DRN",
+   "CSB",
+   "PAY",
+   "FAC"
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하면서 복합 인덱스를 선택한 과정과 그 컬럼 순서를 정한 이유를 말씀해 주시겠어요?",
+   "answer": "{\n  \"answer\": \"회원 번호와 예매 상태, 그리고 예매 시각 역순으로 구성된 복합 인덱스를 설계하여 조회 성능을 극대화했습니다. 기존 단일 인덱스 방식은 전체 데이터를 스캔한 후 상태를 필터링하고 다시 정렬하는 비효율적인 과정을 거쳤기 때문입니다. 이 최적화된 인덱스를 적용한 결과, 평균 응답 시간은 2.6 초에서 140ms 로 획기적으로 개선되었습니다. 또한 데이터 양이 많은 사용자의 p95 지연 시간도 6 초에서 380ms 로 크게 낮아져 서비스 안정성을 확보할 수 있었습니다. 이후 새로운 조회 기능 개발 시에는 실행 계획과 측정 조건을 함께 문서화하는 프로세스를 도입하여 재현 가능한 성능 개선을 지속하고 있습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.923,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "출시나 마감이 가까운 시점에 본인이 만든 결과물에서 돈이나 사용자에게 문제가 될 수 있는 부분을 발견한 경험이 있나요? 그때 누구에게 어떻게 말했고 일정은 어떻게 됐나요?",
+   "answer": "네, 있습니다. 결제 연동 기능의 출시를 이틀 앞두고 최종 점검을 하다가, 제가 짠 환불 처리 로직에서 네트워크 타임아웃이 나면 환불 요청이 중복 전송될 수 있는 경로를 발견했습니다. 테스트 환경에서는 거의 재현되지 않아 그대로 넘어갈 수도 있었지만, 실제로 발생하면 고객에게 이중 환불이 나가 회사 비용으로 직결되는 문제라 혼자 판단할 일이 아니라고 봤습니다. 그래서 발견한 당일 팀 리더와 PM에게 재현 조건, 영향 범위, 제가 생각하는 수정안 두 가지(멱등성 키 도입, 출시 후 보완)를 문서로 정리해 공유했습니다. 문제를 숨기지 않고 선택지와 함께 가져가야 일정 결정이 빨라진다고 생각했기 때문입니다. 결과적으로 멱등성 키 방식으로 고치기로 했고, 출시일은 하루 미뤄졌지만 PM이 이해관계자들에게 사유를 설명해 주셔서 큰 마찰 없이 넘어갔습니다. 다만 그 수정이 모든 예외 상황을 막는다고 장담하긴 어려워서, 출시 후 일정 기간 환불 건을 모니터링하는 알람을 추가했고, 이후로는 외부 연동 기능은 개발 초기에 장애 시나리오 리뷰를 먼저 하자고 제안해 팀 체크리스트에 반영했습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "INT",
+    "followup": null,
+    "ref_value": "INT",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.011,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 모델 문제인지 운영 차이인지 가리려면, 본인이 백엔드 개발자로서 어떤 데이터를 어떤 순서로 확인하겠습니까?",
+   "answer": "먼저 교체 결정 전에 \"두 배\"라는 숫자가 같은 기준으로 만들어진 것인지부터 확인하겠습니다. 이전에 병원별 지표 대시보드를 만들면서, 병원마다 오류의 정의(정답 기준이 전문의 최종 판독인지, 후속 검사 결과인지)와 집계 시점이 달라 비교 자체가 어긋난 경험이 있어서, 이 단계를 가장 먼저 둡니다. 둘째로 영상 수가 적은 병원이면 오류율의 신뢰구간이 넓으므로, 분모와 기간별 추이를 같이 뽑아 우연한 변동인지 봅니다. 셋째로 장비 제조사·촬영 프로토콜, 응급 비율, 환자 연령·질환 분포 같은 병원별 메타데이터로 층화해서 같은 조건끼리 비교합니다. 서비스 로그에는 모델 버전, 전처리 파이프라인 버전, DICOM 변환 오류가 남아 있으니, A병원만 다른 버전이 배포됐거나 입력 단계에서 품질이 깎인 건 아닌지도 함께 확인합니다. 층화해도 A병원만 격차가 남으면 같은 모델을 B병원 데이터에 돌려보거나 A병원 영상 일부를 재판독하는 식으로 모델 문제를 검증하자고 제안하겠고, 그 전까지 경영진께는 교체 대신 원인 분리 결과를 며칠 안에 공유하겠다고 말씀드리겠습니다. 다만 백엔드 로그만으로는 환자군의 임상적 난이도나 판독의의 편차를 완전히 통제할 수 없어서, 최종 판단에는 영상의학과 전문의의 사례 검토가 필요하다는 한계가 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "의료 영상 AI 서비스에서 A병원의 판독 보조 모델 오류율이 B병원보다 두 배 높게 집계됐습니다. 병원마다 환자군, 응급 비율, 장비가 다르고, 일부 병원은 영상 수가 적습니다. 경영진은 A병원 모델 교체를 요청했습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "weakness_summary",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 79.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 19,
+    "accuracy": 26,
+    "evidence": 8,
+    "applicability": 26
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "병원별 시각 기록의 기준을 통일하기 위해 지원자는 어떤 추가 데이터를 수집하고 어떻게 표준화할 계획입니까?",
+   "answer": "{\n  \"answer\": \"현재 두 병원에서 저장되는 촬영 완료 시각과 PACS 전송 시각을 모두 유지하며, 각 병원별 기준에 따라 계산된 결과값은 해당 시각을 명시하는 방식으로 표시합니다. 정식 기준이 확정되면 과거 데이터는 새로운 기준을 적용하여 재계산할 수 있도록 원본 데이터를 영구 보관하고, 표준화 로직은 병원에 따라 선택된 시각을 파라미터로 받아 처리하는 모듈 구조로 설계합니다. 이 과정에서 데이터 유실을 방지하기 위해 Redis 캐시를 활용하여 실시간 조회 성능을 유지하면서도, 장기 보관을 위한 PostgreSQL 아키텍처는 고객별 데이터를 엄격히 분리하여 다른 고객의 작업이 감시를 멈추지 않도록 보장합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "",
+    "repeat": {
+     "score": 0.108,
+     "prev_a": 0.054,
+     "prev_q": 0.054
+    },
+    "router": "concepts",
+    "analysis": "의료영상 AI 모델의 병원 간 오류율 격차가 모델 결함인지 운영 환경 차이인지 분리하기 위해, 지표 정의 정합성(ground truth 기준, 집계 시점) 검증, 표본 크기와 신뢰구간 및 시계열 추이 확인, 장비·프로토콜·환자 분포 등 메타데이터 기반 층화 분석(stratification), 서비스 로그의 모델·전처리 파이프라인 버전 및 DICOM 변환 오류 점검 순으로 접근했다. 층화 후에도 격차가 남을 경우 교차 병원 추론 재현 테스트와 샘플 재판독으로 검증하고, 이해관계자에게는 원인 분리 결과를 공유하겠다고 제시했다. 다만 모델 교체 여부의 판단 기준(임계값), 교체와 유지 및 재학습 간 선택지와 트레이드오프, 구체적 수치 근거가 빠져 있고, 임상 난이도와 판독의 편차 통제는 전문의 검토에 의존하는 한계를 인정했다.",
+    "concepts": [
+     "지표 정의 정합성(ground truth 기준)",
+     "집계 시점 정렬",
+     "오류율 신뢰구간",
+     "표본 크기(분모) 검토"
+    ],
+    "followup": {
+     "premise": "지원자는 지표 정합성 확보를 위해 병원별 시각 기록의 정의와 출처 차이를 먼저 확인해야 한다고 판단했습니다.",
+     "based_on": "의료영상 AI 모델의 병원 간 오류율 격차가 모델 결함인지 운영 환경 차이인지 분리하기 위해, 지표 정의 정합성 (ground truth 기준, 집계 시점) 검증, 표본 크기와 신뢰구간 및 시계열 추이 확인, 장비·프로토콜·환자 분포 등 메타데이터 기반 층화 분석 (stratification), 서비스 로그의 모델·전처리 파이프라인 버전 및 DICOM 변환 오류 점검 순으로 접근했다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-MED-2#s16": 0.65,
+     "PRJ-MED-2#s24": 0.658
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "PRJ-MED-2#s16"
+    ],
+    "fusion_queries": [
+     "지표 정의 정합성(ground truth 기준)",
+     "집계 시점 정렬",
+     "오류율 신뢰구간",
+     "표본 크기(분모) 검토"
+    ],
+    "gen_evidence_ids": [
+     "PRJ-MED-2#s24"
+    ],
+    "eval_evidence_ids": [
+     "PRJ-MED-2#s24",
+     "PRJ-MED-2#s11",
+     "PRJ-MED-2#s13",
+     "PRJ-MED-2#s15",
+     "PRJ-MED-2#s17",
+     "PRJ-MED-2#s19",
+     "PRJ-MED-2#s21",
+     "PRJ-MED-2#s23",
+     "PRJ-MED-2#s25",
+     "PRJ-MED-2#s27",
+     "PRJ-MED-2#s29",
+     "PRJ-MED-2#s3",
+     "PRJ-MED-2#s31",
+     "PRJ-MED-2#s5",
+     "PRJ-MED-2#s7",
+     "PRJ-MED-2#s9",
+     "PRJ-MED-2#s16"
+    ]
+   },
+   "total": 25.0,
+   "ce": 0.709,
+   "scores": {
+    "depth": 2,
+    "accuracy": 5,
+    "evidence": 8,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떤 순서로 좁혀 가시겠습니까? 또 재발 방지 전까지 피해를 막을 임시 대응은 무엇이 좋을까요?",
+   "answer": "{\n  \"answer\": \"우선, 강제 종료된 작업자가 재시작할 때 소비한 메시지 내용과 상태 전이 로그를 분석하여 '중복 확정'이 발생한 시점과 순서를 재구성합니다. 이 과정에서 Redis 캐시와 PostgreSQL 트랜잭션 로그를 교차 검증하며, 이미 취소 대기 중인 좌석이 다시 확정되는 이상적인 데이터 흐름을 찾아냅니다. 원인 규명 후 즉시, 해당 좌석 ID 를 블랙리스트에 추가하고 상태 전이 로직에서 '취소 대기' 상태를 가진 자원은 더 이상 확정 이벤트를 소비하지 않도록 필터링하는 임시 조치를 취합니다. 동시에, 재발 방지 대책으로 메시지 큐의 순차 처리를 보장하는 데드락 프리제커를 도입하거나, 좌석 확정 시점과 결제 완료 시점을 동기화하는 DB 트랜잭션 격리 수준을 높이는 장기 전략을 수립합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-12",
+    "followup": null,
+    "situation": "줄서기 서비스에서 좌석 확정 이벤트를 소비하는 작업자가 강제 종료된 뒤 재시작되자 일부 메시지가 다시 전달됐습니다. 같은 좌석이 두 사용자에게 확정됐고, 그중에는 이미 취소 대기 상태인 좌석도 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 35.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 8,
+    "accuracy": 11,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": 5,
+   "question": "이 상황에서 중복 요청을 고유 키와 상태 전이로 막아 본 경험을 바탕으로, 웹훅 처리 시 결제 상태가 틀어지지 않게 어떻게 설계하시겠어요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 풍부한 지원자입니다. 구체적인 사례와 선택한 이유, 한계나 대안까지 5~6문장으로 답하세요.\\n지원자 배경: 주문·재고 REST API 개발, PostgreSQL 조회 개선, 결제 중복 요청 방지 / 기술: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, 상태 전이, 모듈 분리, Redis, 비동기 작업, 구조화 로그\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n결제 버튼을 누른 뒤 응답이 늦으면 사용자는 버튼을 다시 누르고, 앱은 네트워크 오류로 요청을 다시 보냅니다. 같은 결제가 두 번 처리되지 않도록, 주문마다 고유한 멱등 키를 만들어 결제사에 함께 보냅니다. 서버는 이 키로 이미 처리한 요청인지 먼저 확인하고, 처리 중이면 기다렸다가 같은 결과를 돌려줍니다. 결제사 응답을 받지 못한 결제는 \\\"확인 필요\\\" 상태로 두고, 결제사에 조회해 최종 상태를 맞춅니다.\\n---\\n네트워크는 언제든 끊길 수 있어서, 같은 요청이 두 번 도착하는 일은 피할 수 없습니다. 결제에서 같은 요청이 두 번 처리되면 구매자의 카드에서 돈이 두 번 빠집니다. 이를 막기 위해 결제 요청마다 멱등 키라는 고유한 값을 붙입니다. 서버와 결제사는 같은 멱등 키로 들어온 요청을 처음 한 번만 처리하고, 두 번째부터는 처음 결과를 그대로 돌려줍니다. 중요한 점은 멱등 키를 \\\"요청을 보낼 때마다\\\" 만들면 안 되고 \\\"결제 시도 하나에 한 번\\\" 만들어 저장해 두어야 한다는 것입니다. 재시도할 때 새 키를 만들면 결제사는 다른 요청으로 보고 둘 다 승인합니다. 재시도 간격도 정해 두어야 합니다. 결제사가 이미 느린 상황에서 모두가 즉시 재시도하면 부하가 더 커지므로, 간격을 점점 늘리고 무작위 값을 조금 섞습니다.\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 줄서기 서비스는 결제사가 보내는 결제 결과 웹훅으로 주문 상태를 바꿨습니다. 같은 알림이 여러 번 오거나 순서가 뒤바뀌어 오기도 하고, 아",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "줄서기 서비스는 결제사가 보내는 결제 결과 웹훅으로 주문 상태를 바꿉니다. 같은 알림이 여러 번 오거나 순서가 뒤바뀌어 오기도 하고, 아예 도착하지 않는 결제도 있습니다.",
+    "type_pick": "project",
+    "qtype_main": "experience",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 30.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 7,
+    "accuracy": 9,
+    "evidence": 3,
+    "applicability": 11
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 명령이 거절되는 원인을 어떻게 좁혀 보시겠어요? 상태 전이 규칙을 문서화한 경험을 바탕으로 무엇을 먼저 확인할지 말씀해 주세요.",
+   "answer": "{\"content\": \"먼저 서버와 드론 양쪽의 상태 전이 테이블이 동기화되어 있는지 로그를 통해 데이터 불일치를 확인하고, 그다음 해당 명령이 허용된 상태인지 검증하는 규칙을 재검토하겠습니다. 과거 임무 생성 시 중복 요청 방지 규칙이 경로만 기준으로 설정되어 다른 운영자가 만든 유사 경로를 막지 못했던 경험을 바탕으로, 이번에도 단순한 조건부 로직보다 상태 전이 자체의 정확성을 우선시해야 한다고 판단합니다. 서버가 보낸 명령과 드론이 확인한 현재 상태를 비교하여 거절 사유를 명확히 하고, 필요시 양쪽 시스템 간 데이터 동기화 프로세스를 강화하는 대안을 제시하겠습니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "드론은 대기·이륙·임무 중·귀환·착륙·점검 필요 상태를 가집니다. 서버는 현재 상태에서 허용된 명령만 보내고, 기체도 자체 상태 표로 명령을 한 번 더 확인합니다. 최근 서버가 보낸 명령이 기체에서 거절되는 일이 생겼습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 51.0,
+   "ce": 0.985,
+   "scores": {
+    "depth": 10,
+    "accuracy": 19,
+    "evidence": 4,
+    "applicability": 18
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떤 순서로 찾아보시겠어요? 확인할 데이터와 그렇게 판단하는 근거도 함께 말씀해 주세요.",
+   "answer": "가장 먼저 배포 타임라인과 이관 요청이 만들어진 시각을 대조하겠습니다. 빈 이관 요청이 서버 종료 직전에 생성됐다면 종료 과정과 관련된 문제일 가능성이 높고, 그렇지 않다면 이관 로직 자체를 의심해야 하기 때문입니다. 다음으로 해당 서버의 종료 시점 로그와 SIGTERM 수신 이후 동작을 확인하겠습니다. 정상 종료(graceful shutdown)에서 진행 중이던 이관 처리를 끝내고 내려갔는지, 아니면 종료 대기 시간이 짧아 강제 종료됐는지가 핵심 분기점이라고 봅니다. 그 뒤에는 이관 요청이 \"생성\"과 \"대화 내용 전달\" 두 단계로 나뉘어 있는지, 두 단계 사이에 서버가 내려가면 빈 요청만 남는 구조인지를 코드와 호출 로그로 확인하겠습니다. 위젯이 다른 서버로 재접속했을 때 이관 상태를 이어받았는지, 아니면 새 세션으로 처리돼 기존 요청과 연결이 끊겼는지도 같이 봐야 합니다. 대화 내용은 복원됐는데 이관 요청만 비었다는 점에서, 대화는 외부 저장소에 있고 이관 상태는 서버 메모리에만 있었을 가능성을 우선 가설로 두겠습니다. 다만 이 순서는 로그가 충분히 남아 있다는 전제이고, 로그가 부족하면 스테이징에서 같은 순차 종료를 재현해 보는 것이 대안이며, 장기적으로는 이관 상태를 저장소에 먼저 기록하고 서버 종료 전에 대기 중인 이관을 드레인하거나 요청 생성을 멱등하게 만드는 방향을 검토하겠습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "situation": "챗봇 서비스 배포 중 서버를 순차 종료하자, 상담원 이관 대기 중이던 고객 대화가 유실됐습니다. 고객 위젯은 다른 서버로 재접속했고 대화 내용은 복원됐지만, 상담 시스템에는 응답 없는 빈 이관 요청이 남았습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 77.0,
+   "ce": 0.99,
+   "scores": {
+    "depth": 17,
+    "accuracy": 26,
+    "evidence": 8,
+    "applicability": 26
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "이관 수요를 예측할 수 있는 지표가 없었으나, 재연결 폭주 시점과 순번 유실 건수를 상관 분석해 볼 계획이라면 어떤 변수들을 먼저 고려하시겠습니까?",
+   "answer": "{\n  \"answer\": \"재연결 폭주 시점과 순번 유실 건수를 분석하기 위해 우선 '상담원 연결 요청 빈도'와 '대기열 재시작 주기'를 핵심 변수로 설정해야 합니다. 특히 배포나 요금 청구 등 외부 이벤트가 발생했을 때의 시간적 패턴을 추출하여, 이관 수요가 몰리는 시점을 사전에 예측할 수 있는 모델을 구축하는 것이 중요합니다. 또한 기존 상담원 배정 로직에서 '새로운 연결 시도'와 '이미 처리 중인 대화' 간의 충돌 빈도를 모니터링하여, 순번 유실의 근본 원인을 규명해야 합니다. 데이터 수집 측면에서는 Redis 캐시 미타이밍이나 PostgreSQL 쿼리 지연 등 기술적 병목 현상이 재연결 폭주에 영향을 미치는지 확인하는 것도 필수적입니다. 이러한 변수들을 종합적으로 분석함으로써, 고객사 측에서 상담원 배치를 사전에 확장할 수 있는 기준을 마련하고 시스템의 안정성을 높이는 전략을 수립할 수 있습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-15",
+    "repeat": {
+     "score": 0.033,
+     "prev_a": 0.033,
+     "prev_q": 0.0
+    },
+    "router": "concepts",
+    "analysis": "롤링 배포 중 서버 종료 시점과 상담 이관(핸드오프) 요청 생성 시각을 상관 분석하고, SIGTERM 수신 후 graceful shutdown 동작과 종료 유예 시간(termination grace period) 초과로 인한 강제 종료 여부를 분기점으로 삼아 원인을 좁히는 접근이다. 이관 요청 생성과 대화 컨텍스트 전달이 비원자적 2단계로 분리되어 부분 실패(빈 요청)가 발생하는지, 이관 상태가 서버 인메모리에만 있고 대화 이력은 외부 저장소에 있는 상태 비일관성 및 세션 어피니티 단절 가능성을 가설로 제시했다. 로그 부족 시 스테이징 재현을 대안으로 두고 상태 외부 영속화, 연결 드레이닝, 멱등 요청 생성을 개선안으로 언급했으나, 가설별 검증 우선순위의 정량 기준, 선택지 간 트레이드오프, 결과 수치는 제시하지 않았다.",
+    "concepts": [
+     "롤링 배포",
+     "배포 타임라인과 이벤트 상관 분석",
+     "SIGTERM 시그널 처리",
+     "graceful shutdown"
+    ],
+    "followup": {
+     "premise": "지원자는 로그 재현과 상태 영속화를 검증 우선순위로 제시했으나 정량적 기준은 언급하지 않았습니다.",
+     "based_on": "장기적으로는 이관 상태를 저장소에 먼저 기록하고 서버 종료 전에 대기 중인 이관을 드레인하거나 요청 생성을 멱등하게 만드는 방향을 검토하겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-CSB-02#s9": 0.711,
+     "TST-CSB-02#s1": 0.59
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "TST-CSB-02#s1"
+    ],
+    "fusion_queries": [
+     "롤링 배포",
+     "배포 타임라인과 이벤트 상관 분석",
+     "SIGTERM 시그널 처리",
+     "graceful shutdown"
+    ],
+    "gen_evidence_ids": [
+     "INC-CSB-02#s1",
+     "INC-CSB-02#s11",
+     "INC-CSB-02#s2",
+     "INC-CSB-02#s3",
+     "INC-CSB-02#s4",
+     "INC-CSB-02#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-CSB-02#s9",
+     "INC-CSB-02#s10",
+     "INC-CSB-02#s6",
+     "INC-CSB-02#s7",
+     "INC-CSB-02#s8",
+     "TST-CSB-02#s1",
+     "TST-CSB-02#s3",
+     "TST-CSB-02#s4"
+    ]
+   },
+   "total": 5.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 5,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 해당 결제와 주문을 어떻게 처리하겠습니까? 실패·성공 처리 각각의 위험을 비교해 판단 근거를 말씀해 주세요.",
+   "answer": "이런 상황에서는 실패도 성공도 아닌 '확인 필요(PENDING_UNKNOWN)' 상태를 따로 두고, 주문 확정과 배송은 보류합니다. 제가 겪었던 사례에서는 결제사 승인 API가 타임아웃 났을 때 실패로 처리했는데, 나중에 결제사에서는 승인이 완료되어 있어 구매자 카드에 금액이 묶이고 주문은 취소 상태로 남는 불일치가 생겼습니다. 반대로 성공으로 처리하면 미승인 주문이 배송될 수 있는데, 배송 후에는 회수 비용과 미수금 위험이 생겨 되돌리기가 훨씬 어렵습니다. 그래서 되돌리기 쉬운 쪽을 택해 배송은 막아 두고, 같은 멱등키(주문번호 기반)로 결제사 조회 API를 재시도하거나 웹훅·대사 배치로 실제 승인 여부를 확정했습니다. 확인 결과 승인이 되어 있으면 주문을 이어서 진행하고, 승인이 없으면 실패로 확정하며, 확인 불가 시간이 길어지면 승인 취소(망취소)를 요청해 돈이 묶이는 상황을 막았습니다. 다만 이 방식은 구매자가 결과를 기다리는 시간이 길어지고, 재고를 임시로 잡아 둬야 하며, 결제사가 조회나 망취소를 지원하지 않으면 한계가 있습니다. 그럴 때는 결제사 정산 내역과의 일일 대사와 고객센터 수동 처리를 안전망으로 두고, 불일치 건수를 모니터링해 타임아웃 기준과 재시도 정책을 계속 조정하는 것이 현실적인 대안이라고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "결제사에 승인을 요청했지만 제한 시간 안에 응답이 오지 않았습니다. 서버는 승인 여부를 알 수 없습니다. 실패로 처리하면 구매자 카드에 돈이 묶일 수 있고, 성공으로 처리하면 미승인 주문이 배송될 수 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 82.0,
+   "ce": 0.996,
+   "scores": {
+    "depth": 20,
+    "accuracy": 27,
+    "evidence": 8,
+    "applicability": 27
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 35.8,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2750,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5500,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2130,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6090,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2960,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7600,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5050,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 11590,
+   "retries": 0
+  },
+  {
+   "purpose": "guard:revise",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 5060,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 32200,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3150,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7890,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2640,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7990,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2880,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6640,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2810,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8210,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5340,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 16340,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 23420,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3620,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7820,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 10260,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T01",
+ "run": 1,
+ "persona": "strong",
+ "application_id": 62,
+ "seconds": 429.1,
+ "answer_latency_s": [
+  8.6,
+  10.6,
+  35.5,
+  36.7,
+  12.2,
+  14.5,
+  12.0,
+  36.4,
+  29.2,
+  19.6
+ ],
+ "with_coding": true,
+ "offtopic_items_injected": [],
+ "coding_band_given": "상"
+}

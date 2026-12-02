@@ -1,0 +1,11 @@
+# 실험실 3.12 가상환경에 추가 (torch 등 기존 패키지는 건드리지 않음)
+sqlalchemy==2.0.55
+alembic==1.20.1
+# 0004 1차 평가 (screening/): 한국어 BM25 형태소, 대체 순위
+kiwipiepy
+scikit-learn
+# --rerank bge 는 sentence-transformers (실험실 환경에 이미 있음)
+# 아래는 이미 설치됨 (실험실 환경 문서)
+# psycopg[binary,pool]==3.3.6
+# pgvector==0.5.1
+# python-dotenv==1.2.4

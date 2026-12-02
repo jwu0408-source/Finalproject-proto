@@ -1,0 +1,268 @@
+erDiagram
+  applications {
+    bigint application_id PK
+    bigint candidate_id FK
+    text posting_code FK
+    more other_columns_4
+  }
+  candidate_pii {
+    bigint candidate_id PK
+    more other_columns_8
+  }
+  candidates {
+    bigint candidate_id PK
+    more other_columns_2
+  }
+  handoff {
+    bigint application_id PK
+    more other_columns_11
+  }
+  resume_awards {
+    bigint resume_id PK
+    smallint ord PK
+    more other_columns_4
+  }
+  resume_careers {
+    bigint resume_id PK
+    smallint ord PK
+    more other_columns_8
+  }
+  resume_certs {
+    bigint resume_id PK
+    smallint ord PK
+    more other_columns_3
+  }
+  resume_educations {
+    bigint resume_id PK
+    smallint ord PK
+    more other_columns_7
+  }
+  resume_essays {
+    bigint resume_id PK
+    text item PK
+    more other_columns_1
+  }
+  resume_projects {
+    bigint resume_id PK
+    smallint ord PK
+    more other_columns_10
+  }
+  resume_skill_items {
+    bigint resume_skill_id PK
+    text token_raw PK
+    integer skill_id FK
+  }
+  resume_skills {
+    bigint resume_skill_id PK
+    bigint resume_id FK
+    more other_columns_5
+  }
+  resume_text_units {
+    bigint unit_id PK
+    bigint application_id FK
+    more other_columns_11
+  }
+  resume_trainings {
+    bigint resume_id PK
+    smallint ord PK
+    more other_columns_5
+  }
+  resumes {
+    bigint resume_id PK
+    bigint application_id FK
+    more other_columns_7
+  }
+  applicant_accounts {
+    bigint account_id PK
+    bigint candidate_id FK
+    more other_columns_7
+  }
+  applicant_consents {
+    bigint application_id PK
+    text kind PK
+    more other_columns_2
+  }
+  applicant_notice {
+    bigint notice_id PK
+    bigint application_id FK
+    more other_columns_4
+  }
+  coding_invite {
+    bigint invite_id PK
+    bigint application_id FK
+    more other_columns_6
+  }
+  coding_session {
+    bigint session_id PK
+    bigint application_id FK
+    more other_columns_6
+  }
+  exam_heartbeat {
+    bigint application_id PK
+    more other_columns_2
+  }
+  final_decisions {
+    bigint decision_id PK
+    bigint application_id FK
+    bigint interview_session_id FK
+    bigint coding_session_id FK
+    bigint report_id FK
+    more other_columns_7
+  }
+  final_report {
+    bigint report_id PK
+    bigint application_id FK
+    bigint interview_session_id FK
+    text corpus_version FK
+    more other_columns_14
+  }
+  final_report_llm_call {
+    bigint call_id PK
+    bigint application_id FK
+    more other_columns_12
+  }
+  inquiries {
+    bigint inquiry_id PK
+    bigint application_id FK
+    more other_columns_5
+  }
+  interview_session {
+    bigint session_id PK
+    bigint application_id FK
+    text corpus_version FK
+    more other_columns_12
+  }
+  job_postings {
+    text posting_code PK
+    text job_family FK
+    more other_columns_22
+  }
+  llm_ranking {
+    text posting_code PK
+    integer version PK
+    bigint application_id PK
+    more other_columns_2
+  }
+  llm_ranking_run {
+    text posting_code PK
+    integer version PK
+    bigint application_id FK
+    more other_columns_4
+  }
+  mail_log {
+    bigint mail_id PK
+    bigint application_id FK
+    more other_columns_7
+  }
+  rank_comparison {
+    bigint comparison_id PK
+    text posting_code FK
+    bigint app_a FK
+    bigint app_b FK
+    more other_columns_11
+  }
+  resume_evidence {
+    bigint evidence_id PK
+    bigint application_id FK
+    text query_kind FK
+    text chunk_id FK
+    text corpus_version FK
+    more other_columns_9
+  }
+  resume_similarity {
+    bigint application_id PK
+    text query_kind PK
+    bigint unit_id PK
+    text chunk_id PK
+    text corpus_version FK
+    more other_columns_8
+  }
+  schedule_changes {
+    bigint change_id PK
+    bigint application_id FK
+    more other_columns_6
+  }
+  schedules {
+    bigint application_id PK
+    text kind PK
+    more other_columns_3
+  }
+  screening_decisions {
+    bigint decision_id PK
+    bigint application_id FK
+    bigint evaluation_id FK
+    more other_columns_4
+  }
+  screening_dept_matches {
+    bigint evaluation_id PK
+    bigint application_id FK
+    text dept PK
+    text source PK
+    more other_columns_4
+  }
+  screening_evaluations {
+    bigint evaluation_id PK
+    bigint application_id FK
+    text rubric_id FK
+    integer rubric_version FK
+    more other_columns_11
+  }
+  screening_filters {
+    bigint application_id PK
+    text rule PK
+    more other_columns_4
+  }
+  screening_similarity_opinions {
+    bigint evaluation_id PK
+    bigint application_id FK
+    text chunk_id PK
+    text item PK
+    text corpus_version FK
+    more other_columns_1
+  }
+  skills {
+    integer skill_id PK
+    more other_columns_4
+  }
+  candidates ||--o{ applications : "candidate_id"
+  job_postings ||--o{ applications : "posting_code"
+  candidates ||--o{ candidate_pii : "candidate_id"
+  applications ||--o{ handoff : "application_id"
+  resumes ||--o{ resume_awards : "resume_id"
+  resumes ||--o{ resume_careers : "resume_id"
+  resumes ||--o{ resume_certs : "resume_id"
+  resumes ||--o{ resume_educations : "resume_id"
+  resumes ||--o{ resume_essays : "resume_id"
+  resumes ||--o{ resume_projects : "resume_id"
+  resume_skills ||--o{ resume_skill_items : "resume_skill_id"
+  skills ||--o{ resume_skill_items : "skill_id"
+  resumes ||--o{ resume_skills : "resume_id"
+  applications ||--o{ resume_text_units : "application_id"
+  resumes ||--o{ resume_trainings : "resume_id"
+  applications ||--o{ resumes : "application_id"
+  candidates ||--o{ applicant_accounts : "candidate_id"
+  applications ||--o{ applicant_consents : "application_id"
+  applications ||--o{ applicant_notice : "application_id"
+  applications ||--o{ coding_invite : "application_id"
+  applications ||--o{ coding_session : "application_id"
+  applications ||--o{ exam_heartbeat : "application_id"
+  applications ||--o{ final_decisions : "application_id"
+  applications ||--o{ final_report : "application_id"
+  applications ||--o{ final_report_llm_call : "application_id"
+  applications ||--o{ inquiries : "application_id"
+  applications ||--o{ interview_session : "application_id"
+  applications ||--o{ llm_ranking : "application_id"
+  applications ||--o{ llm_ranking_run : "application_id"
+  applications ||--o{ mail_log : "application_id"
+  applications ||--o{ rank_comparison : "app_a"
+  applications ||--o{ rank_comparison : "app_b"
+  applications ||--o{ resume_evidence : "application_id"
+  applications ||--o{ resume_similarity : "application_id"
+  resume_text_units ||--o{ resume_similarity : "unit_id"
+  applications ||--o{ schedule_changes : "application_id"
+  applications ||--o{ schedules : "application_id"
+  applications ||--o{ screening_decisions : "application_id"
+  applications ||--o{ screening_dept_matches : "application_id"
+  applications ||--o{ screening_evaluations : "application_id"
+  applications ||--o{ screening_filters : "application_id"
+  applications ||--o{ screening_similarity_opinions : "application_id"

@@ -1,0 +1,51 @@
+# 정돌테크 면접 시스템 — 앱 환경 (Python 3.12, Windows cmd 기준)
+# 설치 순서:
+#   1) py -3.12 -m venv .venv  &&  .venv\Scripts\activate
+#   2) pip install -r env\requirements.txt          (Windows PyPI torch = CPU판. bge-m3·NLI·CE는 CPU로 돌림)
+#   3) 기존 rag_lab venv와 같은 결과가 필요하면: rag_lab venv에서 pip freeze > env\lab.lock 후
+#      pip install -r env\requirements.txt -c env\lab.lock   (sentence-transformers·transformers 큰 판 차이 방지)
+#   4) 통과한 조합 고정: pip freeze > env\constraints.lock
+# 11-11 확인: Python 3.12 / Windows 기준 충돌 없이 풀림 (langgraph 1.2.20, checkpoint-postgres 3.2.0,
+#   sentence-transformers 6.2.0, transformers 5.22.2, torch 2.15.0, numpy 2.5.4)
+# 감정 분석(DeepFace)은 TensorFlow 충돌 때문에 별도 venv: requirements-affect.txt
+
+# --- LangGraph / 체크포인트 (10 아키텍처, 60 DB 버전 기준)
+langgraph>=1.2.19,<1.3
+langgraph-checkpoint-postgres==3.2.0
+langsmith>=0.14,<0.15                 # 트레이싱 (OPEN-C5), tier 3·0만
+
+# --- DB (Postgres 하나: RDB + pgvector + PostgresSaver)
+psycopg[binary,pool]>=3.2,<3.4
+sqlalchemy>=2.0,<2.2
+alembic>=1.13,<2
+pgvector>=0.3,<0.6
+
+# --- 검색: BM25(Kiwi) ∥ bge-m3 → RRF, 재정렬·CE·NLI
+kiwipiepy>=0.20,<0.25
+rank-bm25==0.2.2
+sentence-transformers>=3.0,<7      # bge-m3, bge-reranker-v2-m3(1차 점수만), CE(질문, 답변)
+transformers>=4.44,<6              # NLI mDeBERTa-v3-base-xnli
+torch>=2.3,<3
+
+# --- LLM: 외부 API + 온프레미스(Ollama)
+anthropic>=0.40,<3
+openai>=1.50,<4                   # 실험 비교용 (Q-04)
+ollama>=0.4,<0.7
+
+# --- 스키마·설정
+pydantic[email]>=2.7,<3           # 재개 값·LLM 출력 검증, 이력서 EmailStr
+pyyaml>=6.0,<7                    # config/settings.yaml
+python-dotenv>=1.0,<2
+
+# --- 웹·재개 엔드포인트·실시간
+fastapi>=0.115,<0.163
+uvicorn[standard]>=0.30,<0.55     # 웹소켓 포함
+httpx>=0.27,<0.29
+
+# --- 스케줄러 (만료·보류 만료·안내·보관, 하루 1회)
+celery[redis]>=5.4,<5.8
+redis>=5.0,<9                     # Celery 브로커 + STT 중간 자막(TTL). State·체크포인트에는 쓰지 않음
+
+# --- 이력서 파일 업로드 추출
+pypdf>=4.0,<8
+python-docx>=1.1,<2

@@ -1,0 +1,862 @@
+{
+ "application_id": 38,
+ "session_id": 85,
+ "thresholds": {
+  "deep": 50,
+  "low": 20,
+  "ce_min": 0.4,
+  "nli": [
+   0.3,
+   0.6
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.999,
+   "next_expected": "q2",
+   "next_actual": "q2",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 75,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "resume",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스를 선택하신 과정과 다른 후보를 제외한 이유가 궁금합니다.",
+   "answer": "주문 조회 속도 개선을 위해 저는 먼저 실제 트래픽 패턴을 분석하고 가장 빈번하게 사용되는 쿼리 조건을 도출했습니다. 그 결과, '고객 ID'와 '주문 날짜'에 대한 복합 인덱스를 선택하게 되었고, 이 결정 과정은 기존 단일 인덱스나 다른 조합과 비교한 후 데이터베이스 성능 벤치마크를 통해 검증했습니다. 다른 후보인 '주문 ID' 중심의 인덱스는 조회 조건이 제한적이어서 확장성이 떨어질 수 있었고, '고객 ID'만 있는 인덱스는 날짜 필터링 시 스캔 비용이 증가할 우려가 있었습니다. 저는 오더노트 시스템의 예상 부하량을 고려하여 복합 인덱스를 선택했고, 이는 쿼리 실행 시간을 단축하면서도 데이터 무결성을 유지할 수 있는 최적의 균형점이라고 판단했습니다. 검증 과정에서는 샘플 데이터를 기반으로 여러 시나리오를 테스트하고, 실제 프로덕트 환경에서의 지연 시간과 CPU 사용률을 모니터링하여 결과를 확인했습니다. 만약 트래픽 패턴이 급격히 변하는 예외 상황이 발생하면 인덱스 구조를 재평가하고 필요시 추가 조건을 포함하도록 유연하게 대응할 계획입니다.",
+   "comment": null,
+   "consistency": "일부 불일치",
+   "follow_check": "실제로 확인한 실행 계획(접근 방식, 예상 조회 행 수 등)과 인덱스 컬럼 순서의 근거, 이력서의 로컬 10만 건 20회 측정과 답변의 프로덕트 환경 모니터링이 각각 어디서 무엇을 했는지 구체적으로 물어봐 주세요."
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.001,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "value": null,
+    "deficit": "결핍 가치 없음 (1차 인계 없음)",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?",
+   "answer": "저는 프로젝트 중간에 팀원들과 데이터 분석 방향이 완전히 달라서 의견 충돌이 심했던 경험이 있습니다. 저는 통계적 유의성을 중시하는 반면, 동료들은 빠른 시장 반응을 우선시했습니다. 저는 먼저 각자의 근거를 정리한 후, '데이터 기반 의사결정'과 '시장 대응 속도'라는 두 가지 가치를 모두 고려할 수 있는 중간안을 제안했습니다. 구체적인 절차로는 A/B 테스트를 설계하여 2 주 동안 데이터를 수집하고 비교하는 방식을 선택했는데, 이는 추측에 의존하는 방식보다 객관적 근거가 명확하지만 초기 시간이 더 소요된다는 단점이 있었습니다. 반면 즉시 실행하는 방식은 빠르지만 검증이 부족해 리스크가 높았기 때문입니다. 저는 테스트 결과를 매주 회고会议上 공유하며 팀원들의 의견을 수렴했고, 결과적으로 데이터가 예상과 다르게 나왔을 경우에도 유연하게 전략을 수정할 수 있었습니다. 이 과정에서 우리는 서로의 관점을 존중하면서도 공통된 목표를 위해 협력하는 방식을 확립했습니다.",
+   "comment": null,
+   "consistency": "해당 없음",
+   "follow_check": "중간안이 어떤 과정으로 최종 결정되었는지, 그 결정이 지원자 의견과 달랐을 때 따랐는지, 결정 내용을 문서로 남겼는지, 다른 직무 동료에게 필요한 정보를 먼저 물어 전달한 경험이 있는지 확인이 필요합니다."
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "32.00",
+   "ce": 0.996,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 32.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-TKT-3#s11",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-TKT-3#s38",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-TKT-3#s10",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-TKT-3#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-TKT-3#s29",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 81,
+    "sit_len": 104,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "결제사는 결제 결과를 웹훅으로 보냅니다. 같은 알림이 여러 번 오거나 순서가 바뀌어 도착하기도 하고, 일부 결제는 알림이 아예 오지 않습니다. 서버는 결제 상태를 정확히 유지해야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 5,
+    "accuracy": 14,
+    "evidence": 1,
+    "applicability": 12
+   },
+   "min_tier": 3,
+   "question": "주문 API에서 중복 요청 키와 상태 전이를 다뤄 보신 경험을 바탕으로, 이 상황의 결제 상태 처리에서 무엇을 먼저 정하고 그 이유는 무엇인가요?",
+   "answer": "결제 결과를 웹훅으로 받으면 여러 번 오거나 순서가 바뀌기도 하고 아예 안 올 수도 있어서 서버가 혼란스러워할 수 있죠. 그래서 저는 가장 중요한 건 중복된 요청을 막는 거라고 생각해요. 다른 방법들보다 이걸 먼저 잡아야 결제 상태가 정확히 유지될 테니까요.",
+   "comment": "중복 방지를 우선하겠다는 방향은 틀리지 않으나 '중복을 막는다'는 선언만 있고 구체 방법이 없다. 문서(PRJ-TKT-3#s11)가 다루는 상황 중 순서 역전과 누락은 답변에서 해결 방식이 전혀 나오지 않았다. 다른 방법을 왜 뒤로 미루는지 설명하지 않았고 경험 근거도 없어 깊이와 구체성이 매우 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "topic": "DRN",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "37.00",
+   "ce": 0.973,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 37.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-DRN-02-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-DRN-08-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-DRN-06-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-DRN-02-P#s3",
+      "INC-DRN-02-P#s4",
+      "INC-DRN-08-P#s4",
+      "INC-DRN-08-P#s3",
+      "INC-DRN-06-P#s3",
+      "INC-DRN-08-P#s2",
+      "INC-DRN-06-P#s4"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 55,
+    "sit_len": 118,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-12",
+    "followup": null,
+    "situation": "드론 관제 시스템에서 기체가 인터넷이 끊겼다가 복구되면, 쌓아 둔 위치 텔레메트리를 한꺼번에 전송합니다. 이후 관제 화면에서 기체 위치가 과거와 현재를 오가며 튀고, 같은 데이터가 중복 저장된 흔적도 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 7,
+    "accuracy": 15,
+    "evidence": 2,
+    "applicability": 13
+   },
+   "min_tier": 3,
+   "question": "지원자라면 이 상황에서 원인을 어떤 순서로 좁혀 가고, 화면이 튀는 문제에 어떻게 대응하시겠습니까?",
+   "answer": "먼저 인터넷 연결 복구 시점과 위치 데이터의 시간戳을 비교해서 통신 지연이나 동기화 문제를 확인하고, 그다음 중복된 데이터가 쌓인 이유를 분석합니다. 화면에서 위치가 튀는 건 아마도 오래된 데이터가 새로 들어오면서 덮어쓰기되거나, 서버와 클라이언트가 데이터를 다르게 해석해서 생기는 것 같아서 관련 로직을 재검토할 계획입니다.",
+   "comment": "질문과는 관련이 있고 과거 데이터 유입이 원인이라는 방향은 현상에 맞지만, 대부분 일반론과 추측이며 구체적인 해결 방법이 없다. 밀린 데이터와 실시간 데이터의 구분, 정렬 기준, 중복 방지에 대한 설계적 판단이 없어 depth와 evidence가 낮다. 근거 문서(INC-DRN-02-P#s5)의 현상과는 어긋나지 않으나 실제 적용할 수 있는 조치로 이어지지 못했다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "topic": "CSB",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "32.00",
+   "ce": 0.988,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 32.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-CSB-3C#s3",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-CSB-3A#s4",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-CSB-3C#s4",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-CSB-3D#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-CSB-3B#s3",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 79,
+    "sit_len": 114,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "챗봇이 해결하지 못한 상담은 상담원에게 이관됩니다. 이관은 요청됨→대기 중→배정됨→상담 중→종료 단계로 진행되며, 한 대화에서 이관 요청이 두 번 만들어지면 안 됩니다. 요청은 메시지 대기열로 전달됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 5,
+    "accuracy": 13,
+    "evidence": 2,
+    "applicability": 12
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 이관 요청이 대기열을 거쳐 전달될 때, 같은 대화의 요청이 중복되거나 단계가 어긋나지 않게 하려면 어떤 테스트를 설계하시겠습니까?",
+   "answer": "요청이 들어올 때마다 현재 진행 중인 상담 단계와 이미 생성된 요청 수를 확인해서 중복이나 단계 오류를 막아야 해요. 메시지 대기열에 들어오는 건 다 처리하고, 상담원에게 전달되는 건 순서대로 보내는 게 중요하죠. 혹시 같은 대화에서 두 번 이관 요청이 오면 안 되니까 그걸 걸러내는 로직도 넣어야겠어요.",
+   "comment": "중복 방지와 단계 확인이라는 큰 방향은 문서(PRJ-CSB-3C#s3)의 제약과 맞습니다. 그러나 테스트 설계를 묻는 질문에 시나리오, 검증 방법, 트레이드오프 없이 일반론만 답했습니다. 대화 ID 기반 중복 차단이나 허용 전이 검증도 구체화하지 않았고, 근거나 경험도 없어 낮은 점수입니다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "topic": "PAY",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "25.00",
+   "ce": 0.853,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 25.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-PAY-01-P#s4",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-PAY-05-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-PAY-04-P#s4",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-PAY-03-P#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "INC-PAY-02-P#s4",
+     "kept": true,
+     "rank": 5
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-PAY-01-P#s6",
+      "INC-PAY-05-P#s3",
+      "INC-PAY-04-P#s5",
+      "INC-PAY-03-P#s5"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 68,
+    "sit_len": 107,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "결제 요청이 행사로 초당 900건까지 늘자 결제사 응답 p99가 6초를 넘었습니다. 당번은 시간 초과 증가를 보고 결제사에 문의했고, 약 40분 뒤 고객센터에서 이중 결제 문의가 들어왔습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 5,
+    "accuracy": 9,
+    "evidence": 3,
+    "applicability": 8
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 이중 결제를 더 빨리 알아채려면 어떤 지표나 알림을 두시겠습니까? 기준값과 그렇게 정한 이유도 말씀해 주세요.",
+   "answer": "이중 결제가 발생했을 때 바로 알리려고 하면 보통 트랜잭션 ID 가 겹치는지 같은 IP 로 여러 건이 들어오는지 체크하는 거예요. 그보다 더 간단하게는 결제 금액 합계가 평소보다 갑자기 튀어 오르면 알림을 주는 게 좋겠어요. 예를 들어 1 분 동안 총 결제 금액이 100 만 원 이상이면 즉시 알리면 되는데, 이렇게 하면 복잡한 로그를 분석할 필요 없이 숫자만 봐도 문제인 거죠.",
+   "comment": "트랜잭션 ID 중복을 언급한 점은 맞지만 곧바로 합계 금액 알림을 주된 방안으로 삼았는데, 이는 이중 결제 신호와 직접 연결되지 않고 고트래픽 상황에서 오탐이 많다. 지연 중 재시도로 같은 주문에 승인이 중복되는 상황(INC-PAY-01-P#s4)에 맞는 주문 단위 중복 승인 지표나 재시도율 기준이 없고, 기준값 근거와 트레이드오프도 없다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "topic": "MED",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "70.00",
+   "ce": 0.998,
+   "next_expected": "f1",
+   "next_actual": "f1",
+   "match": true,
+   "why": "점수 70.00 ≥ 50, CE 0.998 ≥ 0.4 → 꼬리",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-MED-3#s19",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-MED-3#s20",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-MED-3#s7",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-MED-3#s42",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-MED-3#s29",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 73,
+    "sit_len": 97,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "영상 판독 화면은 같은 영상의 분석 결과를 여러 번 조회합니다. 결과는 한 번 만들어지면 바뀌지 않지만, 분석 모델은 주기적으로 교체되어 같은 영상을 다시 분석하기도 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 12,
+    "accuracy": 27,
+    "evidence": 4,
+    "applicability": 27
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 반복 조회 부하를 줄이려 결과를 캐시에 둔다면, 캐시 키를 무엇으로 구성하겠습니까? 그렇게 정한 이유도 말씀해 주세요.",
+   "answer": "캐시 키는 영상 ID 와 현재 분석 모델의 버전 정보를 모두 포함해서 만들겠습니다.\n영상만 같아도 모델이 바뀌면 결과가 달라질 수 있으니까 두 가지를 같이 넣어야 정확한 결과를 찾을 수 있거든요.\n단순히 영상 ID 만으로 키를 만들면 모델 변경 후에도 같은 값을 가져오게 되어 잘못된 결과가 나올 위험이 있습니다.\n이렇게 구성하면 필요한 경우에만 새로운 분석을 수행하고 불필요한 반복 조회는 막을 수 있을 거예요.",
+   "comment": "영상 ID와 모델 버전을 함께 키로 쓰는 결론은 기술적으로 정확하고 PRJ-MED-3#s19의 방식과도 그대로 맞는다. 다만 이유 설명이 한 가지 논거에 그치고, 대안 비교, 이전 버전 키 정리, 경험이나 수치 같은 근거가 없어 깊이와 구체성이 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 8,
+   "kind": "f1",
+   "topic": "MED",
+   "band": "상",
+   "depth": 1,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "10.00",
+   "ce": 1.0,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 10.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [
+    [
+     "nli",
+     {
+      "neutral": 0.2207,
+      "entailment": 0.7615,
+      "contradiction": 0.0179
+     },
+     "적합",
+     false
+    ]
+   ],
+   "answer_sim": {
+    "INC-MED-08#s9": 0.692,
+    "PRJ-MED-2#s18": 0.72
+   },
+   "repeat": {
+    "score": 0.082,
+    "prev_a": 0.041,
+    "prev_q": 0.041
+   },
+   "rag_check": [
+    {
+     "id": "INC-MED-08#s9",
+     "kept": true,
+     "rank": 1,
+     "fusion": true
+    },
+    {
+     "id": "PRJ-MED-2#s18",
+     "kept": true,
+     "rank": 2,
+     "fusion": true
+    },
+    {
+     "id": "PRJ-MED-2#s19",
+     "kept": true,
+     "rank": 3,
+     "fusion": true
+    },
+    {
+     "id": "PRJ-MED-2#s12",
+     "kept": true,
+     "rank": 4,
+     "fusion": true
+    },
+    {
+     "id": "INC-MED-09#s10",
+     "kept": true,
+     "rank": 5,
+     "fusion": true
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-MED-08#s7",
+      "INC-MED-08#s11",
+      "INC-MED-08#s6",
+      "INC-MED-08#s10",
+      "INC-MED-08#s4",
+      "INC-MED-08#s2",
+      "INC-MED-08#s1",
+      "INC-MED-08#s8"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "guard",
+    "fixed": false,
+    "q_len": 97,
+    "fu_check": {
+     "by": "code",
+     "issues": {}
+    },
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-18",
+    "repeat": {
+     "score": 0.082,
+     "prev_a": 0.041,
+     "prev_q": 0.041
+    },
+    "router": "concepts",
+    "analysis": "분석 결과 캐시의 키를 영상 ID와 분석 모델 버전의 복합 키(composite key)로 구성하여, 모델 변경 시 이전 결과가 재사용되는 캐시 오염(stale cache hit)을 방지하는 버전 기반 캐시 키 설계를 제시했다. 키 설계를 통해 캐시 무효화(invalidation)를 암묵적으로 처리하고 불필요한 재분석과 반복 조회 부하를 줄이는 방식이다. 다만 TTL 및 만료 정책, 구버전 키 정리(eviction), 영상 원본 변경이나 분석 파라미터 변경 시의 처리, 대안 키 설계와의 트레이드오프, 정량적 효과(캐시 적중률, 부하 감소 수치)에 대한 설명은 부족하다.",
+    "concepts": [
+     "캐시 키 설계",
+     "복합 키(영상 ID + 모델 버전)",
+     "모델 버전 관리",
+     "캐시 무효화(invalidation)"
+    ],
+    "followup": {
+     "premise": "지원자는 캐시 키 구성에 영상 ID 와 분석 모델 버전 정보를 모두 포함하는 방식을 제시했습니다.",
+     "based_on": "영상만 같아도 모델이 바뀌면 결과가 달라질 수 있으니까 두 가지를 같이 넣어야 정확한 결과를 찾을 수 있으니까"
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-MED-08#s9": 0.692,
+     "PRJ-MED-2#s18": 0.72
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "PRJ-MED-2#s18"
+    ],
+    "fusion_queries": [
+     "캐시 키 설계",
+     "복합 키(영상 ID + 모델 버전)",
+     "모델 버전 관리",
+     "캐시 무효화(invalidation)"
+    ],
+    "gen_evidence_ids": [
+     "INC-MED-08#s1",
+     "INC-MED-08#s11",
+     "INC-MED-08#s2",
+     "INC-MED-08#s3",
+     "INC-MED-08#s4",
+     "INC-MED-08#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-MED-08#s9",
+     "INC-MED-08#s10",
+     "INC-MED-08#s6",
+     "INC-MED-08#s7",
+     "INC-MED-08#s8",
+     "PRJ-MED-2#s18",
+     "PRJ-MED-2#s11",
+     "PRJ-MED-2#s13",
+     "PRJ-MED-2#s15",
+     "PRJ-MED-2#s17",
+     "PRJ-MED-2#s19",
+     "PRJ-MED-2#s21",
+     "PRJ-MED-2#s23",
+     "PRJ-MED-2#s25",
+     "PRJ-MED-2#s27",
+     "PRJ-MED-2#s29",
+     "PRJ-MED-2#s3",
+     "PRJ-MED-2#s31",
+     "PRJ-MED-2#s5",
+     "PRJ-MED-2#s7",
+     "PRJ-MED-2#s9"
+    ]
+   },
+   "scores": {
+    "depth": 5,
+    "accuracy": 5,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "min_tier": 2,
+   "question": "캐시 키에 모델 버전을 포함하셨는데, 브라우저 내 캐시와 서버 캐시 간 불일치로 인해 동일한 영상이라도 판독의마다 다른 결과가 나타나는 현상이 발생하지 않았는지 확인했습니까?",
+   "answer": "네, 캐시 키에 모델 버전을 넣어서 같은 영상을 다르게 처리하는 건 없었습니다. 그냥 모델 버전만 넣고 서버와 브라우저가 다르면 안 될 줄 몰랐던 거예요. 그래서 혹시 문제가 생겼으면 다시 확인해 보시는 게 좋겠습니다.",
+   "comment": "지원자의 답변은 질문자가 지적한 '브라우저와 서버 간 불일치' 문제를 완전히 무시하고, 단순히 모델 버전만 포함해야 한다고 잘못 이해했다. 사내 문서 (INC-MED-08#s9, PRJ-MED-2#s19) 에 따르면 실제 원인은 브라우저 앞단 응답 캐시가 영상 식별자만으로 키를 만들었기 때문이며, 해결책은 영상 ID, 모델 버전, 전처리 버전을 모두 포함하는 3 요소 키와 배포 시 캐시 비우기 절차였다. 지원자는 이러한 핵심 문제와 해결 방안을 전혀 언급하지 못해 기술적 정확성과 회사 프로젝트 적용 가능성이 매우 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "topic": "FAC",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "35.00",
+   "ce": 0.952,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 35.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-FAC-3D#s6",
+     "kept": true,
+     "rank": 1
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 70,
+    "sit_len": 104,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-27",
+    "followup": null,
+    "situation": "팩토리워치는 설비 센서 이상을 탐지해 정비 담당자에게 알립니다. 한 설비에서 같은 원인으로 센서 여러 개가 짧은 시간에 이상 판정을 반복해, 담당자에게 알림이 하루 수십 건씩 쏟아집니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": true,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 7,
+    "accuracy": 12,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 알림 중복을 줄이려면 어떤 기준으로 같은 원인의 알림이라고 판단하겠습니까? 그 기준을 정한 이유도 말씀해 주세요.",
+   "answer": "같은 원인으로 판단하려면 센서 ID 와 이상 발생 시간, 그리고 감지된 값의 종류를 같이 비교해서 동일하게 맞는지 확인하겠습니다.\n이렇게 하면 같은 문제가 여러 센서에서 동시에 나옴을 쉽게 알 수 있고, 담당자가 한 번만 보고 모든 문제를 파악할 수 있습니다.\n단순히 시간만 봐서는 다른 원인이 겹쳐 있을 수 있으니 이 세 가지를 모두 합쳐 판단하는 게 가장 확실하다고 생각합니다.",
+   "comment": "세 가지 조건을 함께 보자는 방향과 시간 단독 기준의 한계 지적은 타당하다. 그러나 센서 ID 일치를 요구해 여러 센서의 알림을 하나로 묶는다는 목표와 모순되고, 설비 단위 묶음과 시간 창 설계, 심각도 상승 시 재알림은 없다(PRJ-FAC-3D#s6). 트레이드오프와 근거가 없어 깊이와 구체성이 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "상",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "33.00",
+   "ce": 0.994,
+   "next_expected": "end",
+   "next_actual": "end",
+   "match": true,
+   "why": "10문항 도달",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-TKT-09-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-TKT-02-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-TKT-06-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-TKT-09-P#s2",
+      "INC-TKT-02-P#s2",
+      "INC-TKT-09-P#s4",
+      "INC-TKT-06-P#s2",
+      "INC-TKT-02-P#s4",
+      "INC-TKT-09-P#s1",
+      "INC-TKT-09-P#s3"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 79,
+    "sit_len": 109,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-10",
+    "followup": null,
+    "situation": "줄서기 서비스에서 메시지 재전달이 일어난 뒤, 같은 좌석이 두 사람에게 확정된 사례가 접수됐습니다. 작업자가 처리 도중 강제 종료된 시점과 겹쳤고, 확정 취소를 기다리던 좌석도 포함돼 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": true,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 4,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 6,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 11
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 동시성 관점으로 원인을 어떤 순서로 좁혀 가겠습니까? 같은 좌석의 중복 확정을 막기 위해 어디서 어떻게 보장할지도 말씀해 주세요.",
+   "answer": "일단 메시지 재전달과 작업 종료 시점의 겹침을 먼저 확인하고, 그 다음 좌석 확정 로직이 제대로 작동했는지 검증하는 순서로 원인 분석을 해보겠습니다. 중복 확정을 막기 위해서는 트랜잭션 단위로 좌석 정보를 업데이트하는 것이 가장 확실한 방법이라고 생각합니다.",
+   "comment": "원인 분석 순서는 방향이 맞지만 일반적인 수준이고, 해결책은 '트랜잭션'이라는 한 단어에 그쳐 재전달·강제 종료 상황에서 어떻게 중복을 막는지 설명이 부족하다. 취소 대기 좌석 단서도 다루지 않았고 대안 비교와 근거도 없다. 문서(INC-TKT-09-P#s5)가 다루는 재전달 상황에 적용하려면 이벤트 단위 중복 방지 설계가 더 필요하다.",
+   "consistency": null,
+   "follow_check": null
+  }
+ ],
+ "mismatch": 0
+}

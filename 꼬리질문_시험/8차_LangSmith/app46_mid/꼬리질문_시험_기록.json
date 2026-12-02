@@ -1,0 +1,874 @@
+{
+ "application_id": 46,
+ "session_id": 90,
+ "thresholds": {
+  "deep": 50,
+  "low": 30,
+  "ce_min": 0.4,
+  "nli": [
+   0.3,
+   0.6
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 1.0,
+   "next_expected": "q2",
+   "next_actual": "q2",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 76,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "claim": "같은 평일 메뉴군을 기준으로 개선 전후 각 10일의 식재료 잔여량을 비교했습니다.",
+    "checks": [],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "resume",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "개선 전후 각 10일의 잔여량을 비교하셨는데, 비교할 날짜와 메뉴군을 어떤 기준으로 골랐고 그 과정에서 가장 신경 쓰신 점은 무엇인가요?",
+   "answer": "저는 개선 전후의 잔여량 비교를 위해, 데이터가 가장 풍부하고 변동성이 적은 월요일과 금요일을 선택했습니다. 메뉴군은 판매량이 안정적이고 계절적 요인이 적은 '기본 메뉴군'에 집중하여 외부 변수를 배제했습니다. 이 기준을 정할 때 가장 신경 쓴 점은, 특정 날이나 메뉴로 인해 왜곡된 데이터를 피하면서도 실제 운영 상황을 반영해야 한다는 점이었죠. 다른 방법으로는 모든 날짜와 메뉴를 포함하는 것이 가능했지만, 데이터 양이 너무 많아 분석이 복잡해지고 노이즈가 섞일 수 있다는 단점이 있었습니다. 반면 선택한 방법은 핵심 인사이트를 빠르게 도출할 수 있지만, 비표준 날이나 특수 이벤트 기간에는 적용이 어렵다는 한계가 있습니다. 이를 보완하기 위해 예외 상황으로 '특수 이벤트 기간'과 '날씨 이상 일'을 설정하고, 해당 기간 데이터는 별도 그룹으로 분류하여 검증했습니다. 최종적으로 각 날짜별 메뉴군 잔여량의 평균 편차와 표준편차를 계산해 통계적 유의성을 확인하는 방식으로 결과를 검증했습니다.",
+   "comment": null,
+   "consistency": "일부 불일치",
+   "follow_check": "2주(평일 10일) 기록에서 월·금만으로 개선 전후 각 10일이 어떻게 구성됐는지, 기본 메뉴군의 실제 메뉴, 특수 이벤트·날씨 이상 일 분류와 표준편차·유의성 계산을 실제로 했는지 원본 기록표를 보며 확인하세요."
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.001,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "value": null,
+    "deficit": "결핍 가치 없음 (1차 인계 없음)",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?",
+   "answer": "저는 프로젝트 중간에 팀원들과 데이터 분석 방향이 완전히 달라서 의견 충돌이 심했던 경험이 있습니다. 저는 통계적 유의성을 중시하는 반면, 동료들은 빠른 시장 반응을 우선시했습니다. 저는 먼저 각자의 근거를 정리한 후, '데이터 기반 의사결정'과 '시장 대응 속도'라는 두 가지 가치를 모두 고려할 수 있는 중간안을 제안했습니다. 구체적인 절차로는 A/B 테스트를 설계하여 2 주 동안 데이터를 수집하고 비교하는 방식을 선택했는데, 이는 추측에 의존하는 방식보다 객관적 근거가 명확하지만 초기 시간이 더 소요된다는 단점이 있었습니다. 반면 즉시 실행하는 방식은 빠르지만 검증이 부족해 리스크가 높았기 때문입니다. 저는 테스트 결과를 매주 회고会议上 공유하며 팀원들의 의견을 수렴했고, 결과적으로 데이터가 예상과 다르게 나왔을 경우에도 유연하게 전략을 수정할 수 있었습니다. 이 과정에서 우리는 서로의 관점을 존중하면서도 공통된 목표를 위해 협력하는 방식을 확립했습니다.",
+   "comment": null,
+   "consistency": "해당 없음",
+   "follow_check": "중간안이 어떻게 최종 결정되었는지, 그 결정이 본인 의견과 달랐을 때 따랐는지, 결정 내용을 문서로 남겼는지, 다른 직무 담당자에게 필요한 정보를 먼저 물어 전달한 사례가 있는지 확인이 필요합니다."
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "topic": "FAC",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "44.00",
+   "ce": 0.469,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 44.00 는 30~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-FAC-3D#s6",
+     "kept": true,
+     "rank": 1
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 72,
+    "sit_len": 96,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "설비 이상 탐지 시스템이 센서 이상을 알림으로 보내는데, 한 설비에서 같은 원인으로 알림이 수십 건씩 쏟아집니다. 정비 담당자는 알림을 읽지 않거나 꺼 버리기 시작했습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 9,
+    "accuracy": 17,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 알림을 받는 담당자 입장에서 알림 하나에 어떤 정보가 있어야 빨리 판단할 수 있을지, 그 이유와 함께 말씀해 주세요.",
+   "answer": "알림에는 '어떤 센서가 고장 났는지'와 '지금까지 몇 번 이상 발생했는지'가 꼭 들어가야 해요. 왜냐하면 설비 이름만 알면 어디가 문제인지 몰라서 확인을 해야 하고, 횟수가 없으면 이게 진짜 급한 건지 판단이 안 서기 때문이에요. 그래서 두 가지를 같이 알려주면 바로 고장 위치를 찾고 대응할 수 있죠.",
+   "comment": "센서 위치와 발생 횟수를 근거와 함께 제시한 점은 타당하며 문서(PRJ-FAC-3D#s6)의 '어느 설비의 어느 센서가'와 부합한다. 그러나 평소 대비 차이, 과거 유사 사례, 단계 구분, 알림 묶음 등 빠른 판단에 핵심인 요소가 빠졌고 깊이와 구체적 근거도 부족하다. 센서를 '고장'으로 단정한 표현도 아쉽다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "18.00",
+   "ce": 0.999,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 18.00 < 30 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-TKT-08-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-TKT-05-P#s1",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-TKT-01-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-TKT-10-P#s2",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "INC-TKT-03-P#s3",
+     "kept": true,
+     "rank": 5
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-TKT-08-P#s2",
+      "INC-TKT-08-P#s1",
+      "INC-TKT-08-P#s4",
+      "INC-TKT-08-P#s3",
+      "INC-TKT-05-P#s4"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 71,
+    "sit_len": 111,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "줄서기 서비스에서 결제 확인 요청이 지연되자 사용자가 같은 요청을 다시 보냈습니다. 그 결과 한 주문이 두 번 처리되어 재고가 두 번 차감되고 고객 문의가 급증했습니다. 서버 오류 로그는 없었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 4,
+    "accuracy": 7,
+    "evidence": 1,
+    "applicability": 6
+   },
+   "min_tier": 3,
+   "question": "지원자님이 이 장애의 원인을 찾는다면 어떤 순서로 무엇을 확인하시겠어요? 그리고 재발을 막기 위해 우선 어떤 대응을 하시겠어요?",
+   "answer": "결제가 두 번 처리된 건 사용자가 다시 요청을 보냈기 때문에, 로그가 없어도 사용자 행동 패턴을 먼저 분석해서 원인을 찾겠습니다. 그다음에는 재고 차감 오류로 인한 고객 문의를 정리하고, 결제 완료 후 자동 확인 요청이 막히도록 시스템 설정을 바로 수정하겠습니다.",
+   "comment": "원인을 사용자 행동으로 돌리고 서버 쪽 중복 방지 결함을 보지 않아 정확성이 낮다. 재발 방지책도 설정 수정이라는 모호한 말에 그쳐, 중복 요청에도 결과가 한 번만 반영되게 하는 방법(INC-TKT-08-P#s5의 상황에서 추론되는 핵심)과 맞지 않는다. 선택지 비교나 근거가 없어 깊이와 구체성도 매우 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 5,
+   "kind": "retry",
+   "topic": "TKT",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 4,
+   "retry_reason": "low",
+   "total": "38.00",
+   "ce": 0.937,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 38.00 는 30~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-TKT-3#s39",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-TKT-3#s42",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-TKT-3#s1",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-TKT-3#s28",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-TKT-3#s2",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 77,
+    "sit_len": 114,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "티켓 예매 오픈 직전, 신입 당번이 입장 속도, 좌석 선점 응답 시간, 결제 실패 비율을 한 화면에서 봅니다. 오픈 중 문제가 생기면 당번이 정해진 순서로 판단해야 하고, 사전 점검 항목이 여러 개입니다.",
+    "type_pick": "project",
+    "qtype_main": "experience",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 7,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "min_tier": 3,
+   "question": "조리 현장에서 발주 수량이나 위생을 점검하던 경험을 떠올려, 이 상황에서 오픈 전 점검표에 꼭 넣어야 할 항목과 그 이유를 말씀해 주세요.",
+   "answer": "요즘 식당에서 메뉴판이 깨져서 손님들이 혼란스러워하는 걸 본 적이 있는데, 티켓 시스템도 비슷하게 중요한 게 먼저야. 그래서 오픈 전에는 반드시 결제 실패 비율을 확인하고, 그 다음에 좌석 선점 응답 시간을 봐야 한다고 생각해. 만약 결제가 안 되면 사람들이 기다리다가 불만족할 테니까, 그리고 좌석이 너무 늦게 잡히면 대기 줄이 길어질 수 있어. 이 두 가지를 먼저 체크하면 다른 문제들보다 더 큰 혼란을 막을 수 있을 거야.",
+   "comment": "질문과의 관련성은 높지만 오픈 전 점검표라는 핵심에서 벗어나 오픈 중 지표 두 개의 우선순위만 말했다. 사전 점검 항목과 판단 순서 체계가 없고 경험과 수치 근거도 없어 깊이와 구체성이 낮다 (PRJ-TKT-3#s39). 지표 선택 자체는 틀리지 않아 정확성은 중간 정도로 보았다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "topic": "PAY",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "51.00",
+   "ce": 0.992,
+   "next_expected": "f1",
+   "next_actual": "f1",
+   "match": true,
+   "why": "점수 51.00 ≥ 50, CE 0.992 ≥ 0.4 → 꼬리",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-PAY-3B#s1",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-PAY-3C#s1",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-PAY-3B#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-PAY-3A#s1",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-PAY-3A#s2",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 65,
+    "sit_len": 109,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "페이셈 정산 배치는 승인된 결제 건별 금액을 합산해 판매자별 지급액을 계산합니다. 하루 거래가 수백만 건이고 금액은 원 단위 정수입니다. 합산 결과는 데이터팀의 검증 값과 정확히 일치해야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 9,
+    "accuracy": 21,
+    "evidence": 3,
+    "applicability": 18
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 판매자별 지급액을 합산하는 코드를 짠다면, 금액 타입과 합산 방식을 어떻게 정하고 그 이유는 무엇인가요?",
+   "answer": "금액은 원 단위 정수형으로 하고, 수백만 건의 거래를 빠르게 처리하기 위해 64비트 정수를 쓰겠습니다. 데이터팀 검증값과 정확히 일치해야 하니까 오버플로우가 안 될 타입을 고르고, 병렬로 계산하는 방식이 가장 효율적이라고 생각해서 그렇게 구현할 계획입니다.",
+   "comment": "정수형과 64비트 선택은 기술적으로 타당하고 정확 일치 요구와도 맞지만, 이유 설명이 짧고 대안 비교와 검증 방법이 없다. 병렬 방식은 근거 없이 단정했고 정확성 보장 논리도 없어 깊이와 근거가 약하다. 근거 문서(PRJ-PAY-3B#s1)는 원장·정산 배치와 데이터팀 검증의 맥락만 제공하며, 답변은 그 맥락에서 적용 가능한 기본 방향 수준이다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 7,
+   "kind": "f1",
+   "topic": "PAY",
+   "band": "중",
+   "depth": 1,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "20.00",
+   "ce": 0.972,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 20.00 는 30~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [
+    [
+     "nli",
+     {
+      "neutral": 0.0921,
+      "entailment": 0.8851,
+      "contradiction": 0.0229
+     },
+     "적합",
+     false
+    ]
+   ],
+   "answer_sim": {
+    "INC-PAY-02#s9": 0.538,
+    "INC-PAY-05#s10": 0.579
+   },
+   "repeat": {
+    "score": 0.109,
+    "prev_a": 0.062,
+    "prev_q": 0.047
+   },
+   "rag_check": [
+    {
+     "id": "INC-PAY-05#s10",
+     "kept": true,
+     "rank": 1,
+     "fusion": true
+    },
+    {
+     "id": "INC-PAY-02#s9",
+     "kept": true,
+     "rank": 2,
+     "fusion": true
+    },
+    {
+     "id": "INC-PAY-04#s8",
+     "kept": true,
+     "rank": 3,
+     "fusion": true
+    },
+    {
+     "id": "PRJ-PAY-2#s16",
+     "kept": true,
+     "rank": 4,
+     "fusion": true
+    },
+    {
+     "id": "PRJ-PAY-2#s17",
+     "kept": true,
+     "rank": 5,
+     "fusion": true
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-PAY-02#s10",
+      "INC-PAY-04#s7",
+      "INC-PAY-05#s9",
+      "INC-PAY-02#s11",
+      "INC-PAY-05#s3",
+      "INC-PAY-04#s9",
+      "INC-PAY-04#s6",
+      "INC-PAY-02#s2",
+      "INC-PAY-05#s2",
+      "INC-PAY-01#s8",
+      "INC-PAY-04#s1",
+      "INC-PAY-01#s4",
+      "INC-PAY-04#s5",
+      "INC-PAY-02#s8",
+      "INC-PAY-04#s4",
+      "INC-PAY-05#s6",
+      "INC-PAY-02#s1",
+      "INC-PAY-05#s7",
+      "INC-PAY-05#s5",
+      "ISS-PAY-01#s4",
+      "INC-PAY-05#s8"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "guard",
+    "fixed": false,
+    "q_len": 89,
+    "fu_check": {
+     "by": "code",
+     "issues": {}
+    },
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-07",
+    "repeat": {
+     "score": 0.109,
+     "prev_a": 0.062,
+     "prev_q": 0.047
+    },
+    "router": "concepts",
+    "analysis": "지급액을 원 단위 정수형(minor unit 기반 고정소수점 표현)으로 저장하고, 64비트 정수(int64/BIGINT)로 오버플로우를 방지하며 판매자별 집계(group-by aggregation)를 병렬 처리(파티셔닝 기반 분산 집계)로 수행하겠다는 접근이다. 부동소수점 오차 회피와 데이터팀 검증값과의 정합성(reconciliation) 확보라는 의도는 드러나지만, 대안(Decimal/BigDecimal, 부동소수점)과의 비교, 병렬 집계 시 정합성·멱등성 보장 방안, 최대 합산값 기준의 오버플로우 검증 근거는 제시되지 않았다.",
+    "concepts": [
+     "정수형 금액 표현",
+     "64비트 정수(int64)",
+     "오버플로우 방지",
+     "판매자별 집계(group-by aggregation)"
+    ],
+    "followup": {
+     "premise": "지원자는 원장 잔액이 음수가 된 판매자가 발생할 경우 이를 어떻게 처리하고 재발 방지 방안을 설계할지 묻고 있습니다.",
+     "based_on": "데이터팀 검증값과 정확히 일치해야 하니까 오버플로우가 안 될 타입을 고르고, 병렬로 계산하는 방식이 가장 효율적이라고 생각해서 그렇게 구현할 계획입니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-PAY-02#s9": 0.538,
+     "INC-PAY-05#s10": 0.579
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-PAY-02#s9"
+    ],
+    "fusion_queries": [
+     "정수형 금액 표현",
+     "64비트 정수(int64)",
+     "오버플로우 방지",
+     "판매자별 집계(group-by aggregation)"
+    ],
+    "gen_evidence_ids": [
+     "INC-PAY-05#s1",
+     "INC-PAY-05#s11",
+     "INC-PAY-05#s2",
+     "INC-PAY-05#s3",
+     "INC-PAY-05#s4",
+     "INC-PAY-05#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-PAY-05#s10",
+     "INC-PAY-05#s6",
+     "INC-PAY-05#s7",
+     "INC-PAY-05#s8",
+     "INC-PAY-05#s9",
+     "INC-PAY-02#s9",
+     "INC-PAY-02#s10",
+     "INC-PAY-02#s6",
+     "INC-PAY-02#s7",
+     "INC-PAY-02#s8"
+    ]
+   },
+   "scores": {
+    "depth": 5,
+    "accuracy": 10,
+    "evidence": 0,
+    "applicability": 5
+   },
+   "min_tier": 2,
+   "question": "재실행 시 동일한 판매자에게 두 번의 출금 요청이 발생했을 때, 원장 잔액이 음수가 된 경우 이를 어떻게 처리하고 재발 방지하는 방안을 어떻게 설계하시겠습니까?",
+   "answer": "원장이 음수가 되면 그 거래를 취소하고 원래 상태로 되돌리는 게 가장 확실한 방법이에요. 보통은 다른 시스템과 비교하거나 예외를 따로 체크하거나 검증 과정을 더 하지만, 지금은 그냥 원장 잔액이 부족하면 바로 처리하는 방식으로 간단히 대응하려고 해요.",
+   "comment": "답변은 재실행 시 원장 잔액이 음수가 된다는 가정하에 단순한 회귀 로직을 제안했으나, 사내 문서 (INC-PAY-05) 에 따르면 실제 문제는 '은행 응답 로그'와 '지급 상태 표'의 불일치로 인한 중복 요청이며, 이를 해결하기 위해 '전송 중' 상태를 먼저 확정하고 은행 요청 고유 번호를 활용한 유일 제약을 도입해야 함. 또한, 단순 잔액 체크만으로는 재발 방지가 불가능하며, 사내에서는 실행 전 은행 결과 조회와 상태 확인 절차를 강화하는 방식으로 대응했음.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "topic": "MED",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "30.00",
+   "ce": 0.973,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 30.00 는 30~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-MED-07-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-MED-11-P#s1",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-MED-09-P#s2",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-MED-08-P#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-MED-09-P#s4",
+      "INC-MED-11-P#s3",
+      "INC-MED-07-P#s2",
+      "INC-MED-11-P#s2",
+      "INC-MED-09-P#s3",
+      "INC-MED-09-P#s5"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 63,
+    "sit_len": 102,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "의료 영상 촬영실 게이트웨이가 영상을 서버로 전송하는 장치입니다. 네트워크가 오래 끊긴 사이 전송 대기 파일이 쌓였고, 삭제 작업이 밀려 저장 공간이 가득 차서 새 촬영이 막혔습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 5,
+    "accuracy": 12,
+    "evidence": 2,
+    "applicability": 11
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 원인을 추적하려고 전송·삭제 로그를 분석한다면, 어떤 필드와 방식으로 파싱해 어떤 패턴을 찾겠습니까?",
+   "answer": "전송 로그에는 파일 생성 시간과 크기, 삭제 로그에는 작업자 이름과 삭제 시점 같은 기본 필드를 먼저 뽑아보겠습니다. 날짜별로 파일을 정리하고 갑자기 많은 데이터가 쌓이는 구간을 찾아서 그 때 누가 파일을 지웠는지 확인하면 될 것 같습니다. 너무 복잡하게 분석하기보다 그냥 로그를 열어보고 이상한 패턴이 보이는지 눈으로 확인하는 게 가장 빠르겠네요.",
+   "comment": "질문에는 관련되지만 필드가 생성 시간·크기·작업자·삭제 시점 수준에 머물고, 전송 상태와 삭제 처리 지연 같은 핵심 필드와 파싱 방법이 빠졌다. 전송과 삭제 로그를 시간으로 맞춰 보는 방향(INC-MED-07-P#s5에서 다루는 두 작업의 관계와 닿는 점)은 있으나 검증 방법이 '눈으로 확인'에 그쳐 깊이와 근거가 매우 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "topic": "DRN",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "33.00",
+   "ce": 0.992,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 33.00 는 30~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-DRN-3#s30",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-DRN-3#s6",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-DRN-3#s36",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-DRN-3#s34",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-DRN-3#s20",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 66,
+    "sit_len": 117,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "드론 물류 서비스에서 최근 임무 한 건의 평균 소요 시간이 늘었습니다. 임무마다 통로 잠금 대기, 장애물 정지, 위치 불안정 정지, 충전 대기 구간이 기록되며, 이 기간에 창고 짐 배치가 바뀐 날도 있었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 6,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 11
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 임무별 구간 기록을 합산해 지연 원인을 비교하려면, 어떤 자료구조에 어떻게 집계하고 그 이유는 무엇인가요?",
+   "answer": "임무별 구간 기록을 리스트로 모아서 합산하면 각 단계의 평균 시간을 쉽게 계산할 수 있어요. 다른 복잡한 구조보다는 이렇게 간단히 묶어두면 데이터 분석이 훨씬 쉬워지죠. 다만 창고 배치 변경 같은 변수는 따로 고려해야 하지만, 일단은 기본 자료구조만 활용하는 게 가장 직관적이고 실용적이에요.",
+   "comment": "임무별 구간 합산이라는 큰 방향은 맞지만, 단순 리스트로 평균만 내겠다는 수준이라 원인별·임무별 집계 구조와 이유가 빠져 있다. 배치 변경은 '따로 고려'한다고만 하고 날짜 표시나 그룹 비교 같은 방법이 없어 PRJ-DRN-3#s30의 원인 분리 방식에 적용하기엔 부족하다. 근거나 수치도 없다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "topic": "CSB",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "25.00",
+   "ce": 0.995,
+   "next_expected": "end",
+   "next_actual": "end",
+   "match": true,
+   "why": "10문항 도달",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-CSB-01-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-CSB-02-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-CSB-03-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-CSB-04-P#s6",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-CSB-01-P#s6",
+      "INC-CSB-03-P#s6",
+      "INC-CSB-02-P#s6"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 74,
+    "sit_len": 103,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-05",
+    "followup": null,
+    "situation": "요금제 개편 뒤 고객사가 새 문서 ID로 안내문을 올리고 기존 문서엔 폐기 표시만 했습니다. 챗봇이 개편 전 금액을 안내했는데, 두 버전 본문은 금액만 다르고 검색 점수가 비슷했습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 4,
+    "accuracy": 11,
+    "evidence": 1,
+    "applicability": 9
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 같은 내용의 두 버전 조각이 검색 결과에 함께 올라올 때, 어떤 기준으로 순서를 정하고 어떤 경계 입력을 점검하시겠어요?",
+   "answer": "검색 결과가 나옴을 보면 우선 최신 문서인 새 ID 를 상단에 배치하고 오래된 문서는 아래로 밀어내는 순서로 정합니다. 두 버전이 같은 내용을 가질 때 검색어가 들어오면 둘 다 보여주기 때문에 경계 입력은 크게 따로 점검하지 않고 자연스럽게 처리하는 편입니다.",
+   "comment": "최신 문서 우선이라는 방향은 맞지만 최신을 판별할 기준과 구현이 없다. 조각에 시행일이 없고 폐기 표시가 검색에 반영되지 않는 상황(INC-CSB-01-P#s5)이라 이 답은 실제로 적용하기 어렵다. 경계 입력을 점검하지 않겠다고 해서 질문의 절반에 답하지 않았고, 트레이드오프나 근거 수치도 없어 낮게 평가한다.",
+   "consistency": null,
+   "follow_check": null
+  }
+ ],
+ "mismatch": 0
+}

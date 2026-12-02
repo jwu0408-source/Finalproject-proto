@@ -1,0 +1,146 @@
+{
+ "i": 4,
+ "application_id": 121,
+ "assigned": {
+  "1": [
+   "m1-heat",
+   1
+  ],
+  "2": [
+   "m2-grid",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1-heat",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 55,
+   "total": 100,
+   "cnt": {
+    "AC": 55,
+    "WA": 45,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2-grid",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 48,
+   "total": 100,
+   "cnt": {
+    "AC": 48,
+    "WA": 52,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 94.1,
+ "q3": {
+  "problem_id": "llm-121",
+  "origin": "ai_live",
+  "grade": "L3",
+  "reason": "약점 인접 유형 (이진 탐색, 우선순위 큐)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 1,
+ "verify": [
+  {
+   "status": "done",
+   "detail": "1회차 통과"
+  }
+ ],
+ "critic_runs": 0,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [],
+ "level": "L3",
+ "q3_type": "bsearch",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 51.5 → 골드 4",
+   "at": 1794499706.2322176
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794499720.0568879
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 생략 (겹친 유형 ['prefix'] → generate)",
+   "at": 1794499723.904614
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794499792.6376095
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "1회차 통과",
+   "at": 1794499800.180154
+  }
+ ],
+ "agent": {
+  "tool_calls": 4,
+  "llm_calls": 4,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "errors": [],
+  "decisions": [
+   {
+    "tool": "review_code",
+    "failed": false
+   },
+   {
+    "tool": "search_units",
+    "query": "누적 합 동적 계획법 시간 복잡도 경계값",
+    "top": [
+     "JDC-BE-01",
+     "UNT-A05",
+     "JDC-BE-29"
+    ],
+    "critic_required": false
+   },
+   {
+    "tool": "write_problem",
+    "docs": [
+     "UNT-A05"
+    ],
+    "attempt": 1
+   },
+   {
+    "tool": "verify_problem",
+    "verified": true,
+    "assigned": "llm-121"
+   }
+  ],
+  "rule_steps": [],
+  "tokens_in": 13597,
+  "tokens_out": 202,
+  "llm_seconds": 6.1,
+  "elapsed_s": 94.1
+ }
+}

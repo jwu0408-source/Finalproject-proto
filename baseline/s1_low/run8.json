@@ -1,0 +1,116 @@
+{
+ "i": 7,
+ "application_id": 99,
+ "assigned": {
+  "1": [
+   "m1-heat",
+   1
+  ],
+  "2": [
+   "m2-macro",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1-heat",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 55,
+   "total": 100,
+   "cnt": {
+    "AC": 55,
+    "WA": 45,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2-macro",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 59,
+   "total": 100,
+   "cnt": {
+    "AC": 59,
+    "WA": 41,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 126.8,
+ "q3": {
+  "problem_id": "llm-99",
+  "origin": "ai_live",
+  "grade": "L3",
+  "reason": "약점 인접 유형 (이진 탐색, 우선순위 큐)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 1,
+ "verify": [
+  {
+   "status": "done",
+   "detail": "1회차 통과"
+  }
+ ],
+ "critic_runs": 0,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.hyde",
+   "provider": "claude",
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [],
+ "level": "L3",
+ "q3_type": "bsearch",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 57.0 → 골드 4",
+   "at": 1794492485.1467433
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794492495.961545
+  },
+  {
+   "step": "S1.hyde",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794492502.0763497
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 생략 (겹친 유형 ['prefix'] → generate)",
+   "at": 1794492502.5614057
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794492606.5157225
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "1회차 통과",
+   "at": 1794492611.7493098
+  }
+ ]
+}

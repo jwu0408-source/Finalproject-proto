@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정돌 테크 연습용</title>
+<link rel="stylesheet" href="/shared/base.css">
+<style>
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:48px 24px}.hero h1{font-size:30px;margin:0 0 10px}.hero p{color:#cfcdf0;max-width:640px}
+.banner{background:#fff7e0;border-bottom:1px solid #ecd9a0;color:#7a5a00;padding:8px 24px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}@media(max-width:800px){.cards{grid-template-columns:1fr}}
+.coding{display:grid;grid-template-columns:1fr 1.2fr;min-height:calc(100vh - 90px)}.coding .left{padding:20px;overflow:auto;background:#fff;border-right:1px solid var(--line)}
+.coding .right{display:flex;flex-direction:column;min-width:0}.editor{flex:1;min-height:320px;position:relative;background:#fafcfb;overflow:hidden}
+.gutter{position:absolute;left:0;top:0;bottom:0;width:44px;text-align:right;padding:10px 6px;color:#9aa7a2;font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre;overflow:hidden}
+.editor textarea{position:absolute;left:44px;top:0;bottom:0;width:calc(100% - 44px);height:100%;border:0;border-radius:0;font:13px/1.55 ui-monospace,Consolas,monospace;resize:none;padding:10px;background:transparent}
+.result{border-top:1px solid var(--line);padding:10px 14px;background:#fff}.squares{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.sq{width:18px;height:18px;border-radius:3px;background:var(--idle);transition:background .25s}.sq.AC{background:var(--ok)}.sq.WA{background:var(--bad)}.sq.TLE,.sq.RE,.sq.CE{background:#6d3fc0}
+.sample{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.sample pre{margin:0;background:#fafcfb;border:1px solid var(--line);border-radius:6px;padding:8px;font-size:13px;white-space:pre-wrap}
+.live{background:var(--dark);color:#e8e9f3;min-height:calc(100vh - 90px);padding:24px}.live .box{background:var(--dark2);border:1px solid #23263a;border-radius:12px;padding:18px;max-width:820px;margin:0 auto 16px}
+.live .q{font-size:20px;line-height:1.7}.live textarea{background:#12141f;color:#e8e9f3;border-color:#2d3150;min-height:120px}.timer{font-variant-numeric:tabular-nums;font-weight:700;background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:3px 12px}
+.selfview{width:100%;max-height:260px;background:#10111a;border-radius:10px;object-fit:cover;transform:scaleX(-1)}
+.meter{height:10px;background:var(--idle);border-radius:6px;overflow:hidden;margin:8px 0 4px}.meter div{height:100%;width:0;background:var(--ok);transition:width .06s}
+.checks{list-style:none;margin:0 0 10px;padding:0}.checks li{padding:5px 0;border-bottom:1px solid var(--line)}.checks li span{display:inline-block;width:20px;font-weight:700}.checks li.ok span{color:var(--ok)}.checks li.bad span{color:var(--bad)}
+@media(max-width:800px){.coding{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><span class="logo"></span><b>정돌 테크</b><span class="pill">연습용</span><a href="#/">연습 홈</a><a href="#/device">장치 점검</a><a href="#/coding">코딩 연습</a><a href="#/interview">면접 연습</a></header>
+<div class="banner" id="notice">연습용입니다. 점수·결과·답변·코드는 저장되지 않으며 전형과 무관합니다.</div>
+<div id="app"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1138 @@
+{
+ "session": {
+  "start_band": "하",
+  "band_source": "coding_result",
+  "topic_order": [
+   "MED",
+   "PAY",
+   "CSB",
+   "TKT",
+   "DRN",
+   "FAC"
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "잘못된 날짜와 빈 금액을 자동으로 채우지 않고 확인 목록에 남기기로 하셨는데, 그렇게 정한 이유와 고려했던 다른 방법이 궁금합니다.",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"잘못된 날짜와 빈 금액을 자동으로 채우지 않고 확인 목록에 남기기로 하셨는데, 그렇게 정한 이유와 고려했던 다른 방법이 궁금합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "잘못된 날짜와 비어 있는 금액은 자동으로 채우지 않고 확인 목록에 남겼습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "본인이 만든 기능이나 결과물을 다른 사람이 쓰기 시작한 뒤, 직접 기록이나 사용 현황을 살펴보다 문제를 발견한 경험을 말씀해 주세요. 그 뒤 어떻게 하셨나요?",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"본인이 만든 기능이나 결과물을 다른 사람이 쓰기 시작한 뒤, 직접 기록이나 사용 현황을 살펴보다 문제를 발견한 경험을 말씀해 주세요. 그 뒤 어떻게 하셨나요?\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "OWN",
+    "followup": null,
+    "ref_value": "OWN",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 지원자라면 하루치가 빠진 원인을 어떤 순서로 확인하고, 같은 문제가 다시 생기지 않도록 어떻게 대응하시겠습니까?",
+   "answer": "{\n\"answer\": \"먼저 CSV 파일의 날짜 필드와 처리량 데이터가 일치하는지 검증하여 기록 누락 여부를 확인한 뒤, 해당 날짜에 실행된 스크립트 로직과 입력 데이터를 재검토합니다. 이후에는 시각 변경 시 자동 실행되는 스케줄러 설정을 점검하고, 오류 발생 시 알림 메커니즘을 강화하여 유사 문제를 사전에 방지하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "MED",
+     "next_kind": "main",
+     "difficulty": "하",
+     "doc_ids_used": [
+      "INC-MED-12-P#s4"
+     ],
+     "doc_ids_asked": [
+      "INC-MED-12-P#s4"
+     ],
+     "llm_for_question": 2,
+     "tools_for_question": 2
+    },
+    "qtype": "company",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "의료 영상 처리량을 매일 집계하는 서비스에서 어느 날 집계 작업 시각을 새벽으로 앞당기자 전날 처리량이 하루치 빠진 채 0으로 기록됐습니다. 처리 기록은 날짜별로 나뉘어 저장됩니다.",
+    "type_pick": "agent_doc",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "weakness_summary",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 29.0,
+   "ce": 0.383,
+   "scores": {
+    "depth": 6,
+    "accuracy": 12,
+    "evidence": 2,
+    "applicability": 9
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 3,
+   "question": "한국 시각 새벽 2시에 돌아가는 집계 작업이 있고, 기록은 다른 시간대 날짜로 나뉘어 저장된다고 합시다. 이때 가장 먼저 무엇을 확인하시겠습니까?",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"한국 시각 새벽 2 시에 실행되는 집계 작업에서 전날 처리량이 0 으로 기록된 경우, 가장 먼저 확인해야 할 사항은 무엇인가요?\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "retry_rephrase",
+     "focus": "",
+     "topic": "MED",
+     "next_kind": "retry",
+     "difficulty": "하",
+     "doc_ids_used": [
+      "INC-MED-12-P#s4"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "의료 영상 처리량을 매일 집계하는 서비스에서 어느 날 집계 작업 시각을 새벽으로 앞당기자 전날 처리량이 하루치 빠진 채 0으로 기록됐습니다. 처리 기록은 날짜별로 나뉘어 저장됩니다.",
+    "retry_reason": "low"
+   },
+   "total": 23.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 5,
+    "accuracy": 9,
+    "evidence": 2,
+    "applicability": 7
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 정산 내역 합계를 계산하려 합니다. 영업지원에서 금액 파일을 합산하던 경험에 비추어, 어떤 점을 조심해 구현하시겠습니까?",
+   "answer": "{\n  \"answer\": \"백엔드 API 를 호출하여 수만 건의 데이터를 가져올 때, 데이터 양이 많을 경우 서버 부하를 줄 수 있으므로 페이지네이션이나 스트리밍 처리를 고려해야 합니다. 또한, 로컬 파일 합산 경험에서 얻은 교훈처럼 데이터 정제와 입력 검증이 필수적이므로, API 응답 데이터가 예상과 다르면 오류 로그를 남기고 재시도하는 로직을 추가하는 것이 좋습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "PAY",
+     "next_kind": "main",
+     "difficulty": "하",
+     "doc_ids_used": [
+      "PRJ-PAY-3D#s1"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "판매자 정산 화면은 개인 사업자가 받을 금액과 그 근거를 확인하는 웹 화면입니다. 금액이 예상과 다르면 바로 고객 문의가 됩니다. 판매자 한 명의 정산 내역은 많게는 수만 건이며, 백엔드가 조회 API로 제공합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 1
+    }
+   },
+   "total": 41.0,
+   "ce": 0.733,
+   "scores": {
+    "depth": 8,
+    "accuracy": 16,
+    "evidence": 3,
+    "applicability": 14
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "중",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "수만 건 데이터를 페이지네이션으로 가져오시는데, 각 페이지의 합계를 따로 계산해 총합을 구하시되 부동소수점 오차와 중복/누락 레코드를 어떻게 방지하시겠습니까?",
+   "answer": "{\n  \"answer\": \"데이터를 페이지 단위로 로드할 때, 각 페이지별 합계는 Pandas 의 `sum()` 함수를 사용하여 계산하고 이를 리스트로 모은 후 최종적으로 `sum()` 을 적용하여 총합을 구하는 방식으로 처리합니다. 부동소수점 오차와 중복/누락 레코드를 방지하기 위해 각 페이지의 데이터 로딩 시 입력 검증과 오류 파일 생성을 통해 누락을 감지하며, 전체 데이터셋에 대한 사전 체크나 마지막 페이지의 완전한 로드 확인을 통해 중복을 방지합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "f1",
+     "focus": "금액 합계의 정확성(부동소수점 오차, 단위·반올림, 중복·누락)을 짚지 않음",
+     "topic": "PAY",
+     "next_kind": "f1",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "PRJ-PAY-2#s17"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "fusion": true,
+    "jdc_id": "JDC-BE-07",
+    "repeat": {
+     "score": 0.191,
+     "prev_a": 0.103,
+     "prev_q": 0.088
+    },
+    "router": "concepts",
+    "analysis": "대용량(수만 건) 정산 데이터를 백엔드 API로 조회할 때 서버 부하를 고려해 페이지네이션 또는 스트리밍 처리를 적용하고, 응답 데이터의 정제와 입력 검증, 오류 로깅, 재시도 로직을 추가하겠다고 답했다. 다만 금액 합산의 정확성 확보 방안(부동소수점 오차 방지를 위한 Decimal 및 정수 단위 연산, 중복 및 누락 레코드 방지, 멱등성, 페이지 간 데이터 일관성), 재시도 정책(지수 백오프, 최대 횟수), 대사(reconciliation) 검증이 구체적이지 않다. 또한 페이지네이션과 스트리밍 간 선택 기준 및 트레이드오프, 결정 근거와 성능 수치가 제시되지 않았다.\n[면접관이 짚은 초점] 금액 합계의 정확성(부동소수점 오차, 단위·반올림, 중복·누락)을 짚지 않음",
+    "concepts": [
+     "페이지네이션",
+     "스트리밍 처리",
+     "서버 부하 관리",
+     "데이터 정제"
+    ],
+    "followup": {
+     "premise": "지원자는 대용량 정산 데이터를 조회할 때 서버 부하를 완화하기 위해 페이지네이션 처리를 제안했습니다.",
+     "based_on": "백엔드 API 를 호출하여 수만 건의 데이터를 가져올 때, 데이터 양이 많을 경우 서버 부하를 줄 수 있으므로 페이지네이션이나 스트리밍 처리를 고려해야 합니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-PAY-2#s17": 0.54,
+     "INC-PAY-01#s10": 0.567
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-PAY-01#s10"
+    ],
+    "fusion_queries": [
+     "페이지네이션",
+     "스트리밍 처리",
+     "서버 부하 관리",
+     "데이터 정제"
+    ],
+    "gen_evidence_ids": [
+     "PRJ-PAY-2#s1",
+     "PRJ-PAY-2#s10",
+     "PRJ-PAY-2#s11",
+     "PRJ-PAY-2#s14",
+     "PRJ-PAY-2#s15",
+     "PRJ-PAY-2#s2",
+     "PRJ-PAY-2#s5",
+     "PRJ-PAY-2#s8"
+    ],
+    "eval_evidence_ids": [
+     "PRJ-PAY-2#s17",
+     "PRJ-PAY-2#s12",
+     "PRJ-PAY-2#s13",
+     "PRJ-PAY-2#s16",
+     "PRJ-PAY-2#s3",
+     "PRJ-PAY-2#s4",
+     "PRJ-PAY-2#s6",
+     "PRJ-PAY-2#s7",
+     "PRJ-PAY-2#s9",
+     "INC-PAY-01#s10",
+     "INC-PAY-01#s6",
+     "INC-PAY-01#s7",
+     "INC-PAY-01#s8",
+     "INC-PAY-01#s9"
+    ]
+   },
+   "total": 48.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 8,
+    "accuracy": 15,
+    "evidence": 5,
+    "applicability": 20
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 조각 단위로 들어오는 텍스트를 문장 단위로 나누려면 어떤 방식으로 구현하시겠습니까? 헷갈릴 만한 입력 예도 함께 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"입력 검증과 오류 처리가 포함된 함수로 각 조각을 분리하여, 마지막 조각이 '.'이나 '!'로 끝나는지 확인하고 해당 조건을 만족하면 문장 단위로 저장하는 방식입니다.\",\n  \"example\": \"첫 번째 조각은 '안녕하세요'이고 두 번째 조각은 '오늘 날씨'이며 세 번째 조각이 '.'으로 끝나면 이를 하나의 문장으로 합칩니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "CSB",
+     "next_kind": "main",
+     "difficulty": "하",
+     "doc_ids_used": [
+      "PRJ-CSB-3A#s3"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "챗봇 대화 서버는 LLM 답변을 완성될 때까지 기다리지 않고 만들어지는 대로 조금씩 고객 화면에 보냅니다. 응답 검사기는 이 조각들을 문장 단위로 나누어 확인합니다. 한 문장이 여러 조각에 걸쳐 도착할 수 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 26.0,
+   "ce": 0.007,
+   "scores": {
+    "depth": 4,
+    "accuracy": 10,
+    "evidence": 2,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 7,
+   "question": "'오늘 날씨.'처럼 끝나는 조각을 이어 붙이는 예를 말씀하셨는데, 마침표가 문장 끝이 아닌 입력이 들어오면 어떻게 구분하시겠습니까?",
+   "answer": "{\n  \"answer\": \"입력 조각에 '.'이나 '?' 같은 문장 종료 기호를 포함하지 않는 경우, 다음 조각이 도착할 때까지 기다려서 앞뒤 텍스트를 연결한 후 최종적으로 문장 끝을 판단하는 방식입니다.\\n\\n예를 들어 '오늘 날'과 '씨.'가 순차적으로 오면, 첫 번째 조각은 완결되지 않았으므로 버퍼에 저장하고 두 번째 조각이 들어오면 이를 이어 붙여 '오늘 날씨.'로 완성한 뒤 검사기에 전달합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "retry_narrow",
+     "focus": "",
+     "topic": "CSB",
+     "next_kind": "retry",
+     "difficulty": "하",
+     "doc_ids_used": [
+      "PRJ-CSB-3A#s3"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "챗봇 대화 서버는 LLM 답변을 완성될 때까지 기다리지 않고 만들어지는 대로 조금씩 고객 화면에 보냅니다. 응답 검사기는 이 조각들을 문장 단위로 나누어 확인합니다. 한 문장이 여러 조각에 걸쳐 도착할 수 있습니다.",
+    "retry_reason": "off_target"
+   },
+   "total": 40.0,
+   "ce": 0.96,
+   "scores": {
+    "depth": 7,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 찾으려면 어떤 자료를 어떤 순서로 확인하시겠습니까? 그리고 그렇게 판단한 근거도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 얕은 지원자입니다. 일반론 위주로 모호하게, 1~2문장으로 짧게 답하고 질문의 핵심을 놓치기도 합니다.\\n지원자 배경: 매출 자료 취합, 재고 대장 관리, 월간 보고서 작성 / 기술: Python, Pandas, CSV, Excel, 기재사항 없음, 로컬 CSV 파일, 함수 분리, 입력 검증, 오류 파일\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 결제사 응답이 20분 늦어져 '확인 필요' 주문이 약 2,300건 쌓였습니다. 모두 같은 결제사 건이었고 정리에 약 1시간이 걸렸습니다. 고객센터에는 \\\"돈은 빠졌는데 표가 없다\\\"는 문의가 약 900건 들어왔습니다.\\n질문: 이 상황에서 원인을 찾으려면 어떤 자료를 어떤 순서로 확인하시겠습니까? 그리고 그렇게 판단한 근거도 말씀해 주세요.\\n\\n<|im_end|>assistant\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "TKT",
+     "next_kind": "main",
+     "difficulty": "하",
+     "doc_ids_used": [
+      "INC-TKT-04-P#s3"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "company",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "결제사 응답이 20분 늦어져 '확인 필요' 주문이 약 2,300건 쌓였습니다. 모두 같은 결제사 건이었고 정리에 약 1시간이 걸렸습니다. 고객센터에는 \"돈은 빠졌는데 표가 없다\"는 문의가 약 900건 들어왔습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 2.0,
+   "ce": 0.971,
+   "scores": {
+    "depth": 0,
+    "accuracy": 1,
+    "evidence": 0,
+    "applicability": 1
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 같은 임무가 중복 생성되지 않게 하려면, 임무를 만들기 전에 어떤 정보를 어떻게 확인하거나 기록하시겠습니까? 이유도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"임무 생성 시 현재 시각과 고유 식별자 (UUID) 를 저장된 규칙 데이터와 비교하여 이미 존재하는지 먼저 검증한 후, 중복이 없으면만 새 임무를 생성합니다. 이는 두 서버가 동시에 실행될 경우 같은 시각의 임무가 반복 생성되는 것을 방지하고, 스케줄러의 무결성을 유지하기 위함입니다.\",\n  \"reasoning\": \"지원자의 경험 부족과 모호한 답변을 보완하여, 구체적인 검증 절차 (비교) 와 그 목적 (중복 방지 및 무결성 유지) 을 명확히 제시했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "DRN",
+     "next_kind": "main",
+     "difficulty": "하",
+     "doc_ids_used": [
+      "PRJ-DRN-3#s18"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "점검 임무는 매일 같은 시각에 반복됩니다. 반복 규칙을 저장해 두면 스케줄러가 시각이 되어 임무를 만듭니다. 백엔드 서버는 두 대이고 둘 다 스케줄러를 실행합니다. 같은 임무가 두 번 만들어지면 안 됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 28.0,
+   "ce": 0.983,
+   "scores": {
+    "depth": 5,
+    "accuracy": 11,
+    "evidence": 2,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 16.2,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2140,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3090,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1850,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3420,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1790,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1540,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2720,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1270,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1240,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6050,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1280,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2440,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1250,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1200,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5050,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1470,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1420,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3100,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1250,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1160,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5820,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1630,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3690,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 16580,
+   "retries": 0
+  },
+  {
+   "purpose": "guard:fit_judge",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 2450,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1210,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1290,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 32870,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1450,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1620,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2850,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1250,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1240,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6370,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1340,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:off_target",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2330,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1240,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1510,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6900,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1240,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1520,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2530,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1170,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1430,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4790,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1330,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1430,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3830,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1200,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1200,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6930,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8440,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "agent": {
+  "tool_calls": 29,
+  "llm_calls": 29,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "fallbacks_count": 0,
+  "errors": [],
+  "decisions": [
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "MED",
+    "difficulty": "하",
+    "focus": "",
+    "doc_ids_asked": [
+     "INC-MED-12-P#s4"
+    ],
+    "doc_ids_used": [
+     "INC-MED-12-P#s4"
+    ],
+    "base": "",
+    "tools_for_question": 2,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "retry_rephrase",
+    "next_kind": "retry",
+    "topic": "MED",
+    "difficulty": "하",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-MED-12-P#s4"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 1,
+    "reason": "재질문까지 핵심(시간대 경계)에 답하지 못해 새 주제로 전환"
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "PAY",
+    "difficulty": "하",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-PAY-3D#s1"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "f1",
+    "next_kind": "f1",
+    "topic": "PAY",
+    "difficulty": "중",
+    "focus": "금액 합계의 정확성(부동소수점 오차, 단위·반올림, 중복·누락)을 짚지 않음",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-PAY-2#s17"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 2,
+    "reason": "부동소수점 처리 등 핵심 보강 미흡, 새 주제로 전환"
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "CSB",
+    "difficulty": "하",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-CSB-3A#s3"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "retry_narrow",
+    "next_kind": "retry",
+    "topic": "CSB",
+    "difficulty": "하",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-CSB-3A#s3"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 3,
+    "reason": "재질문 완료, 새 주제로 전환"
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "TKT",
+    "difficulty": "하",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-TKT-04-P#s3"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 4,
+    "reason": "평가 가능한 답변이 없어 주제 종료"
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "DRN",
+    "difficulty": "하",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-DRN-3#s18"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   }
+  ]
+ },
+ "scenario": "B07",
+ "run": 1,
+ "persona": "weak",
+ "application_id": 89,
+ "seconds": 239.7,
+ "answer_latency_s": [
+  5.6,
+  11.6,
+  13.1,
+  14.6,
+  35.9,
+  43.1,
+  13.4,
+  16.7,
+  16.1,
+  17.6
+ ],
+ "with_coding": true,
+ "offtopic_items_injected": [],
+ "coding_band_given": "하"
+}

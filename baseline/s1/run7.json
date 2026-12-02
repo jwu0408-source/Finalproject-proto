@@ -1,0 +1,128 @@
+{
+ "i": 6,
+ "application_id": 44,
+ "assigned": {
+  "1": [
+   "m1-tree",
+   1
+  ],
+  "2": [
+   "m2-mst",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1-tree",
+   "mode": "틀린 풀이",
+   "pass": 14,
+   "cnt": {
+    "AC": 14,
+    "WA": 86,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2-mst",
+   "mode": "정답",
+   "pass": 100,
+   "cnt": {
+    "AC": 100,
+    "WA": 0,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 169.4,
+ "q3": {
+  "problem_id": "llm-44",
+  "origin": "ai_live",
+  "grade": "L3",
+  "reason": "약점 인접 유형 (DFS / BFS)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 1,
+ "verify": [
+  {
+   "status": "done",
+   "detail": "1회차 통과"
+  }
+ ],
+ "critic_runs": 1,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.hyde",
+   "provider": "claude",
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "step": "S1.critic",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [
+  "critic",
+  "no_company_context"
+ ],
+ "level": "L3",
+ "q3_type": "bfsdfs",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 57.0 → 골드 4",
+   "at": 1794470110.0390737
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794470119.4211414
+  },
+  {
+   "step": "S1.hyde",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794470127.7863975
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 실행 (유형이 하나도 안 겹침 → critic)",
+   "at": 1794470128.3921065
+  },
+  {
+   "step": "S1.critic",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794470132.9414237
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794470273.1085658
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "1회차 통과",
+   "at": 1794470278.4658358
+  }
+ ]
+}

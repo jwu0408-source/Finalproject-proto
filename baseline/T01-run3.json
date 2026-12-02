@@ -1,0 +1,573 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스 구성을 어떻게 정했고 다른 후보는 무엇이었나요?",
+   "answer": "{\n  \"answer\": \"주문 조회 성능 개선을 위해 기존 단일 열 인덱스 대비 (order_id, customer_id) 복합 인덱스를 선택하여 쿼리 조건에 걸맞게 데이터 접근성을 높였습니다. 실행 계획 분석을 통해 이 인덱스가 파일 스캔 없이 직접적인 데이터 로딩으로 이어지는 반면, 다른 후보인 전체 테이블 스캔이나 단일 인덱스는 불필요한 I/O 를 발생시켰음을 확인했습니다. 또한 Redis 캐시와 비동기 작업과 결합하여 고부하 시점에도 응답 시간을 안정화하는 구조를 설계했습니다. 이 과정에서 모듈 분리와 상태 전이 기법을 적용해 코드의 확장성을 확보하고, 실패 시에 로그 기반의 대안 로직을 즉시 전환할 수 있는 유연한 아키텍처를 구축했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.995,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "출시나 배포를 앞두고 본인이 만든 코드나 수치에서 문제 가능성을 뒤늦게 발견했던 경험이 있나요? 그때 누구에게 무엇을 어떻게 말했는지 들려주세요.",
+   "answer": "{\n  \"answer\": \"주문 API 의 재고 조회 성능을 개선하기 위해 PostgreSQL 인덱스를 추가했으나, 실제 배포 후 특정 쿼리에서 예상치 못한 지연이 발생했습니다. 즉시 팀 리더와 개발자들과 상황을 공유하고, 해당 쿼리의 실행 계획과 데이터 양을 분석하여 원인을 규명했습니다. 동시에 Redis 캐싱 전략을 도입해 부하를 분산시키고, 장기적으로는 트랜잭션 로그를 구조화한 모니터링 도구를 구축하여 유사 문제를 사전에 탐지할 수 있도록 시스템을 개선했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "INT",
+    "followup": null,
+    "ref_value": "INT",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.001,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 중복 요청과 상태 전이를 다뤄 본 경험을 바탕으로, 결제 상태를 어떻게 안전하게 갱신할지 설계 선택과 이유를 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"결제 웹훅의 순서 무관성과 재전송 문제를 해결하기 위해 Redis 기반의 '처리된 ID' 체크리스트와 상태 전이 머신 (State Machine) 을 결합한 아키텍처를 설계했습니다. 먼저 FastAPI 엔드포인트에서 결제 ID 를 Redis Set 에 존재하는지 즉시 확인하여 중복 처리를 차단하고, 성공 시에만 DB 로직을 실행합니다. 이 과정에서 PostgreSQL 의 트랜잭션과 비동기 작업 (Celery) 을 활용하여 데이터 일관성을 유지하며, 상태 전이 규칙에 따라 '결제 완료' 상태로 갱신합니다. 만약 웹훅이 재전송되어 Redis 체크가 통과되는 경우만 DB 업데이트를 수행하므로, 이미 처리된 결제는 중복 없이 안전하게 관리됩니다. 또한, 구조화된 로그를 통해 각 단계의 실패 원인을 추적할 수 있도록 구현하여 운영적 안정성을 높였습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "결제사는 결제 결과를 웹훅으로 보냅니다. 같은 알림이 여러 번 오거나 순서가 뒤바뀌어 도착할 수 있고, 일부 알림은 아예 오지 않을 수도 있습니다. 서버는 결제 상태를 틀리지 않게 유지해야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 39.0,
+   "ce": 0.975,
+   "scores": {
+    "depth": 8,
+    "accuracy": 14,
+    "evidence": 3,
+    "applicability": 14
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": 3,
+   "question": "이 상황에서 느려진 원인을 찾기 위해 무엇을 먼저 확인하시겠습니까? 그 결과로 어떤 대응을 고려하실지도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"먼저 PostgreSQL 의 인덱스 구조와 쿼리 계획 (EXPLAIN ANALYZE) 을 분석하여 데이터 필터링 및 정렬에 대한 최적화 가능성을 확인하겠습니다. 이후 Redis 를 활용한 캐싱 전략을 도입하거나, 예매 데이터를 분할 저장하는 등 데이터 접근 방식을 재설계하여 응답 시간을 개선하겠습니다. 또한, 느린 원인이 특정 사용자군이나 시간대인지 파악하기 위해 로그 기반의 트래픽 패턴 분석과 병목 지점 식별 작업을 병행하며, 필요시 비동기 처리를 강화하여 실시간 조회 성능을 확보하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-14",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "티켓 예매 서비스에서 '내 예매 내역' 조회가 느려졌습니다. 평균 응답은 2.6초였고, 예매가 많은 사용자는 p95가 6초였습니다. 조회는 회원 번호로 필터링하고 예매 시각 역순으로 정렬해 보여 줍니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 47.0,
+   "ce": 0.909,
+   "scores": {
+    "depth": 9,
+    "accuracy": 18,
+    "evidence": 3,
+    "applicability": 17
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 임무가 중복 생성된 원인을 어떤 순서로 좁혀 가실지, 그리고 어떤 로그나 데이터를 근거로 삼으실지 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"먼저 Redis 캐시와 상태 전이 로직을 통해 임무 생성 요청의 처리 흐름과 대기열 삽입 시점을 분석하여 중복 발생 원인을 파악합니다. 이 과정에서 PostgreSQL 로그를 확인해 해당 경로의 임무가 두 번 기록되었는지, 그리고 결제 시스템에서 중복 방지 로직이 작동했는지를 검증합니다. 만약 Redis 상태 업데이트가 지연되거나 비동기 작업 순서가 잘못 배치되었다면 이를 수정하고, 모듈 분리 구조를 통해 각 서비스 간의 데이터 동기화 문제를 해결할 것입니다. 또한 로그에 남아있는 생성 요청을 확인하여 해당 데이터를 삭제하거나 재처리하는 절차를 밟아 시스템의 일관성을 회복합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "situation": "드론 관제 서비스 스카이패스에서 운영자가 임무 생성 버튼을 눌렀는데, 같은 경로의 임무가 대기열에 두 번 쌓여 드론 하나가 같은 비행을 두 번 수행하려 했습니다. 로그에는 생성 요청이 두 건 남아 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 27.0,
+   "ce": 0.988,
+   "scores": {
+    "depth": 6,
+    "accuracy": 9,
+    "evidence": 2,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 5,
+   "question": "사용자가 같은 임무 생성 버튼을 거의 동시에 두 번 눌렀다고 가정해 보세요. 서버가 두 요청을 받을 때 어떤 일이 생기는지 설명해 주세요.",
+   "answer": "{\n  \"answer\": \"사용자가 임무 생성 버튼을 거의 동시에 두 번 누르면, FastAPI 의 비동기 처리 특성상 두 개의 독립적인 HTTP 요청이 순차적으로 처리됩니다. 이 과정에서 PostgreSQL 에 같은 경로 데이터가 중복되어 삽입되고, Redis 가 해당 경로의 대기열을 확인하지 못해 두 개의 작업 코드가 생성됩니다. 결과적으로 드론은 동일한 비행 경로를 두 번 수행하게 되며, 서버 로그에는 중복된 임무 생성 기록이 남게 됩니다. 이는 상태 전이 로직이 비동기 요청 간에 동기화되지 않았고, Redis 가 임무 ID 를 고유하게 검증하는 단계가 누락되었기 때문입니다. 이를 해결하기 위해 FastAPI 의 의존성 주입을 활용하여 같은 경로 요청 시 동일한 세션 또는 트랜잭션을 강제하고, Redis 에서 임무 생성 전 중복 체크를 추가했습니다. 또한, 상태 전이 로직을 모듈 분리하여 각 단계의 실패 시 롤백 처리를 강화함으로써 데이터 무결성을 확보했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "드론 관제 서비스 스카이패스에서 운영자가 임무 생성 버튼을 눌렀는데, 같은 경로의 임무가 대기열에 두 번 쌓여 드론 하나가 같은 비행을 두 번 수행하려 했습니다. 로그에는 생성 요청이 두 건 남아 있었습니다.",
+    "retry_reason": "low"
+   },
+   "total": 34.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 7,
+    "accuracy": 12,
+    "evidence": 3,
+    "applicability": 12
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 같은 고객의 메시지 두 개가 서로 다른 서버에 거의 동시에 도착해 같은 대화 상태를 수정하면 어떤 문제가 생길 수 있고, 어떻게 막으시겠습니까?",
+   "answer": "{\n  \"answer\": \"동일한 고객 ID 가 여러 서버로 분산되어 동시에 상태 변경 요청을 받으면 데이터 불일치나 메시지 누락과 같은 병합 충돌이 발생할 수 있습니다. 이를 방지하기 위해 Redis 를 활용하여 각 대화 ID 에 대해 락 (Lock) 을 설정하고, 해당 락을 가진 서버만 상태 업데이트를 처리하도록 동기화합니다. 또한, 상태 전이 로직은 비동기 작업으로 모듈 분리된 구조로 구현하여 경쟁 조건을 최소화하고, 모든 변경 사항을 구조화된 로그에 기록해 오류 발생 시 원인을 추적할 수 있습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-10",
+    "followup": null,
+    "situation": "말동무 대화 서버는 여러 대가 함께 돌아갑니다. 고객의 다음 메시지가 직전과 다른 서버로 갈 수 있고, 진행 중인 대화는 일정 시간 메시지가 없으면 자동으로 지워집니다. 끝난 대화는 분석에 쓰입니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 44.0,
+   "ce": 0.483,
+   "scores": {
+    "depth": 8,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 18
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 이중 승인이 승인 게이트웨이 때문인지 결제사 때문인지 가리려면, 어떤 로그나 지표를 어떤 순서로 보시겠습니까?",
+   "answer": "{\n  \"answer\": \"먼저 결제 요청이 발생한 서버 로그와 승인 응답을 담고 있는 API 로그를 확인하여 실제 호출 횟수와 응답 상태 코드를 분석합니다. 그다음 게이트웨이 측에서 받은 요청 로그와 카드사로부터 받은 승인 응답 로그를 비교해 두 시스템 간 데이터 흐름의 불일치를 파악합니다. 이 과정에서 Redis 캐시나 비동기 작업 처리 시점과 같은 기술적 요소가 지연을 유발했는지 여부도 함께 검토합니다. 최종적으로 결제사 측의 이중 승인 발생 여부를 확인하기 위해 해당 카드사의 내부 모니터링 대시보드나 API 문서에 명시된 지표를 직접 조회하여 원인 규명을 완료합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "연말 할인 행사 직후 결제 시도가 평소의 6배로 늘었습니다. 한 카드 결제사로 나간 결제 일부만 48분간 이중 승인되어 카드에 승인 두 건이 생겼지만, 쇼핑몰 주문은 한 건뿐이었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 39.0,
+   "ce": 0.956,
+   "scores": {
+    "depth": 8,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 8,
+   "question": "같은 주문으로 승인이 두 건 생겼다면, 게이트웨이 로그에서 가장 먼저 어떤 값을 찾아 두 건이 같은 주문인지 확인하시겠습니까?",
+   "answer": "{\n  \"answer\": \"결제 중복 방지 로직을 설계할 때 가장 먼저 '주문 ID'를 게이트웨이 로그의 핵심 식별자로 활용합니다. 이 경우 주문은 한 번만 생성되었으므로, 동일한 주문 ID 가 두 개의 승인 기록에 존재하는지 SQL 쿼리로 즉시 검증하여 일치 여부를 판단합니다. 만약 주문 ID 가 동일하다면 해당 결제는 실제 중복 승인임을 인지하고 이를 시스템 내로 리드백으로 처리하며, 이는 기존에 개발한 비동기 작업과 상태 전이 패턴을 적용해 실시간으로 감지하는 방식입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "연말 할인 행사 직후 결제 시도가 평소의 6배로 늘었습니다. 한 카드 결제사로 나간 결제 일부만 48분간 이중 승인되어 카드에 승인 두 건이 생겼지만, 쇼핑몰 주문은 한 건뿐이었습니다.",
+    "retry_reason": "low"
+   },
+   "total": 41.0,
+   "ce": 0.979,
+   "scores": {
+    "depth": 8,
+    "accuracy": 14,
+    "evidence": 4,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 결과 API가 히트맵 좌표를 안전하게 전달하도록 응답 필드와 입력 검증을 어떻게 설계하시겠습니까? 이유도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"결과 API 는 영상과 히트맵의 비율을 고려하여 좌표 값을 '영상 단위'로 정규화하고, 이를 JSON Schema 에서 필수 필드로 정의하며 타입을 숫자형으로 제한합니다. 입력 검증은 FastAPI 의 Dependency Injection 을 활용하여 응답 데이터가 유효한 정수 범위 내에 있는지 실시간으로 체크하고, 불일치 시 명확한 에러 메시지를 반환합니다. 이 방식은 프론트엔드가 영상 크기를 동적으로 변경하더라도 비율 기반 좌표가 항상 정확히 매핑되도록 보장하며, API 가 무조건적인 값만 전달하는 위험을 줄입니다. 또한 Redis 를 활용한 캐싱 전략과 구조화된 로그를 병행하여 대량 요청 시 성능 저하를 방지하고, 검증 실패 시 원인을 추적할 수 있습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "루미스캔은 백엔드가 저장한 히트맵을 프론트엔드가 원본 영상 위에 같은 방향과 크기로 겹쳐 보여 줍니다. 결과 API 응답에는 히트맵 크기와 영상 크기 값이 들어 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 38.0,
+   "ce": 0.986,
+   "scores": {
+    "depth": 8,
+    "accuracy": 12,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 19.1,
+  "recommendation": "not_recommend",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3110,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5190,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2610,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4550,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2690,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 9430,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2760,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6710,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2940,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6050,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2340,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8440,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2710,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7140,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2800,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7400,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2540,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6540,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2860,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7850,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 10320,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T01",
+ "run": 3,
+ "persona": "strong",
+ "application_id": 21,
+ "seconds": 185.1,
+ "answer_latency_s": [
+  8.8,
+  8.5,
+  14.6,
+  11.6,
+  9.5,
+  13.4,
+  12.0,
+  11.0,
+  11.3,
+  19.2
+ ]
+}

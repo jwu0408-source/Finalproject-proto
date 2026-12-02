@@ -1,0 +1,32 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 17631.27it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   3%|▎         | 10/393 [00:00<00:04, 82.24it/s]Loading weights:  12%|█▏        | 48/393 [00:00<00:01, 212.90it/s]Loading weights:  21%|██        | 83/393 [00:00<00:01, 267.28it/s]Loading weights:  28%|██▊       | 111/393 [00:00<00:01, 252.36it/s]Loading weights:  35%|███▍      | 137/393 [00:00<00:01, 220.71it/s]Loading weights:  41%|████      | 160/393 [00:00<00:01, 220.94it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 537.31it/s]
+C:\big21\interview\.venv-app\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/202 [00:00<00:04, 42.36it/s]Loading weights:  67%|██████▋   | 135/202 [00:00<00:00, 730.34it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 698.48it/s]
+[    17s] 온프레미스 모델: qwen3.5:4b
+[    18s] 지원 건 12 상태 ('coding',)
+[    34s] 면접 시작. 첫 질문 payload 키: ['item', 'kind', 'kind_name', 'min_tier', 'phase', 'question', 'situation', 'topic', 'total', 'track']
+[    41s] 문항 1 [q1] 주제#0 답변유형=good (생성 7s, 475자) 질문: 오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스를 선택하신 과정과 다른 후보는 무엇이었는지 말씀
+[    48s]    답변 처리 7s
+[    55s] 문항 2 [q2] 주제#0 답변유형=good (생성 6s, 486자) 질문: 함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?
+[    65s]    답변 처리 10s
+[    70s] 문항 3 [main] 주제#1 답변유형=mid (생성 5s, 227자) 질문: 주문 API에서 중복 요청과 상태 전이를 다뤄 보신 경험을 바탕으로, 이 상황에서 결제 상태를 어떻게 정확히 유지할지 설계와 
+[    82s]    답변 처리 12s
+[    87s] 문항 4 [retry] 주제#1 답변유형=mid (생성 5s, 173자) 질문: 지원자님이 이 장애를 맡았다면 원인을 어떤 순서로 확인하고, 운영 중인 서비스에 어떤 대응을 하시겠어요?
+[    98s]    답변 처리 11s
+[   102s] 문항 5 [main] 주제#2 답변유형=mid (생성 5s, 195자) 질문: 이 상황에서 같은 임무가 두 번 실행되지 않도록, 작업 대기열과 재시도 관점에서 어떤 점을 점검하고 어떻게 대응하시겠어요?
+[   112s]    답변 처리 10s
+[   117s] 문항 6 [retry] 주제#2 답변유형=mid (생성 5s, 158자) 질문: 운영자가 버튼을 한 번 눌렀는데 서버에는 같은 임무 생성 요청이 두 번 도착했습니다. 서버가 이 둘을 같은 요청으로 알아보려면
+[   129s]    답변 처리 12s
+[   133s] 문항 7 [main] 주제#3 답변유형=mid (생성 4s, 121자) 질문: 이 상황에서 진행 중인 대화 상태와 끝난 대화 기록을 각각 어떤 성격의 저장소에 두겠습니까? 선택 기준과 이유를 말씀해 주세요
+[   142s]    답변 처리 9s
+[   147s] 문항 8 [retry] 주제#3 답변유형=mid (생성 5s, 176자) 질문: 대화 서버가 여러 대인데, 고객의 첫 메시지는 A 서버가, 다음 메시지는 B 서버가 받았다고 해보죠. 이때 어떤 문제가 생기겠
+[   157s]    답변 처리 10s
+[   161s] 문항 9 [main] 주제#4 답변유형=mid (생성 5s, 160자) 질문: 이 상황에서 로그와 지표를 볼 수 있다면, 어떤 데이터를 먼저 확인해 원인을 좁혀 가시겠어요? 그 이유도 말씀해 주세요.
+[   171s]    답변 처리 10s
+[   176s] 문항 10 [retry] 주제#4 답변유형=mid (생성 5s, 175자) 질문: 결제 요청 하나가 들어와서 결제사에서 승인될 때까지 거치는 단계를 순서대로 말씀해 주시고, 그중 한 단계에서 응답이 늦어지면 
+[   193s]    답변 처리 17s
+[   193s] 면접 종료 (진행 10문항 응답)
+저장 완료. 불일치 0 문항 10

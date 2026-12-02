@@ -1,0 +1,726 @@
+{
+ "session": {
+  "start_band": "상",
+  "band_source": "coding_result",
+  "topic_order": [
+   "MED",
+   "TKT",
+   "DRN",
+   "CSB",
+   "PAY",
+   "FAC"
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "오더노트에서 주문 저장과 재고 차감을 하나의 트랜잭션으로 묶으셨는데, 그렇게 결정한 이유와 고려했던 다른 방법, 구현 중 막혔던 부분이 있었다면 말씀해 주시겠어요?",
+   "answer": "주문은 저장됐는데 재고가 차감되지 않거나, 반대로 재고만 줄고 주문이 남지 않는 상황이 생기면 정산과 고객 응대에서 바로 문제가 되기 때문에, 두 작업을 하나의 트랜잭션으로 묶는 쪽을 택했습니다. 특히 같은 상품에 주문이 동시에 들어오는 경우 재고가 음수로 내려가는 것을 막아야 했고, 그래서 재고 행을 조회할 때 비관적 락(SELECT ... FOR UPDATE)을 걸고 차감 후 커밋하는 방식으로 구현했습니다. 고려했던 대안은 이벤트 기반으로 주문을 먼저 저장하고 재고는 비동기로 차감하는 방식과, 낙관적 락에 재시도를 붙이는 방식이었습니다. 비동기 방식은 정합성이 잠시 깨지는 구간을 보상 로직으로 메워야 하는데, 당시 서비스 규모에서는 그 복잡도가 이득보다 크다고 판단했습니다. 낙관적 락은 인기 상품에 요청이 몰릴 때 재시도가 반복되어 오히려 불안정할 것 같아 제외했습니다. 구현하면서 가장 막혔던 부분은 락 때문에 대기가 길어지는 문제였는데, 여러 상품을 한 주문에 담을 때 재고 행을 잡는 순서가 요청마다 달라 데드락이 났고, 상품 ID 순으로 정렬해서 락을 잡도록 바꿔 해결했습니다. 다만 이 구조는 단일 DB 안에서만 유효하고 트래픽이 크게 늘어 재고 서비스를 분리해야 하는 시점이 오면 분산 트랜잭션이나 사가 패턴으로 다시 설계해야 한다는 한계가 있다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "주문 저장과 재고 차감을 하나의 트랜잭션으로 처리하고, 재요청에는 기존 결과를 반환했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.999,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "출시나 마감 직전에 본인이 만든 결과물에서 돈이나 사용자에게 위험이 될 수 있는 문제를 발견한 적이 있나요? 그때 누구에게 무엇을 어떻게 말했는지 들려주세요.",
+   "answer": "결제 기능 출시를 이틀 앞두고 제가 만든 환불 처리 로직을 마지막으로 점검하다가, 네트워크 오류로 요청이 재시도되면 같은 환불이 두 번 나갈 수 있다는 걸 발견했습니다. 테스트 환경에서는 한 번도 재현되지 않았던 경로라 놓치기 쉬웠는데, 로그를 거꾸로 따라가다 보니 멱등성 처리가 빠져 있었습니다. 저는 그날 바로 팀 채널과 PM에게 \"제가 만든 환불 로직에 중복 환불 가능성이 있고, 실제 금액 손실로 이어질 수 있어 출시 일정에 영향을 줄 수 있다\"고 원인, 영향 범위, 수정에 필요한 시간 추정을 함께 적어 공유했습니다. 문제를 숨기고 출시 후에 조용히 고치는 것보다, 일정이 흔들리더라도 아직 돈이 나가기 전에 알리는 편이 훨씬 싸게 먹힌다고 판단했기 때문입니다. 이후 요청마다 고유 키를 두어 중복 처리를 막는 방식으로 고쳤고, 재시도 상황을 일부러 만들어 검증한 뒤 출시는 하루 늦췄습니다. 다만 하루 지연에 대해 팀에 부담을 준 건 사실이고, 당시에는 모든 경로를 다 검증했다고 장담할 수는 없었기 때문에 출시 직후 환불 건수를 모니터링하는 알림을 따로 걸어 두었습니다. 지금 돌아보면 이런 문제는 마감 직전이 아니라 설계 단계에서 외부 요청 재시도 시나리오를 체크리스트로 점검했어야 했고, 이후로는 그 항목을 코드 리뷰 기준에 추가해서 쓰고 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "INT",
+    "followup": null,
+    "ref_value": "INT",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.167,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "career#1에서 주문 상태·권한 데이터를 다루신 경험을 바탕으로, 이 상황에서 차이가 모델 문제인지 운영 차이인지 어떤 순서로 데이터를 나눠 확인하시겠어요?",
+   "answer": "career#1에서 주문 상태와 권한 데이터를 다뤘을 때, 병원별로 숫자가 다르면 바로 모델이나 로직 탓으로 가지 않고 \"같은 정의로 같은 모수를 세고 있는가\"부터 확인하는 습관이 생겼습니다. 그 방식을 그대로 적용하면, 먼저 탐지율의 분모와 분자 정의가 병원 간에 동일한지, 주문 상태나 판독 완료 여부 때문에 일부 건이 집계에서 빠지거나 다르게 잡히지 않는지를 점검하겠습니다. 다음으로 평균 하나를 쪼개서 응급 여부, 검사 종류, 장비, 환자군(연령대나 외래·입원)별로 층화해서 보고, 같은 층 안에서도 A병원이 낮은지 확인하겠습니다. 층화 후에 격차가 대부분 사라진다면 응급 비율이나 환자군 구성 차이, 즉 운영상의 차이일 가능성이 크고, 같은 층에서도 격차가 남는다면 장비별 영상 품질이나 촬영 프로토콜 차이로 모델의 도메인 이동 가능성을 의심하겠습니다. 이 단계에서 일부 표본을 영상의학과 전문의가 재판독해 정답 기준(레이블) 자체가 병원마다 다르지 않은지 보는 것도 포함하는데, 판독 기준이 다르면 모델이 아니라 기준의 문제이기 때문입니다. 한계는 층을 너무 잘게 나누면 표본이 부족해 결론이 불안정해진다는 점이고, 관측되지 않은 교란 요인은 남을 수 있어서 이런 경우에는 병원 간 매칭이나 병원별 사전 확률 보정, 소규모 파일럿 재검증으로 보완하겠습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "영상 판독 보조 서비스에서 A병원의 이상 소견 탐지율이 B병원보다 크게 낮게 집계됐습니다. 병원마다 환자군, 응급 비율, 장비가 다르고, 지표는 전체 평균 하나로만 비교되고 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "weakness_summary",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 77.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 19,
+    "accuracy": 25,
+    "evidence": 7,
+    "applicability": 26
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "지원자는 층화 분석 후에도 격차가 남는 경우 장비나 프로토콜 차이를 의심하셨는데, 실제 운영 지표에서 지연 시간이나 결과 누락 비율이 병원별로 다른지 먼저 확인하지 않았나요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 풍부한 지원자입니다. 구체적인 사례와 선택한 이유, 한계나 대안까지 5~6문장으로 답하세요.\\n지원자 배경: 주문·재고 REST API 개발, PostgreSQL 조회 개선, 결제 중복 요청 방지 / 기술: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, 상태 전이, 모듈 분리, Redis, 비동기 작업, 구조화 로그\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n병원마다 환자군, 응급 비율, 장비가 달라 같은 지표라도 단순 비교하면 잘못된 결론을 냅니다. 비교할 때는 촬영 부위와 응급 여부로 나눈 뒤 같은 조건끼리 보고, 영상 수가 적은 칸은 표시하지 않습니다. 시니어는 병원별 차이가 모델 문제인지 운영 방식 차이인지 나눠 보는 분석 순서를 설계할 수 있어야 합니다.\\n---\\n병원과 함께 운영 상태를 볼 때는 하루 처리량, 영상이 올라온 뒤 판독의 화면에 결과가 나타나기까지의 시간, AI 결과가 나오지 않은 영상의 비율을 기본으로 봅니다. 응급 영상과 일반 영상은 판독의가 기대하는 대기 시간이 다르므로, 두 영상을 섞어 하나의 평균으로 보면 응급 영상의 지연이 가려집니다. AI 결과가 없는 영상은 판독의 입장에서 보조를 받지 못한 영상이므로, 비율만이 아니라 원인을 나눠 볼 수 있어야 합니다. 병원마다 하루 영상 수와 촬영 장비가 달라 지표는 병원별로 따로 보아야 하고, 지표가 나빠졌을 때 병원 쪽 문제인지 우리 쪽 문제인지 가를 수 있어야 합니다.\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: (없음)\\n질문: 지원자는 층화 분석 후에도 격차가 남는 경우 장비나 프로토콜 차이를 의심하셨는데, 실제 운영 지표에서 지연 시간이나 결과 누락 비율이 병원별로 다른지 먼저 확인하지 않았나요?\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-06",
+    "repeat": {
+     "score": 0.208,
+     "prev_a": 0.194,
+     "prev_q": 0.014
+    },
+    "router": "concepts",
+    "analysis": "지원자는 병원 간 탐지율 격차를 모델 성능 문제와 운영 차이로 분리하기 위해, 먼저 지표의 분자·분모 정의와 집계 모수(주문 상태, 판독 완료 여부에 따른 누락)의 일관성을 검증한다고 설명했다. 이후 응급 여부, 검사 종류, 장비, 환자군별 층화 분석(stratification)으로 구성 차이(case-mix)에 따른 교란을 통제하고, 층 내 격차가 남으면 장비·촬영 프로토콜 차이에 따른 도메인 시프트를 의심하며, 전문의 재판독으로 레이블 일관성(inter-site label consistency)을 검증한다고 했다. 한계로 과도한 층화에 따른 표본 부족과 미관측 교란을 인지하고 병원 간 매칭, 병원별 사전확률 보정, 파일럿 재검증을 제시했으나, 각 접근의 선택 근거와 트레이드오프 비교, 판단 기준이 되는 정량 임계값이나 결과 수치는 제시하지 않았다.",
+    "concepts": [
+     "지표 정의 일관성(분자·분모 정의)",
+     "집계 모수 정합성 점검(주문 상태·판독 완료 필터링)",
+     "층화 분석(stratification)",
+     "케이스 믹스(case-mix) 차이"
+    ],
+    "followup": {
+     "premise": "지원자는 층화 분석 후에도 격차가 남는 경우 장비나 프로토콜 차이를 의심하셨습니다.",
+     "based_on": "같은 층에서도 격차가 남는다면 장비별 영상 품질이나 촬영 프로토콜 차이로 모델의 도메인 이동 가능성을 의심하겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-MED-2#s25": 0.564,
+     "INC-MED-12#s11": 0.593
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-MED-12#s11"
+    ],
+    "fusion_queries": [
+     "지표 정의 일관성(분자·분모 정의)",
+     "집계 모수 정합성 점검(주문 상태·판독 완료 필터링)",
+     "층화 분석(stratification)",
+     "케이스 믹스(case-mix) 차이"
+    ],
+    "gen_evidence_ids": [
+     "PRJ-MED-2#s1",
+     "PRJ-MED-2#s10",
+     "PRJ-MED-2#s12",
+     "PRJ-MED-2#s14",
+     "PRJ-MED-2#s16",
+     "PRJ-MED-2#s18",
+     "PRJ-MED-2#s2",
+     "PRJ-MED-2#s20",
+     "PRJ-MED-2#s22",
+     "PRJ-MED-2#s24",
+     "PRJ-MED-2#s26",
+     "PRJ-MED-2#s28",
+     "PRJ-MED-2#s30",
+     "PRJ-MED-2#s4",
+     "PRJ-MED-2#s6",
+     "PRJ-MED-2#s8"
+    ],
+    "eval_evidence_ids": [
+     "PRJ-MED-2#s25",
+     "PRJ-MED-2#s11",
+     "PRJ-MED-2#s13",
+     "PRJ-MED-2#s15",
+     "PRJ-MED-2#s17",
+     "PRJ-MED-2#s19",
+     "PRJ-MED-2#s21",
+     "PRJ-MED-2#s23",
+     "PRJ-MED-2#s27",
+     "PRJ-MED-2#s29",
+     "PRJ-MED-2#s3",
+     "PRJ-MED-2#s31",
+     "PRJ-MED-2#s5",
+     "PRJ-MED-2#s7",
+     "PRJ-MED-2#s9",
+     "INC-MED-12#s11",
+     "INC-MED-12#s10",
+     "INC-MED-12#s6",
+     "INC-MED-12#s7",
+     "INC-MED-12#s8",
+     "INC-MED-12#s9"
+    ]
+   },
+   "total": 73.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 20,
+    "accuracy": 25,
+    "evidence": 10,
+    "applicability": 18
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "f2",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 2,
+   "retry_of": null,
+   "question": "지연 시간과 결과 누락 비율을 병원별로 확인하셨는데, 판독 순서가 섞여 있는 응급 영상이나 이전 검사와 병렬로 놓인 경우에도 이 지표가 제대로 반영되시나요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 풍부한 지원자입니다. 구체적인 사례와 선택한 이유, 한계나 대안까지 5~6문장으로 답하세요.\\n지원자 배경: 주문·재고 REST API 개발, PostgreSQL 조회 개선, 결제 중복 요청 방지 / 기술: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, 상태 전이, 모듈 분리, Redis, 비동기 작업, 구조화 로그\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n영향을 받은 곳은 서해의료원 판독실이고, 기간은 그날 하루입니다. 판독실 컴퓨터 다섯 대 가운데 두 대에서 같은 증상이 반복되었습니다. 그날 들어온 응급 영상 가운데 14건이 한동안 목록 맨 위로 올라가지 않았고, 가장 오래 머문 영상은 22 분 동안 목록 중간에 있었습니다. 응급실에서 결과를 기다리다 전화로 독촉한 경우가 두 번 있었습니다. 판독 결과가 잘못 기록된 사례는 없었고, 모든 응급 영상은 그날 안에 판독되었습니다. 다른 병원과 다른 날짜에는 같은 증상이 보고되지 않았습니다. 서해의료원 판독실은 그날 오후 내내 판독의 한 명이 목록을 수시로 새로 고치며 응급 영상을 챙겼습니다.\\n---\\n병원과 함께 운영 상태를 볼 때는 하루 처리량, 영상이 올라온 뒤 판독의 화면에 결과가 나타나기까지의 시간, AI 결과가 나오지 않은 영상의 비율을 기본으로 봅니다. 응급 영상과 일반 영상은 판독의가 기대하는 대기 시간이 다르므로, 두 영상을 섞어 하나의 평균으로 보면 응급 영상의 지연이 가려집니다. AI 결과가 없는 영상은 판독의 입장에서 보조를 받지 못한 영상이므로, 비율만이 아니라 원인을 나눠 볼 수 있어야 합니다. 병원마다 하루 영상 수와 촬영 장비가 달라 지표는 병원별로 따로 보아야 하고, 지표가 나빠졌을 때 병원 쪽 문제인지 우리 쪽 문제인지 가를 수 있어야 합니다.\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: (없음)\\n질문: 지연 시간과 결과 누락 비율을 병원별로 확인하셨는데, 판독 순서가 섞여 있는",
+   "answer_status": "ok",
+   "min_tier": 1,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-06",
+    "repeat": {
+     "score": 0.484,
+     "prev_a": 0.281,
+     "prev_q": 0.203
+    },
+    "router": "concepts",
+    "analysis": "지원자는 병원별 환자군 및 장비 프로토콜의 이질성을 고려한 계층적 분석과 응급/일반 영상 구분 전략을 제시했으나, 구체적인 운영 지표 (지연 시간, 결과 누락 비율) 의 정량적 검증 절차와 병원별 문제 원인 분리 기준에 대한 명시적 결정 근거가 부족합니다.",
+    "concepts": [
+     "계층적 분석",
+     "프로토콜 차이",
+     "응급 영상 구분",
+     "비동기 작업"
+    ],
+    "followup": {
+     "premise": "지원자는 응급 영상과 일반 영상을 분리하여 지연 시간을 분석했습니다.",
+     "based_on": "응급 영상과 일반 영상은 판독의가 기대하는 대기 시간이 다르므로, 두 영상을 섞어 하나의 평균으로 보면 응급 영상의 지연이 가려집니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": true,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-MED-1#s6": 0.608,
+     "RES-MED-05#s9": 0.659
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "PRJ-MED-1#s6"
+    ],
+    "fusion_queries": [
+     "계층적 분석",
+     "프로토콜 차이",
+     "응급 영상 구분",
+     "비동기 작업"
+    ],
+    "gen_evidence_ids": [
+     "RES-MED-05#s9"
+    ],
+    "eval_evidence_ids": [
+     "RES-MED-05#s9",
+     "RES-MED-05#s1",
+     "RES-MED-05#s5",
+     "RES-MED-05#s6",
+     "RES-MED-05#s7",
+     "PRJ-MED-1#s6"
+    ]
+   },
+   "total": 67.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 12,
+    "accuracy": 25,
+    "evidence": 10,
+    "applicability": 20
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떤 순서로 좁혀 가시겠어요? 그리고 재발을 막기 위해 무엇을 우선 대응하고 어떤 트레이드오프를 보시겠어요?",
+   "answer": "{\n  \"answer\": \"먼저 메시지 브로커의 이벤트 중복 전달과 좌석 상태 전이 로직 간의 타이밍 충돌을 확인하며, 해당 좌석이 취소 대기 중에도 확정 이벤트를 다시 수신했는지 로그와 상태 전이 시퀀스를 순차적으로 분석합니다. 원인 규명 후 즉시 해당 좌석의 확정 상태를 '취소 대기'로 강제로 복원하고, 중복 처리된 작업은 무효화하여 데이터 일관성을 확보합니다. 재발 방지를 위해 메시지 브로커의 이벤트 디스패처 로직에 고유 ID 기반의 중복 필터링을 추가하고, 상태 전이 시점의 동시성 문제를 해결하기 위해 Redis 가 제공하는 분산 락이나 상태 머신 패턴을 도입합니다. 이는 시스템 안정성을 높이지만, 초기 구현 비용과 상태 관리 복잡도가 증가하는 트레이드오프가 존재하며, 이를 위해 모듈별 테스트 커버리지를 강화하고 구조화된 로그를 통해 모든 상태 전이 과정을 투명하게 추적할 수 있도록 합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-12",
+    "followup": null,
+    "situation": "줄서기 서비스에서 작업자가 강제 종료된 뒤 재시작되자, 메시지 브로커가 일부 좌석 이벤트를 다시 전달했습니다. 그 결과 같은 좌석이 두 사람에게 확정됐고, 그중 한 건은 이미 취소 대기 상태였습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 54.0,
+   "ce": 0.983,
+   "scores": {
+    "depth": 12,
+    "accuracy": 20,
+    "evidence": 3,
+    "applicability": 19
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 권한 회수 직후에도 그 운영자가 다른 창고 데이터를 볼 수 있는 경로를 어디서 찾고, 어떤 순서로 막겠습니까? 그 선택의 트레이드오프도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 풍부한 지원자입니다. 구체적인 사례와 선택한 이유, 한계나 대안까지 5~6문장으로 답하세요.\\n지원자 배경: 주문·재고 REST API 개발, PostgreSQL 조회 개선, 결제 중복 요청 방지 / 기술: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, 상태 전이, 모듈 분리, Redis, 비동기 작업, 구조화 로그\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n고객사마다 여러 창고가 있고, 운영자는 맡은 창고의 드론과 기록만 봐야 합니다. 모든 API 가 요청자의 창고 권한을 확인하고, 권한 확인을 각 API 에 흩어 두지 않고 공통 계층에서 처리합니다. 시니어는 권한 변경이 실시간 메시지 구독에도 바로 반영되게 하는 방법을 설계할 수 있어야 합니다.\\n---\\n2026 년 3 월 고객 물류 창고에서 하역 작업 때문에 통로 두 곳을 임시 금지 구역으로 지정한 직후, 그 통로를 지나는 점검 임무 4 건이 경로 충돌 검사를 통과해 드론에 내려갔습니다. 관제 화면에서 경로가 새 금지 구역을 가로지르는 것을 본 운영자가 드론 2 대를 제자리 정지시켰습니다. 금지 구역에 들어간 드론은 없었고, 점검 임무 9 건이 평균 25 분 늦어졌습니다.\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 고객사마다 창고가 여러 개이고, 운영자는 맡은 창고의 드론과 기록만 볼 수 있어야 합니다. 권한 확인 코드가 API 마다 흩어져 있고, 실시간 메시지 구독 화면도 있습니다. 한 운영자의 창고 권한이 회수됐습니다.\\n질문: 이 상황에서 권한 회수 직후에도 그 운영자가 다른 창고 데이터를 볼 수 있는 경로를 어디서 찾고, 어떤 순서로 막겠습니까? 그 선택의 트레이드오프도 말씀해 주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-22",
+    "followup": null,
+    "situation": "고객사마다 창고가 여러 개이고, 운영자는 맡은 창고의 드론과 기록만 볼 수 있어야 합니다. 권한 확인 코드가 API마다 흩어져 있고, 실시간 메시지 구독 화면도 있습니다. 한 운영자의 창고 권한이 회수됐습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 4.0,
+   "ce": 0.994,
+   "scores": {
+    "depth": 0,
+    "accuracy": 2,
+    "evidence": 0,
+    "applicability": 2
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": 7,
+   "question": "이 상황에서 순서가 꼬이고 중복이 생긴 원인을 어떤 순서로 좁혀 가고, 어떤 데이터로 확인하시겠어요?",
+   "answer": "{\n  \"answer\": \"먼저 클라우드로 들어오는 메시지 흐름을 분석하여 실시간 메시지와 밀린 메시지가 섞이는 시점을 파악하고, 이를 위해 FastAPI 의 비동기 처리 로직과 상태 전이 패턴을 점검하겠습니다. 그다음 PostgreSQL 에 저장된 데이터에서 메시지 일련번호와 도착 시각의 불일치를 확인하며, 중복 저장 원인을 SQL 쿼리로 직접 검증합니다. 또한 현장 브로커가 재연결 시 동일한 메시지를 두 번 전송하는 방식과 이를 감지하지 못한 클라우드의 필터링 로직을 모듈 분리 구조를 통해 추적하여 근본 원인을 도출하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-27",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "드론 관제 시스템에서 인터넷이 끊겼다 복구되자, 기체가 모아 둔 위치 메시지가 한꺼번에 올라왔습니다. 관제 화면에서 기체가 뒤로 튀듯 움직이고 같은 위치가 중복 저장된 듯한 현상이 나타났습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 29.0,
+   "ce": 0.304,
+   "scores": {
+    "depth": 6,
+    "accuracy": 12,
+    "evidence": 3,
+    "applicability": 8
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떤 순서로 찾아가시겠어요? 그리고 상담 시스템에 남은 빈 요청은 어떻게 대응하시겠어요?",
+   "answer": "{\n  \"answer\": \"먼저 서버 종료 시점과 메모리 기반 상태 저장소 설계의 취약점을 확인하여, 재접속 시 이관 진행 중임을 모른 채 중복 규칙이 다시 걸린 원인을 규명하겠습니다. 이어 배포 테스트 환경에 이관 대기 상황을 포함하지 않았던 점을 검토하고, 고객사 시스템에서 대화 ID 가 겹치는 경우를 식별하는 로직을 분석하여 198 건의 빈 요청과 211 명의 재배정 문제를 파악합니다. 원인 규명 후 상담 시스템에 남은 빈 요청은 먼저 취소 처리하고, 관리자 수동으로 순서를 바꾼 211 명은 원래 시각 기준으로 앞쪽에 재배정하여 서비스 품질을 복구하겠습니다. 또한 이관 중복 방지 키를 추가하고 서버 종료 유예 시간을 늘리는 등 근본적인 설계 결함을 수정하며, 향후 배포 시에는 상태 전이와 모듈 분리를 통해 안정성을 확보하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "배포로 서버를 순차 종료하던 중, 상담원 이관 대기 중이던 고객 일부의 대화가 끊겼다가 다른 서버로 재접속됐습니다. 이후 상담 시스템에는 내용 없는 이관 요청이 남고, 같은 고객의 새 이관 요청이 또 생겼습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 61.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 12,
+    "accuracy": 22,
+    "evidence": 5,
+    "applicability": 22
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 실패한 결제 요청을 언제, 몇 번까지 다시 보낼지 어떤 기준으로 정하시겠어요? 그 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 풍부한 지원자입니다. 구체적인 사례와 선택한 이유, 한계나 대안까지 5~6문장으로 답하세요.\\n지원자 배경: 주문·재고 REST API 개발, PostgreSQL 조회 개선, 결제 중복 요청 방지 / 기술: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, 상태 전이, 모듈 분리, Redis, 비동기 작업, 구조화 로그\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n예매가 몰리는 시간에는 일부 요청이 실패하는 것이 정상입니다. 화면은 실패를 세 가지로 나누어 다룹니다. 다시 시도하면 되는 실패 (일시적 과부하) 는 자동으로 잠시 기다린 뒤 한 번 더 보내고, 사용자가 바꿔야 하는 실패 (좌석이 이미 팔림) 는 다른 좌석을 고르도록 안내하며, 결과를 알 수 없는 실패 (결제 응답 없음) 는 \\\"결제 확인 중\\\"을 띄우고 같은 요청을 다시 보내지 않습니다. 결과를 모르는 상태에서 다시 보내면 중복 결제의 원인이 되기 때문입니다.\\n---\\n결제사에 승인을 요청했는데 정해진 시간 안에 응답이 오지 않으면, 서버는 승인이 되었는지 안 되었는지 알 수 없습니다. 실패로 처리하면 실제로는 승인된 돈이 구매자 카드에 묶이고, 성공으로 처리하면 승인되지 않은 주문이 배송될 수 있습니다. 그래서 이런 결제는 성공도 실패도 아닌 \\\"확인 필요\\\" 상태로 따로 둡니다. 확인 필요 결제는 결제사의 거래 조회 기능으로 최종 상태를 물어 확정하고, 조회로도 확정되지 않으면 다음 날 결제사 정산 파일로 확정합니다. 이 상태를 원장에 어떻게 기록할지, 구매자와 판매자에게 무엇을 보여 줄지, 언제까지 기다렸다가 취소할지가 설계에서 어려운 부분입니다. 분산 시스템에서 \\\"상대가 요청을 받았는지 모르는 상황\\\"은 없앨 수 없으므로, 모르는 상태를 감추지 않고 하나의 상태로 드러내는 것이 핵심입니다.\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 결제사 응답이 느려져 타임아웃이 늘자, 서버들이 실패한 결제 요청을 곧바로 다시 보내",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "situation": "결제사 응답이 느려져 타임아웃이 늘자, 서버들이 실패한 결제 요청을 곧바로 다시 보내고 있습니다. 재시도가 몰리면서 결제사 부하가 더 커지고 실패가 더 늘었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 5.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 1,
+    "accuracy": 2,
+    "evidence": 0,
+    "applicability": 2
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 40.9,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2510,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6110,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2080,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5150,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3090,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7400,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6080,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 24980,
+   "retries": 0
+  },
+  {
+   "purpose": "guard:fit_judge",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 3690,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 43490,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f2",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 5650,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f2",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 1,
+   "latency_ms": 12440,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f2",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 1,
+   "latency_ms": 30520,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2710,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8130,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3010,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4120,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3200,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7510,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2880,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6710,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6250,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4090,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 9200,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T01",
+ "run": 2,
+ "persona": "strong",
+ "application_id": 63,
+ "seconds": 434.0,
+ "answer_latency_s": [
+  9.7,
+  9.9,
+  49.0,
+  70.0,
+  36.5,
+  13.4,
+  10.4,
+  12.8,
+  15.2,
+  15.5
+ ],
+ "with_coding": true,
+ "offtopic_items_injected": [],
+ "coding_band_given": "상"
+}

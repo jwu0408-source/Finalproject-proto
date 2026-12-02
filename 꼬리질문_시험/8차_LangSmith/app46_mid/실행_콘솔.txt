@@ -1,0 +1,32 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 18614.90it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   8%|▊         | 33/393 [00:00<00:01, 274.20it/s]Loading weights:  17%|█▋        | 65/393 [00:00<00:01, 287.20it/s]Loading weights:  24%|██▍       | 94/393 [00:00<00:01, 210.12it/s]Loading weights:  30%|██▉       | 117/393 [00:00<00:01, 196.59it/s]Loading weights:  39%|███▉      | 154/393 [00:00<00:00, 245.84it/s]Loading weights:  46%|████▌     | 181/393 [00:00<00:00, 224.26it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 489.97it/s]
+C:\big21\interview\.venv-app\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/202 [00:00<00:05, 39.01it/s]Loading weights:  55%|█████▍    | 111/202 [00:00<00:00, 576.40it/s]Loading weights:  89%|████████▊ | 179/202 [00:00<00:00, 618.69it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 567.02it/s]
+[    19s] 온프레미스 모델: qwen3.5:4b
+[    19s] 지원 건 46 상태 ('coding',)
+[    38s] 면접 시작. 첫 질문 payload 키: ['item', 'kind', 'kind_name', 'min_tier', 'phase', 'question', 'situation', 'topic', 'total', 'track']
+[    47s] 문항 1 [q1] 주제#0 답변유형=good (생성 10s, 501자) 질문: 개선 전후 각 10일의 잔여량을 비교하셨는데, 비교할 날짜와 메뉴군을 어떤 기준으로 골랐고 그 과정에서 가장 신경 쓰신 점은 
+[    54s]    답변 처리 7s
+[    67s] 문항 2 [q2] 주제#0 답변유형=good (생성 14s, 486자) 질문: 함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?
+[    78s]    답변 처리 10s
+[    84s] 문항 3 [main] 주제#1 답변유형=mid (생성 6s, 169자) 질문: 이 상황에서 알림을 받는 담당자 입장에서 알림 하나에 어떤 정보가 있어야 빨리 판단할 수 있을지, 그 이유와 함께 말씀해 주세
+[    95s]    답변 처리 11s
+[   104s] 문항 4 [main] 주제#2 답변유형=mid (생성 9s, 147자) 질문: 지원자님이 이 장애의 원인을 찾는다면 어떤 순서로 무엇을 확인하시겠어요? 그리고 재발을 막기 위해 우선 어떤 대응을 하시겠어요
+[   113s]    답변 처리 10s
+[   120s] 문항 5 [retry] 주제#2 답변유형=mid (생성 7s, 239자) 질문: 조리 현장에서 발주 수량이나 위생을 점검하던 경험을 떠올려, 이 상황에서 오픈 전 점검표에 꼭 넣어야 할 항목과 그 이유를 말
+[   132s]    답변 처리 12s
+[   138s] 문항 6 [main] 주제#3 답변유형=mid (생성 5s, 143자) 질문: 이 상황에서 판매자별 지급액을 합산하는 코드를 짠다면, 금액 타입과 합산 방식을 어떻게 정하고 그 이유는 무엇인가요?
+[   172s]    답변 처리 34s
+[   183s] 문항 7 [f1] 주제#3 답변유형=mid (생성 11s, 140자) 질문: 재실행 시 동일한 판매자에게 두 번의 출금 요청이 발생했을 때, 원장 잔액이 음수가 된 경우 이를 어떻게 처리하고 재발 방지하
+[   218s]    답변 처리 35s
+[   223s] 문항 8 [main] 주제#4 답변유형=mid (생성 5s, 195자) 질문: 이 상황에서 원인을 추적하려고 전송·삭제 로그를 분석한다면, 어떤 필드와 방식으로 파싱해 어떤 패턴을 찾겠습니까?
+[   236s]    답변 처리 13s
+[   243s] 문항 9 [main] 주제#5 답변유형=mid (생성 7s, 163자) 질문: 이 상황에서 임무별 구간 기록을 합산해 지연 원인을 비교하려면, 어떤 자료구조에 어떻게 집계하고 그 이유는 무엇인가요?
+[   254s]    답변 처리 11s
+[   274s] 문항 10 [main] 주제#6 답변유형=mid (생성 20s, 145자) 질문: 이 상황에서 같은 내용의 두 버전 조각이 검색 결과에 함께 올라올 때, 어떤 기준으로 순서를 정하고 어떤 경계 입력을 점검하시
+[   290s]    답변 처리 16s
+[   290s] 면접 종료 (진행 10문항 응답)
+저장 완료. 불일치 0 문항 10

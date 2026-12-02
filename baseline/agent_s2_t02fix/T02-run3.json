@@ -1,0 +1,1237 @@
+{
+ "session": {
+  "start_band": "중",
+  "band_source": "coding_result",
+  "topic_order": [
+   "PAY",
+   "FAC",
+   "TKT",
+   "MED",
+   "DRN",
+   "CSB"
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "프로젝트에서 준비 작업을 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표시하셨는데, 이렇게 나누게 된 과정과 조리원분들과 조율하며 어려웠던 점이 있었나요?",
+   "answer": "처음에는 작업이 한 사람에게 몰려서 누가 어디까지 했는지 헷갈리는 일이 있었고, 그래서 흐름 순서대로 검수·손질·가열·배식으로 나누고 단계마다 담당자와 확인 시각을 적게 했습니다. 이렇게 하면 문제가 생겼을 때 어느 단계에서 생긴 건지 바로 짚을 수 있다고 판단했습니다. 어려웠던 점은 조리원분들이 기존 방식에 익숙하셔서 기록 자체를 번거롭게 느끼셨다는 것인데, 항목을 최소한으로 줄이고 현장 의견을 받아 칸을 고치면서 조금씩 받아들여 주셨습니다. 다만 바쁜 시간대에는 확인 시각이 누락되는 경우가 여전히 있어서, 정착이 완전히 됐다고 말씀드리기는 어렵고 그 부분은 더 보완이 필요하다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "준비 작업을 식재료 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.999,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "조리원 등 함께 일한 분들과 업무 방식을 두고 의견이 갈렸던 경험을 들려주세요. 그때 어떻게 의견을 조율했고, 결정된 뒤에는 어떻게 하셨나요?",
+   "answer": "급식실에서 일할 때 배식 직전 조리 순서를 두고 조리원 선생님들과 의견이 갈린 적이 있습니다. 저는 국을 먼저 끓여 두자는 쪽이었고 선생님들은 식으면 맛이 떨어지니 마지막에 하자는 쪽이었는데, 서로 이유를 먼저 들어 보니 제 걱정은 시간이었고 선생님들 걱정은 온도와 맛이었습니다. 그래서 그날은 국을 마지막에 하되 다른 준비를 앞당겨 보는 쪽으로 정했고, 제 의견이 채택되지 않았지만 결정 후에는 그 방식대로 최선을 다해 도왔습니다. 결과적으로 큰 지연 없이 마무리됐지만, 며칠만 해 본 것이라 어느 방식이 더 낫다고 단정하기는 어렵고, 말씀을 끝까지 듣기보다 제 입장을 먼저 말했던 점은 이후 고치려고 노력하고 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "COL",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.984,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 행이 조용히 빠지거나 중복 적재되는 것을 알아채려면, 단계별로 어떤 값을 어떻게 기록하고 비교하시겠습니까?",
+   "answer": "각 단계가 끝날 때마다 입력 건수, 출력 건수, 제외 건수를 로그 테이블에 남기고, 이 세 값이 항상 입력 = 출력 + 제외로 맞는지 비교하겠습니다. 정제에서 행을 버릴 때는 사유 코드와 함께 제외 테이블에 따로 저장해서, 사라진 행이 아니라 설명 가능한 행이 되도록 하겠습니다. 합계만 보면 오류끼리 상쇄될 수 있으니 건수와 금액 합계를 같이 기록하고, 거래 ID 같은 키의 해시 합이나 체크섬도 원장과 정제 결과 사이에서 비교하겠습니다. 중복은 파일 이름, 크기, 체크섬을 적재 이력에 남겨 같은 파일이 다시 들어오면 막거나 경고하고, 최종적으로 키 기준 중복 건수가 0인지도 확인하겠습니다. 다만 제가 실제로 해본 방식은 건수와 합계 비교까지가 중심이었고, 체크섬이나 키 단위 대조는 비용 때문에 전수가 아니라 샘플링으로 하는 경우가 많았다는 한계가 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "PAY",
+     "next_kind": "main",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "PRJ-PAY-3C#s6"
+     ],
+     "doc_ids_asked": [
+      "PRJ-PAY-3C#s1"
+     ],
+     "llm_for_question": 2,
+     "tools_for_question": 2
+    },
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "정산 데이터는 원장 적재, 정제, 집계를 거쳐 대사와 보고서에 쓰입니다. 정제 단계에서 일부 행이 오류 없이 사라져도 최종 합계가 맞아 보일 수 있고, 같은 파일이 두 번 들어올 때도 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "weakness_summary",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 76.0,
+   "ce": 0.927,
+   "scores": {
+    "depth": 15,
+    "accuracy": 27,
+    "evidence": 7,
+    "applicability": 27
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "정산 화면의 로딩 최적화 배포 후 판매자 문의가 급증했는데, 원장 데이터와 화면 표시 금액이 일치하지 않는 경우를 탐지하고 원인을 좁히기 위해 먼저 확인하시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<thinking>\\n\\nThe user wants me to act as a support applicant answering an interview question.\\n\\n**Constraints:**\\n1.  **Role:** Support applicant (ordinary, good at explaining core points but lacks detailed evidence/specifics).\\n2.  **Length:** 3-4 sentences.\\n3.  **Content:** Answer the specific question about investigating a discrepancy between settlement screen data and displayed amounts after an optimization deployment.\\n4.  **Knowledge Integration:** Use provided reference knowledge naturally (deployment on May 12, initial inquiries at 18:00, sales team inquiry volume, etc.) without citing documents or inventing numbers.\\n5.  **Format:** Only the answer text (no meta-commentary).\\n6.  **Language:** Korean.\\n\\n**Analysis of the Question:**\\nThe question asks if I would check for discrepancies between settlement data and displayed amounts to narrow down the cause after a deployment caused a surge in inquiries.\\n\\n**My Persona & Strategy:**\\n-   As an \\\"ordinary\\\" applicant, I should sound proactive but not overly confident or technical. I need to show I understand the process (checking logs/data) without claiming expert-level debugging skills.\\n-   The reference knowledge mentions: Deployment on May 12, initial inquiries at 18:00, sales team inquiry volume, specific symptoms (amount missing from top card), and eventual resolution (amounts matched settlement data). I should weave these into the narrative of *why* I would check this.\\n-   The key is to confirm that yes, checking the discrepancy is the right first step because it aligns with how we handle issues like \\\"settlement vs. display\\\" mismatches seen in past incidents (e.g., May 15th confirmation).\\n\\n**Drafting the response:**\\n1.  **Yes, I would check.** It's crucial to verify if the settlement data matches what users see on their screens.\\n2.  **Reasoning:** Based on previous experiences where deployment changes caused display issues (like amounts disappearing from cards), confirming the root cause starts with comparing the backend settlement records against the frontend display.\\n3.  **Action:** I will prioritize checking these discrepancies to quickly identify if it's a data synchronization problem or a display bug, which helps us address the surge in inquiries more effectively.\\n\\n**Refining",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "f1",
+     "focus": "검증 불일치를 탐지한 뒤 다음 단계 실행을 중단할지와 대응 흐름",
+     "topic": "PAY",
+     "next_kind": "f1",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "INC-PAY-04#s9"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "fusion": true,
+    "jdc_id": "JDC-BE-07",
+    "repeat": {
+     "score": 0.118,
+     "prev_a": 0.044,
+     "prev_q": 0.074
+    },
+    "router": "concepts",
+    "analysis": "데이터 파이프라인 각 단계에서 입력·출력·제외 건수를 감사 로그 테이블에 기록하고 입력 = 출력 + 제외 항등식으로 행 수 보존(reconciliation)을 검증하는 방식이다. 제외 행은 사유 코드와 함께 격리(quarantine) 테이블에 저장해 추적성을 확보하고, 건수와 금액 합계를 병행 대조하며 키 해시 합·체크섬을 원장과 정제 결과 간 비교해 오류 상쇄를 방지한다. 중복 적재는 파일명·크기·체크섬 기반 적재 이력 관리로 멱등성을 확보하고 키 기준 중복 건수 0을 검증한다. 다만 실무 경험은 건수·합계 대조 중심이었고 체크섬·키 단위 대조는 비용 때문에 전수가 아닌 샘플링에 그쳤으며, 샘플링 선택의 근거, 탐지 누락 위험, 정량적 결과가 구체적으로 제시되지 않았다.\n[면접관이 짚은 초점] 검증 불일치를 탐지한 뒤 다음 단계 실행을 중단할지와 대응 흐름",
+    "concepts": [
+     "단계별 행 수 대조(reconciliation)",
+     "감사 로그 테이블",
+     "입력=출력+제외 보존 검증",
+     "제외 행 격리(quarantine) 테이블 및 사유 코드"
+    ],
+    "followup": {
+     "premise": "지원자는 정산 파이프라인의 데이터 무결성을 검증하기 위해 입력·출력·제외 건수를 로그로 기록하고 합계 및 해시 값을 병행 대조하는 방식을 취했습니다.",
+     "based_on": "결국 제가 실제로 해본 방식은 건수와 합계 비교까지가 중심이었고, 체크섬이나 키 단위 대조는 비용 때문에 전수가 아니라 샘플링으로 하는 경우가 많았다는 한계가 있습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-PAY-04#s9": 0.62,
+     "INC-PAY-02#s10": 0.577
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-PAY-02#s10"
+    ],
+    "fusion_queries": [
+     "단계별 행 수 대조(reconciliation)",
+     "감사 로그 테이블",
+     "입력=출력+제외 보존 검증",
+     "제외 행 격리(quarantine) 테이블 및 사유 코드"
+    ],
+    "gen_evidence_ids": [
+     "INC-PAY-04#s1",
+     "INC-PAY-04#s11",
+     "INC-PAY-04#s2",
+     "INC-PAY-04#s3",
+     "INC-PAY-04#s4",
+     "INC-PAY-04#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-PAY-04#s9",
+     "INC-PAY-04#s10",
+     "INC-PAY-04#s6",
+     "INC-PAY-04#s7",
+     "INC-PAY-04#s8",
+     "INC-PAY-02#s10",
+     "INC-PAY-02#s6",
+     "INC-PAY-02#s7",
+     "INC-PAY-02#s8",
+     "INC-PAY-02#s9"
+    ]
+   },
+   "total": 60.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 10,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": 4,
+   "question": "화면 표시 금액과 원장 데이터가 다르면 상담원이 개발 당번에게 바로 알리는 프로세스를 어떻게 운영하시나요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n화면 표시 금액과 원장 데이터가 다르면 상담원이 개발 당번에게 바로 알리는 프로세스를 어떻게 운영하시나요?\\n<|im_end|>\\n<|im_start|>assistant\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "f1",
+     "kind": "retry_rephrase",
+     "focus": "",
+     "topic": "PAY",
+     "next_kind": "retry",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "INC-PAY-04#s9"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "retry_of": "f1",
+    "situation": "",
+    "retry_reason": "low"
+   },
+   "total": 0.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 이중 처리의 원인을 찾는다면 어떤 순서로 무엇을 확인하시겠습니까? 재발을 막을 대응도 한 가지 말씀해 주세요.",
+   "answer": "먼저 두 요청의 요청 ID나 주문 ID가 같은지, 그리고 클라이언트의 타임아웃 설정과 재시도 로직이 실제로 같은 요청을 다시 보낸 건지부터 확인하겠습니다. 그다음 서버 쪽에서 주문 처리 전에 \"이미 처리된 주문인지\" 확인하는 로직이 있는지, 있다면 조회와 재고 차감이 하나의 트랜잭션으로 묶여 있는지를 보겠습니다. 로그에 두 요청이 거의 동시에 찍혔다면 둘 다 중복 체크를 통과한 뒤 각각 차감했을 가능성이 커서, 경쟁 상태(race condition)가 원인이라고 우선 가정하고 확인할 것 같습니다. 재발 방지로는 클라이언트가 요청마다 멱등성 키를 보내고, 서버가 그 키에 유니크 제약을 걸어 같은 키는 한 번만 처리하고 두 번째부터는 첫 결과를 그대로 돌려주도록 하겠습니다. 다만 실제 코드를 보기 전이라 원인을 단정할 수는 없고, 결제 대행사 쪽에서 중복 콜백이 온 경우도 따로 확인해야 한다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "TKT",
+     "next_kind": "main",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "INC-TKT-08-P#s5"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "company",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "줄서기 서비스에서 결제 확인 요청이 지연되자 클라이언트가 같은 요청을 다시 보냈습니다. 그 결과 같은 주문이 두 번 처리되어 재고가 두 번 차감됐고, 서버 로그에는 두 요청이 거의 동시에 찍혀 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 69.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 5,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "결제 확인 응답 지연과 재시도 로직이 겹친 상황에서 중복 체크를 통과하는 기준을 어떻게 정하시겠습니까? 또한 결제사로부터의 여러 번의 알림을 하나의 이벤트로 묶는 전략은 무엇입니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "f1",
+     "focus": "조회와 차감 사이 경쟁 상태를 막는 대안(락, 조건부 갱신)과 멱등성 키 선택의 트레이드오프",
+     "topic": "TKT",
+     "next_kind": "f1",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "INC-TKT-08#s9"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "fusion": true,
+    "jdc_id": "JDC-BE-24",
+    "repeat": {
+     "score": 0.28,
+     "prev_a": 0.187,
+     "prev_q": 0.093
+    },
+    "router": "concepts",
+    "analysis": "주문 중복 처리 장애에 대해 요청 ID·주문 ID 동일성, 클라이언트 타임아웃 및 재시도 로직을 먼저 점검하고, 서버의 중복 처리 검증 로직과 조회·재고 차감 구간의 트랜잭션 원자성을 확인하는 순서로 접근했다. 로그상 동시 요청이면 중복 체크 통과 후 각각 차감하는 경쟁 상태(race condition)를 우선 가설로 두고, 재발 방지책으로 멱등성 키(Idempotency Key)와 유니크 제약 기반의 단일 처리 및 최초 결과 재반환을 제시했다. 다만 트랜잭션 격리 수준이나 락(비관적/낙관적 락) 같은 동시성 제어 선택지, 멱등성 키 방식의 트레이드오프, 결제 대행사 중복 콜백 대응의 구체적 방안과 검증 지표가 부족했다.\n[면접관이 짚은 초점] 조회와 차감 사이 경쟁 상태를 막는 대안(락, 조건부 갱신)과 멱등성 키 선택의 트레이드오프",
+    "concepts": [
+     "멱등성 키(Idempotency Key)",
+     "유니크 제약(Unique Constraint)",
+     "경쟁 상태(Race Condition)",
+     "트랜잭션 원자성"
+    ],
+    "followup": {
+     "premise": "지원자는 동시성으로 인한 경쟁 상태를 원인으로 추정했습니다.",
+     "based_on": "로그에 두 요청이 거의 동시에 찍혔다면 둘 다 중복 체크를 통과한 뒤 각각 차감했을 가능성이 커서, 경쟁 상태 (race condition) 가 원인이라고 우선 가정하고 확인할 것 같습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-TKT-08#s9": 0.77,
+     "INC-TKT-09#s10": 0.594
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-TKT-09#s10"
+    ],
+    "fusion_queries": [
+     "멱등성 키(Idempotency Key)",
+     "유니크 제약(Unique Constraint)",
+     "경쟁 상태(Race Condition)",
+     "트랜잭션 원자성"
+    ],
+    "gen_evidence_ids": [
+     "INC-TKT-08#s1",
+     "INC-TKT-08#s11",
+     "INC-TKT-08#s2",
+     "INC-TKT-08#s3",
+     "INC-TKT-08#s4",
+     "INC-TKT-08#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-TKT-08#s9",
+     "INC-TKT-08#s10",
+     "INC-TKT-08#s6",
+     "INC-TKT-08#s7",
+     "INC-TKT-08#s8",
+     "INC-TKT-09#s10",
+     "INC-TKT-09#s6",
+     "INC-TKT-09#s7",
+     "INC-TKT-09#s8",
+     "INC-TKT-09#s9"
+    ]
+   },
+   "total": 50.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 10,
+    "accuracy": 20,
+    "evidence": 5,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 한 드론의 임무 대기열을 저장하고 다음 임무를 꺼내려면 어떤 자료구조를 고르시겠습니까? 선택 이유와 함께 말씀해 주세요.",
+   "answer": "기본적으로는 FIFO 큐를 사용하겠습니다. 임무가 쌓인 순서대로 실행한다는 요구가 있어서, 앞에서 꺼내고 뒤에 넣는 연산이 모두 단순하고 예측 가능하다는 점이 가장 큰 이유입니다. 다만 서버 재시작에 대비해 메모리 큐만 쓰지 않고 DB에 임무 상태와 순번을 함께 저장하고, 드론별로 큐를 분리해 한 드론의 문제가 다른 드론에 영향을 주지 않게 하겠습니다. 일시 정지나 실패한 임무는 큐에서 꺼내더라도 상태 값으로 구분해야 해서, 실제로는 \"꺼낸다\"보다 \"현재 실행 중인 임무를 하나만 두고 다음 대기 임무를 선택한다\"는 식으로 설계할 것 같습니다. 한계는 긴급 임무나 취소·순서 변경 요구가 생기면 단순 큐로는 부족해서 우선순위 큐나 리스트 구조로 바꿔야 할 수 있다는 점이고, 저는 이 부분을 직접 운영해 본 경험은 없어서 요구사항이 확정되면 다시 검토하겠습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "DRN",
+     "next_kind": "main",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "PRJ-DRN-3#s6"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "드론 점검 임무 서버는 임무 생성 시 경로 안전성을 검사하고 드론에 내려보냅니다. 임무는 대기·비행 중·일시 정지·완료·실패 상태를 갖고, 한 드론에 여러 임무가 쌓이면 대기열 순서대로 실행합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 71.0,
+   "ce": 0.989,
+   "scores": {
+    "depth": 17,
+    "accuracy": 25,
+    "evidence": 5,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "연결 끊김으로 인해 드론이 무작위로 이동하는 현상이 발생했을 때, 단순 큐 구조가 어떤 문제를 야기했는지 원인을 어떻게 좁혀갈지?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "f1",
+     "focus": "긴급 임무·취소·순서 변경이 생길 때 우선순위 큐 등 자료구조 변경과 시간 복잡도",
+     "topic": "DRN",
+     "next_kind": "f1",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "INC-DRN-02#s5"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "fusion": true,
+    "jdc_id": "JDC-BE-02",
+    "repeat": {
+     "score": 0.019,
+     "prev_a": 0.019,
+     "prev_q": 0.0
+    },
+    "router": "concepts",
+    "analysis": "드론별 임무 대기열에 FIFO 큐를 선택했습니다. 근거는 enqueue/dequeue 연산의 단순성과 실행 순서의 예측 가능성이며, 서버 재시작에 대비해 DB에 임무 상태와 순번을 영속화하고 드론 단위로 큐를 분리해 장애를 격리하는 설계를 제시했습니다. 일시 정지·실패 임무는 상태 값으로 구분하고 실행 중 임무를 하나로 제한하는 방식으로 설계했으며, 긴급 임무·취소·순서 변경 요구 시 우선순위 큐나 연결 리스트로 전환해야 하는 한계를 인지했습니다. 다만 대안 자료구조와의 시간 복잡도 비교, 동시성 제어, 중복 실행 방지, 재시도 정책, 정량적 검증 결과는 제시하지 않았고 운영 경험도 없습니다.\n[면접관이 짚은 초점] 긴급 임무·취소·순서 변경이 생길 때 우선순위 큐 등 자료구조 변경과 시간 복잡도",
+    "concepts": [
+     "FIFO 큐",
+     "enqueue/dequeue 연산",
+     "영속성(DB 저장)",
+     "서버 재시작 복구"
+    ],
+    "followup": {
+     "premise": "지원자는 임무 실행 순서를 보장하기 위해 FIFO 큐를 선택했습니다.",
+     "based_on": "임무는 대기·비행 중·일시 정지·완료·실패 상태를 갖고, 한 드론에 여러 임무가 쌓이면 대기열 순서대로 실행합니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-DRN-2#s7": 0.575,
+     "INC-DRN-02#s5": 0.625
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "PRJ-DRN-2#s7"
+    ],
+    "fusion_queries": [
+     "FIFO 큐",
+     "enqueue/dequeue 연산",
+     "영속성(DB 저장)",
+     "서버 재시작 복구"
+    ],
+    "gen_evidence_ids": [
+     "INC-DRN-02#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-DRN-02#s5",
+     "INC-DRN-02#s10",
+     "INC-DRN-02#s6",
+     "INC-DRN-02#s7",
+     "INC-DRN-02#s8",
+     "INC-DRN-02#s9",
+     "PRJ-DRN-2#s7",
+     "PRJ-DRN-2#s11",
+     "PRJ-DRN-2#s13",
+     "PRJ-DRN-2#s15",
+     "PRJ-DRN-2#s17",
+     "PRJ-DRN-2#s19",
+     "PRJ-DRN-2#s21",
+     "PRJ-DRN-2#s23",
+     "PRJ-DRN-2#s25",
+     "PRJ-DRN-2#s27",
+     "PRJ-DRN-2#s3",
+     "PRJ-DRN-2#s5",
+     "PRJ-DRN-2#s9"
+    ]
+   },
+   "total": 50.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 10,
+    "accuracy": 20,
+    "evidence": 5,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 알림 로그를 분석해 알림 폭주의 원인을 찾으려면, 어떤 항목을 기준으로 어떻게 집계하고 비교하시겠습니까?",
+   "answer": "먼저 알림 로그를 설비별, 센서별, 알림 규칙별로 시간 단위(예를 들어 5분 또는 1시간)로 묶어서 건수를 집계하고, 어느 설비나 규칙에서 쏠림이 생기는지 확인하겠습니다. 그다음 폭주 구간의 알림이 같은 센서가 반복해서 울린 것인지, 여러 센서가 동시에 울린 것인지 나눠 보고, 임계값 근처에서 값이 오르내리며 계속 재발송된 경우가 있는지 알림 간격과 센서 값 변화를 함께 비교하겠습니다. 또 정비나 설비 가동·정지 시점, 센서 통신 오류 같은 이벤트와 시간대를 맞춰 보고, 담당자가 확인·종료한 알림과 무시된 알림의 비율도 봐서 실제로 조치가 필요했던 알림이 얼마나 되는지 가늠하겠습니다. 다만 로그만으로는 어떤 알림이 진짜 이상이었는지 정답을 알 수 없어서, 이 부분은 정비 담당자 인터뷰나 조치 기록으로 보완해야 한다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "FAC",
+     "next_kind": "main",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "PRJ-FAC-3D#s6"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "설비 센서 이상 탐지 시스템이 정비 담당자에게 알림을 보냅니다. 같은 설비에서 짧은 시간에 알림이 수십 건씩 쏟아지자 담당자들이 알림을 끄거나 읽지 않게 되었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 71.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 6,
+    "applicability": 25
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 43.3,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2330,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4690,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1830,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4350,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1780,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1760,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2560,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1190,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1250,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7200,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1520,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4990,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 16180,
+   "retries": 0
+  },
+  {
+   "purpose": "guard:fit_judge",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 2940,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1140,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1310,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 27950,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1830,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 5430,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1340,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1330,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 14040,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1550,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1530,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2890,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1290,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1280,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7810,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1620,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4370,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 15070,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1410,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1370,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 26810,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2110,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1660,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2690,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1280,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1260,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7070,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1610,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4210,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 10550,
+   "retries": 0
+  },
+  {
+   "purpose": "guard:revise",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 5880,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1370,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1440,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 38650,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1570,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1540,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2550,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1280,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1240,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7000,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8690,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "agent": {
+  "tool_calls": 28,
+  "llm_calls": 28,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "fallbacks_count": 0,
+  "errors": [],
+  "decisions": [
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "PAY",
+    "difficulty": "중",
+    "focus": "",
+    "doc_ids_asked": [
+     "PRJ-PAY-3C#s1"
+    ],
+    "doc_ids_used": [
+     "PRJ-PAY-3C#s6"
+    ],
+    "base": "",
+    "tools_for_question": 2,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "f1",
+    "next_kind": "f1",
+    "topic": "PAY",
+    "difficulty": "상",
+    "focus": "검증 불일치를 탐지한 뒤 다음 단계 실행을 중단할지와 대응 흐름",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-PAY-04#s9"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "retry_rephrase",
+    "next_kind": "retry",
+    "topic": "PAY",
+    "difficulty": "상",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-PAY-04#s9"
+    ],
+    "base": "f1",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 1,
+    "reason": "재질문에도 평가 가능한 답변이 없어 주제를 닫고 새 주제로 넘어갑니다."
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "TKT",
+    "difficulty": "중",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-TKT-08-P#s5"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "f1",
+    "next_kind": "f1",
+    "topic": "TKT",
+    "difficulty": "상",
+    "focus": "조회와 차감 사이 경쟁 상태를 막는 대안(락, 조건부 갱신)과 멱등성 키 선택의 트레이드오프",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-TKT-08#s9"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 2,
+    "reason": "꼬리 답변이 질문과 무관해 평가가 되지 않아 새 주제로 넘어갑니다."
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "DRN",
+    "difficulty": "중",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-DRN-3#s6"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "f1",
+    "next_kind": "f1",
+    "topic": "DRN",
+    "difficulty": "상",
+    "focus": "긴급 임무·취소·순서 변경이 생길 때 우선순위 큐 등 자료구조 변경과 시간 복잡도",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-DRN-02#s5"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 3,
+    "reason": "꼬리 답변이 질문과 무관해 평가가 되지 않아 주제를 닫습니다."
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "FAC",
+    "difficulty": "중",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-FAC-3D#s6"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   }
+  ]
+ },
+ "scenario": "T02",
+ "run": 3,
+ "persona": "offtopic",
+ "application_id": 104,
+ "seconds": 348.5,
+ "answer_latency_s": [
+  7.5,
+  13.0,
+  39.8,
+  40.2,
+  23.7,
+  36.2,
+  37.1,
+  36.8,
+  48.1,
+  18.1
+ ],
+ "with_coding": true,
+ "offtopic_items_injected": [],
+ "coding_band_given": "중"
+}

@@ -1,0 +1,135 @@
+{
+ "i": 2,
+ "application_id": 33,
+ "assigned": {
+  "1": [
+   "m1-bitonic",
+   1
+  ],
+  "2": [
+   "m2-macro",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1-bitonic",
+   "mode": "정답",
+   "pass": 100,
+   "cnt": {
+    "AC": 100,
+    "WA": 0,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2-macro",
+   "mode": "정답",
+   "pass": 100,
+   "cnt": {
+    "AC": 100,
+    "WA": 0,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 460.9,
+ "q3": {
+  "problem_id": "llm-33",
+  "origin": "ai_live",
+  "grade": "L5",
+  "reason": "약점 인접 유형 (이진 탐색)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 2,
+ "verify": [
+  {
+   "status": "fail",
+   "detail": "완전탐색과 다름 (size 1): 입력 '1 0 1000000000\\n1000000000 1000000000\\n' → 정답 '1\\n', 완전탐색 ''"
+  },
+  {
+   "status": "done",
+   "detail": "2회차 통과"
+  }
+ ],
+ "critic_runs": 0,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.hyde",
+   "provider": "claude",
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [],
+ "level": "L5",
+ "q3_type": "bsearch",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 100.0 → 골드 2",
+   "at": 1794469223.6478305
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794469232.9638236
+  },
+  {
+   "step": "S1.hyde",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794469238.8327775
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 생략 (틀린 문제 없음 → 생략)",
+   "at": 1794469239.317182
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794469371.927471
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "fail",
+   "detail": "완전탐색과 다름 (size 1): 입력 '1 0 1000000000\\n1000000000 1000000000\\n' → 정답 '1\\n', 완전탐색 ''",
+   "at": 1794469576.8490503
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "2회차 · claude",
+   "at": 1794469672.4182677
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "2회차 통과",
+   "at": 1794469684.4093723
+  }
+ ]
+}

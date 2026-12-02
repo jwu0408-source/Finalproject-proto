@@ -1,0 +1,177 @@
+{
+ "T01": {
+  "runs": 1,
+  "path_exact_match": null,
+  "path_position_match": null,
+  "kind_position_match": null,
+  "tech_score": [
+   43.8
+  ],
+  "tech_score_spread": 0.0,
+  "turns": [
+   10
+  ],
+  "llm_calls_per_interview": [
+   30
+  ],
+  "answer_latency_p50_s": 32.2,
+  "answer_latency_p95_s": 50.1,
+  "interview_seconds": [
+   478.7
+  ],
+  "retries": [
+   2
+  ],
+  "fallbacks": [
+   0
+  ],
+  "leak_rows": [
+   0
+  ],
+  "paths": {
+   "tail": [
+    3
+   ],
+   "retry": [
+    2
+   ],
+   "supp": [
+    0
+   ],
+   "retry_reasons": {
+    "off_target": 1,
+    "low": 1
+   },
+   "offtopic_injected": [
+    0
+   ],
+   "coding_weakness_runs": 1,
+   "band_source": [
+    "coding_result"
+   ],
+   "start_band": [
+    "상"
+   ],
+   "first_tech_topic": [
+    "MED"
+   ]
+  },
+  "agent": null
+ },
+ "T02": {
+  "runs": 1,
+  "path_exact_match": null,
+  "path_position_match": null,
+  "kind_position_match": null,
+  "tech_score": [
+   48.8
+  ],
+  "tech_score_spread": 0.0,
+  "turns": [
+   10
+  ],
+  "llm_calls_per_interview": [
+   29
+  ],
+  "answer_latency_p50_s": 34.5,
+  "answer_latency_p95_s": 49.6,
+  "interview_seconds": [
+   386.1
+  ],
+  "retries": [
+   1
+  ],
+  "fallbacks": [
+   0
+  ],
+  "leak_rows": [
+   0
+  ],
+  "paths": {
+   "tail": [
+    4
+   ],
+   "retry": [
+    1
+   ],
+   "supp": [
+    0
+   ],
+   "retry_reasons": {
+    "off_target": 1
+   },
+   "offtopic_injected": [
+    0
+   ],
+   "coding_weakness_runs": 1,
+   "band_source": [
+    "coding_result"
+   ],
+   "start_band": [
+    "중"
+   ],
+   "first_tech_topic": [
+    "PAY"
+   ]
+  },
+  "agent": null
+ },
+ "B07": {
+  "runs": 1,
+  "path_exact_match": null,
+  "path_position_match": null,
+  "kind_position_match": null,
+  "tech_score": [
+   13.7
+  ],
+  "tech_score_spread": 0.0,
+  "turns": [
+   10
+  ],
+  "llm_calls_per_interview": [
+   21
+  ],
+  "answer_latency_p50_s": 9.3,
+  "answer_latency_p95_s": 12.7,
+  "interview_seconds": [
+   159.2
+  ],
+  "retries": [
+   2
+  ],
+  "fallbacks": [
+   0
+  ],
+  "leak_rows": [
+   0
+  ],
+  "paths": {
+   "tail": [
+    0
+   ],
+   "retry": [
+    2
+   ],
+   "supp": [
+    0
+   ],
+   "retry_reasons": {
+    "low": 2
+   },
+   "offtopic_injected": [
+    0
+   ],
+   "coding_weakness_runs": 1,
+   "band_source": [
+    "coding_result"
+   ],
+   "start_band": [
+    "하"
+   ],
+   "first_tech_topic": [
+    "MED"
+   ]
+  },
+  "agent": null
+ }
+}

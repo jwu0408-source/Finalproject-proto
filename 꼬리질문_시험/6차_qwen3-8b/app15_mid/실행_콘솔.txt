@@ -1,0 +1,32 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 17779.41it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   6%|▌         | 22/393 [00:00<00:01, 207.89it/s]Loading weights:  11%|█         | 43/393 [00:00<00:02, 161.98it/s]Loading weights:  15%|█▌        | 60/393 [00:00<00:02, 147.33it/s]Loading weights:  19%|█▉        | 76/393 [00:00<00:02, 121.35it/s]Loading weights:  24%|██▍       | 95/393 [00:00<00:02, 130.15it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 515.69it/s]
+C:\big21\interview\.venv-app\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/202 [00:00<00:04, 42.74it/s]Loading weights:  71%|███████   | 143/202 [00:00<00:00, 761.18it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 713.80it/s]
+[    18s] 온프레미스 모델: qwen3:8b
+[    18s] 지원 건 15 상태 ('coding',)
+[    34s] 면접 시작. 첫 질문 payload 키: ['item', 'kind', 'kind_name', 'min_tier', 'phase', 'question', 'situation', 'topic', 'total', 'track']
+[    60s] 문항 1 [q1] 주제#0 답변유형=good (생성 26s, 373자) 질문: 오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스를 선택한 과정과 컬럼 순서를 정한 이유를 들려주
+[    66s]    답변 처리 7s
+[    85s] 문항 2 [q2] 주제#0 답변유형=good (생성 19s, 288자) 질문: 함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?
+[    94s]    답변 처리 9s
+[   105s] 문항 3 [main] 주제#1 답변유형=mid (생성 11s, 131자) 질문: 이 상황에서 이전 백엔드 경험의 중복 요청 키나 상태 전이 규칙을 어떻게 응용해 결제 상태를 일관되게 유지할지, 근거와 함께 
+[   117s]    답변 처리 12s
+[   129s] 문항 4 [retry] 주제#1 답변유형=mid (생성 12s, 145자) 질문: 이 상황에서 지연 원인을 찾기 위해 어떤 순서로 무엇을 확인하시겠습니까? 그렇게 판단한 근거도 말씀해 주세요.
+[   140s]    답변 처리 11s
+[   149s] 문항 5 [main] 주제#2 답변유형=mid (생성 9s, 114자) 질문: 이 상황에서 임무가 중복 생성된 원인을 확인하려면 어떤 로그나 데이터를 보시겠어요? 그렇게 보는 이유도 말씀해 주세요.
+[   160s]    답변 처리 11s
+[   169s] 문항 6 [main] 주제#3 답변유형=mid (생성 9s, 93자) 질문: 이 상황에서 진행 중인 대화의 상태와 끝난 대화의 기록을 각각 어디에 어떤 기준으로 나눠 저장하시겠어요? 이유도 말씀해 주세요
+[   177s]    답변 처리 8s
+[   189s] 문항 7 [retry] 주제#3 답변유형=mid (생성 12s, 146자) 질문: 고객이 채팅 중에 새로고침을 했는데, 다음 메시지가 다른 서버로 갔습니다. 대화가 끊기지 않으려면 무엇이 필요할까요?
+[   199s]    답변 처리 10s
+[   216s] 문항 8 [main] 주제#4 답변유형=mid (생성 17s, 205자) 질문: 이 상황에서 원인을 찾으려면 어떤 가설을 세우고 어떤 순서로 확인하시겠어요? 그 판단의 근거도 말씀해 주세요.
+[   228s]    답변 처리 11s
+[   239s] 문항 9 [main] 주제#5 답변유형=mid (생성 12s, 160자) 질문: 이 상황에서 API 요청·응답의 경계값과 예외 입력 때문에 생길 수 있는 문제를 어떻게 막고 테스트하시겠어요? 이유도 말씀해 
+[   247s]    답변 처리 8s
+[   256s] 문항 10 [retry] 주제#5 답변유형=mid (생성 9s, 106자) 질문: 추론 서버에 의료 영상이 업로드되는데, 파일 크기가 0바이트이거나 형식이 깨졌다면 첫 번째로 무엇을 확인하고 어떻게 응답하시겠
+[   270s]    답변 처리 14s
+[   270s] 면접 종료 (진행 10문항 응답)
+저장 완료. 불일치 0 문항 10

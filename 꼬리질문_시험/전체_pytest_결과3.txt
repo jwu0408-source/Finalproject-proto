@@ -1,0 +1,49 @@
+........................................................F............... [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 71%]
+........................................................................ [ 85%]
+...................F.................................................... [ 99%]
+..                                                                       [100%]
+================================== FAILURES ===================================
+_ test_blank_form_is_not_blocked_and_every_area_is_recorded_as_empty_without_the_footer _
+
+    def test_blank_form_is_not_blocked_and_every_area_is_recorded_as_empty_without_the_footer():
+        """빈 양식 PDF: 모델이 옛 버그처럼 바닥글을 칸에 채워 와도 → 칸은 빈 값, 접수는 막지 않고(blocked=False), 모든 영역이 SECTION_EMPTY로 기록된다."""
+        blank = [["이력서", "인적사항", "성명 강도현", FOOT, "1"], ["자기소개서", "지원동기", "입사후포부", FOOT, "2"]]
+        filled = {"headline": FOOT, "pii": {"name": "강도현", "phone": FOOT},
+                  "educations": [], "awards": [{"name": FOOT, "issuer": None}], "careers": [], "certs": [], "trainings": [],
+                  "skills": [{"field_raw": FOOT, "skill_text_raw": FOOT, "description": FOOT, "is_empty": False}], "projects": [{"title": FOOT, "role": FOOT}],
+                  "essays": {"지원동기": FOOT, "기술수행경험": FOOT, "입사후포부": FOOT, "성격장단점": FOOT}}
+        raw = X.to_raw(make_pdf(blank), lambda p: json.dumps(filled, ensure_ascii=False), candidate_code="C", posting_code="JP-BE-02", file_name="blank.pdf")
+>       assert "가상 지원자" not in json.dumps(raw, ensure_ascii=False)                      # 칸 값에 바닥글이 없다
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert '가상 지원자' not in '{"headline"...rnings": []}'
+E         
+E         '가상 지원자' is contained here:
+E           "topic": "가상 지원자"}], "essays": {"지원동기": "", "기술수행경험": "", "입사후포부": "", "성격장단점": ""}, "candidate_code": "C", "posting_code": "JP-BE-02", "as_of": "2026-11-16", "form_version": "v0.3", "file_name": "blank.pdf", "file_sha256": "59ea7b4ff9c16404a84055debb04b9783ebff4dfa0757a51a2d18801e51cb815", "warnings": []}
+E         ?           ++++++
+
+tests\test_pdf_extract.py:137: AssertionError
+___________________ test_no_threshold_literals_in_app_code ____________________
+
+    def test_no_threshold_literals_in_app_code():
+        """분기·재시도 기준 숫자(70·40·0.4·0.3·0.6)가 앱 코드에 직접 적혀 있지 않다."""
+        pat = re.compile(r"(?<![\w.])(?:70|40|0\.4|0\.3|0\.6)(?![\w.])")
+        offenders = []
+        for f in (ROOT / "interview_app").rglob("*.py"):
+            for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+                code = line.split("#", 1)[0]
+                if pat.search(code):
+                    offenders.append(f"{f.name}:{n}")
+>       assert offenders == []
+E       AssertionError: assert ['pdf_extract.py:201'] == []
+E         
+E         Left contains one more item: 'pdf_extract.py:201'
+E         Use -v to get more diff
+
+tests\test_stage0.py:219: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_pdf_extract.py::test_blank_form_is_not_blocked_and_every_area_is_recorded_as_empty_without_the_footer
+FAILED tests/test_stage0.py::test_no_threshold_literals_in_app_code - Asserti...

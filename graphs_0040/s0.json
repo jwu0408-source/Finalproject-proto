@@ -1,0 +1,68 @@
+{
+ "nodes": [
+  "__end__",
+  "__start__",
+  "handoff",
+  "hr_screen",
+  "qualify",
+  "retrieve",
+  "save_decision",
+  "score"
+ ],
+ "edges": [
+  {
+   "from": "__start__",
+   "to": "qualify",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "hr_screen",
+   "to": "save_decision",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "qualify",
+   "to": "retrieve",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "retrieve",
+   "to": "score",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "save_decision",
+   "to": "__end__",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "save_decision",
+   "to": "handoff",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "save_decision",
+   "to": "hr_screen",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "score",
+   "to": "hr_screen",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "handoff",
+   "to": "__end__",
+   "conditional": false,
+   "label": null
+  }
+ ]
+}

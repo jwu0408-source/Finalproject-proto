@@ -1,0 +1,36 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	wait_ct2(wait_ct2)
+	S1\2egrade(S1.grade)
+	S1\2ereview_12(S1.review_12)
+	S1\2ehyde(S1.hyde)
+	S1\2eretrieve(S1.retrieve)
+	S1\2ecritic(S1.critic)
+	S1\2egenerate(S1.generate)
+	S1\2ecross_verify(S1.cross_verify)
+	S1\2ewait_ct_end(S1.wait_ct_end)
+	S1\2efinalize(S1.finalize)
+	__end__([<p>__end__</p>]):::last
+	S1\2ecritic --> S1\2egenerate;
+	S1\2ecross_verify -.-> S1\2egenerate;
+	S1\2ecross_verify -.-> S1\2ewait_ct_end;
+	S1\2egenerate --> S1\2ecross_verify;
+	S1\2egrade --> S1\2ereview_12;
+	S1\2ehyde --> S1\2eretrieve;
+	S1\2eretrieve -.-> S1\2ecritic;
+	S1\2eretrieve -.-> S1\2egenerate;
+	S1\2ereview_12 --> S1\2ehyde;
+	S1\2ewait_ct_end -.-> S1\2efinalize;
+	__start__ --> wait_ct2;
+	wait_ct2 -.-> S1\2egrade;
+	S1\2efinalize --> __end__;
+	S1\2ewait_ct_end -.-> S1\2ewait_ct_end;
+	wait_ct2 -.-> wait_ct2;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

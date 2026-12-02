@@ -1,0 +1,737 @@
+{
+ "application_id": 10,
+ "session_id": 76,
+ "thresholds": {
+  "deep": 70,
+  "low": 40,
+  "ce_min": 0.4,
+  "nli": [
+   0.3,
+   0.6
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.993,
+   "next_expected": "q2",
+   "next_actual": "q2",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 74,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "resume",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스로 결정한 과정과 다른 선택지는 무엇이었는지 들려주세요.",
+   "answer": "우선 주문 조회 성능을 개선하기 위해 기존 실행 계획을 분석하고, 여러 가지 후보 계획들을 설계했습니다. 가장 먼저 고려한 방법은 단일 열에 대한 인덱스 추가였는데, 이는 구현이 간단하지만 데이터가 여러 컬럼으로 필터링되는 경우 선택적 스캔이 발생해 효율이 떨어질 수 있다는 단점이 있었습니다. 따라서 이를 보완하기 위해 복합 인덱스를 제안했고, 이 결정은 쿼리에서 사용되는 모든 필터 조건을 동시에 만족하는 인덱스 구조를 만들기 위함입니다. 다른 대안으로는 테이블 전체를 스캔하거나 해시 인덱스를 사용하는 것이 있었지만, 해시 인덱스는 정렬이 필요 없어 ORDER BY 처리에 추가 오버헤드가 발생했고, 전체 스캔은 데이터량이 많을 경우 성능 저하가 심할 수 있어 적합하지 않았습니다. 최종적으로 복합 인덱스를 선택한 이유는 필터 조건과 정렬 요구사항을 모두 고려하여 인덱스 스키마를 최적화할 수 있기 때문입니다. 실제 적용 전에는 샘플 데이터를 기반으로 실행 계획의 비용 (cost) 을 비교 검증했고, 예상치 못한 데이터 분포에 대비해 통계 정보를 갱신하는 자동화 프로세스도 함께 도입했습니다. 이 과정에서 일부 특수한 쿼리 패턴이 예상과 다르게 동작할 수 있으므로, 해당 경우를 포착하기 위한 모니터링 지표와 경고 규칙도 설정했습니다.",
+   "comment": null,
+   "consistency": "일부 불일치",
+   "follow_check": "실제 쿼리의 WHERE·ORDER BY 컬럼과 복합 인덱스의 컬럼 순서, 비교한 실행 계획의 실제 출력(접근 방식·cost), 10만 건 로컬 측정 결과를 직접 설명하게 하고, 통계 갱신 자동화와 모니터링 설정이 어느 환경에서 누가 어떻게 했는지 확인해 주세요."
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.001,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "value": null,
+    "deficit": "결핍 가치 없음 (1차 인계 없음)",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?",
+   "answer": "저는 프로젝트 중간에 팀원들과 데이터 분석 방향이 완전히 달라서 의견 충돌이 심했던 경험이 있습니다. 저는 통계적 유의성을 중시하는 반면, 동료들은 빠른 시장 반응을 우선시했습니다. 저는 먼저 각자의 근거를 정리한 후, '데이터 기반 의사결정'과 '시장 대응 속도'라는 두 가지 가치를 모두 고려할 수 있는 중간안을 제안했습니다. 구체적인 절차로는 A/B 테스트를 설계하여 2 주 동안 데이터를 수집하고 비교하는 방식을 선택했는데, 이는 추측에 의존하는 방식보다 객관적 근거가 명확하지만 초기 시간이 더 소요된다는 단점이 있었습니다. 반면 즉시 실행하는 방식은 빠르지만 검증이 부족해 리스크가 높았기 때문입니다. 저는 테스트 결과를 매주 회고会议上 공유하며 팀원들의 의견을 수렴했고, 결과적으로 데이터가 예상과 다르게 나왔을 경우에도 유연하게 전략을 수정할 수 있었습니다. 이 과정에서 우리는 서로의 관점을 존중하면서도 공통된 목표를 위해 협력하는 방식을 확립했습니다.",
+   "comment": null,
+   "consistency": "해당 없음",
+   "follow_check": "중간안이 채택된 과정에서 지원자 본인 의견과 다른 결정이 났을 때 따른 경험, 결정 내용을 문서로 남긴 방식, 타 직무 동료에게 필요한 정보를 먼저 물어본 사례가 있는지 확인이 필요합니다."
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "54.00",
+   "ce": 0.987,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 54.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-TKT-3#s11",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-TKT-3#s38",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-TKT-3#s10",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-TKT-3#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-TKT-3#s29",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 80,
+    "sit_len": 94,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "티켓 예매 서비스에서 결제사가 결제 결과를 웹훅으로 알려 줍니다. 같은 알림이 여러 번 오거나 순서가 뒤바뀌어 도착할 수 있고, 일부 결제는 알림이 아예 오지 않습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 12,
+    "accuracy": 18,
+    "evidence": 4,
+    "applicability": 20
+   },
+   "min_tier": 3,
+   "question": "이 상황에서, 주문 API의 중복 요청 키와 상태 전이 경험을 바탕으로 결제 상태가 틀어지지 않게 하려면 무엇을 기준으로 어떻게 판단하시겠어요?",
+   "answer": "결제 웹훅을 처리할 때 가장 중요한 건 '중복 방지'와 '상태 전이 규칙'입니다. 먼저 주문 ID를 고유한 키로 사용해서 같은 결제가 여러 번 오면 중복으로 인식하지 않도록 합니다. 상태 전이는 항상 과거의 상태를 기준으로 다음 상태로만 이동하는 방식 (예: pending → paid) 을 따르며, 이미 완료된 상태에서는 다시 변경되지 않도록 막습니다. 이 방식을 선택한 건, 역방향 전이가 발생할 경우 데이터 불일치가 생길 수 있기 때문입니다. 다른 방법으로는 각 웹훅을 즉시 처리하는 방식인데, 중복 알림이 오면 시스템이 과부하를 겪거나 잘못된 결제를 인정할 위험이 있습니다. 예외 상황으로 알림이 아예 안 오는 경우가 있을 수 있으니, 일정 시간 동안 결제가 완료되지 않았으면 자동으로 재시도 로직을 추가하고, 최대 시도 횟수에 도달하면 운영자에게 알리는 방식으로 처리합니다. 최종적으로 모든 웹훅은 이벤트 로그에 기록되어 검증할 수 있어야 하며, 실제 결제를 확인하기 위해 백엔드 API 를 호출하는 별도의 확인 단계도 병행합니다.",
+   "comment": "중복·순서·누락을 모두 인지하고 상태 전이와 결제사 확인 단계를 제시해 방향은 맞다(PRJ-TKT-3#s11과 대체로 부합). 다만 순서 뒤바뀜 판단 기준이 없고 주문 ID를 중복 키로 쓴 것이 부정확하며, 대안 비교가 약하고 본인 경험과 수치가 없어 깊이와 구체성이 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "topic": "DRN",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "44.00",
+   "ce": 0.995,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 44.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-DRN-02-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-DRN-08-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-DRN-06-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-DRN-02-P#s3",
+      "INC-DRN-02-P#s4",
+      "INC-DRN-08-P#s4",
+      "INC-DRN-08-P#s3",
+      "INC-DRN-06-P#s3",
+      "INC-DRN-08-P#s2",
+      "INC-DRN-06-P#s4"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 63,
+    "sit_len": 103,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-12",
+    "followup": null,
+    "situation": "드론 관제 시스템에서 기체가 인터넷이 끊긴 동안 쌓아 둔 위치 메시지를 복구 직후 한꺼번에 전송했습니다. 그 뒤 관제 화면의 기체 위치가 뒤로 튀고 같은 위치가 중복으로 저장되었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 11,
+    "accuracy": 15,
+    "evidence": 4,
+    "applicability": 14
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 지원자라면 원인을 어떤 순서로 좁혀 가고, 화면과 저장 데이터를 바로잡기 위해 어떻게 대응하시겠어요?",
+   "answer": "먼저 인터넷 연결이 끊긴 시간 동안 쌓아둔 위치 메시지 데이터의 총 개수와 전송 시점 로그를 확인하고, 그 뒤 관제 화면에서 위치가 뒤로 튀거나 중복 저장된 정확한 시간대와 기체 ID 를 기록하겠습니다. 원인 분석을 위해 드론 관제 시스템의 통신 프로토콜과 데이터 버퍼링 처리 방식을 검토하여, 인터넷 연결이 회복될 때 모든 축적된 메시지를 한꺼번에 전송하는 설계 결함을 확인하고, 해당 시점의 네트워크 상태 로그와 서버 응답 시간을 비교해 보겠습니다. 다른 방법으로는 실시간으로 데이터를 스트리밍하며 전송하는 방식이나, 연결 복구 시 점진적으로 데이터를 분할하여 보내는 방식을 고려했지만, 기존 시스템의 호환성과 안정성을 유지하기 위해 현재 설계에 대한 수정이 더 적합하다고 판단했습니다. 이 문제를 해결하기 위해 관제 화면의 데이터 렌더링 로직을 수정하여 중복된 위치 정보를 필터링하고, 저장 데이터베이스의 트랜잭션 처리 방식을 변경하여 원본 데이터를 복원하겠습니다. 또한, 인터넷 연결이 불안정한 환경에서도 데이터가 분할되어 전송되도록 버퍼 크기와 전송 간격을 조정하는 자동화 규칙을 추가하고, 이를 통해 향후 유사한 문제가 발생하지 않도록 예방하겠습니다. 수정된 로직은 실제 테스트 환경에서 다양한 네트워크 조건과 데이터 양으로 검증하여 정상 작동 여부를 확인하고, 최종적으로 운영 팀에 보고 및 적용하겠습니다.",
+   "comment": "증상 기록과 로그 확인이라는 출발점은 타당하지만, 순서가 꼬이는 원인(정렬 기준, 오래된 위치 처리)과 중복 방지 장치(고유 키)를 구체화하지 못했고 '필터링', '트랜잭션 변경' 같은 표현이 모호하다. 대안 비교도 서로 모순되어 깊이가 부족하고 근거나 수치도 없다. 다만 질문과의 관련성은 높고 검증 계획은 포함했다. (INC-DRN-02-P#s5)",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "topic": "CSB",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "26.00",
+   "ce": 0.97,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 26.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-CSB-3C#s3",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-CSB-3A#s4",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-CSB-3C#s4",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-CSB-3D#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-CSB-3B#s3",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 71,
+    "sit_len": 107,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "챗봇이 해결하지 못한 상담은 상담원에게 이관됩니다. 이관 요청은 메시지 대기열을 거쳐 고객사 상담 시스템에 전달되고, 이관 상태는 요청됨, 대기 중, 배정됨, 상담 중, 종료 순으로 바뀝니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 7,
+    "accuracy": 9,
+    "evidence": 2,
+    "applicability": 8
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 상담원 이관이 어떤 단계에서든 실패하거나 재시도되더라도 어긋나지 않으려면, 어떤 테스트 케이스를 먼저 만드시겠어요?",
+   "answer": "먼저 각 상태 전이 시점마다 상담원이 존재하는지 확인하는 '상담원 존재성' 테스트부터 진행하겠습니다. 이관 요청 단계와 배정 단계에서 상담원이 없으면 시스템이 어떻게 처리하는지 검증해야 하니까요.\n\n구체적으로는 각 상태 전이 시점에 해당 상담원을 생성하고, 그 즉시 이관 실패 시도를 해보겠습니다. 예를 들어 '배정됨' 상태에서 상담원 생성을 하지 않은 채 이관 요청을 보낸다면, 시스템은 오류를 반환하거나 무한 루프에 빠질 수 있습니다.\n\n다른 방법으로는 모든 상태를 순차적으로 테스트하는 방식도 있지만, 이는 각 상태마다 상담원이 존재하지 않는 경우를 놓칠 위험이 있어 더 안전하지 않다고 판단했습니다. 대신 각 상태별로 독립적으로 실패 시도를 하는 것이 더 확실합니다.\n\n검증 방법은 각 단계에서 예상되는 오류 코드를 확인하고, 상담원이 생성되지 않은 경우 시스템이 해당 상태를 '실패'로 처리하는지 로그를 통해 확인하겠습니다. 또한 상담원 생성 후 즉시 이관이 성공하는지 비교 테스트도 병행하여 정상 동작을 검증할 계획입니다.\n\n예외 상황으로는 네트워크 지연으로 인해 상담원 생성이 늦게 이루어지는 경우를 가정하고, 시스템이 이를 어떻게 처리하는지도 함께 테스트해야 합니다. 최종적으로 모든 테스트 결과를 종합하여 상태 전이 로직의 견고성을 평가하겠습니다.",
+   "comment": "질문 관련성 수치는 높지만 실제 내용은 상태 전이의 일관성, 재시도와 중복 처리라는 핵심에서 벗어나 상담원 존재 여부에만 매달렸다. 근거 문서(PRJ-CSB-3C#s3)가 정한 순서 있는 상태 변화와 대화 ID 기준 중복 방지를 검증하는 케이스가 없어 적용 가능성이 낮다. 대안 비교와 판단 근거가 약하고 경험적 근거도 없다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 6,
+   "kind": "retry",
+   "topic": "CSB",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 5,
+   "retry_reason": "low",
+   "total": "53.00",
+   "ce": 0.995,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 53.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-CSB-02-P#s4",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-CSB-03-P#s4",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-CSB-01-P#s4",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-CSB-04-P#s4",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-CSB-02-P#s2",
+      "INC-CSB-04-P#s1",
+      "INC-CSB-01-P#s3",
+      "INC-CSB-03-P#s1",
+      "INC-CSB-02-P#s3",
+      "INC-CSB-02-P#s1"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 60,
+    "sit_len": 138,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-21",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "서버 12대를 한 대씩 교체하는 배포 중 이관 대기 412건이 있었습니다. 위젯 재연결이 분당 1,800건을 넘고 고객사 대기열이 늘었으며, 대기 고객이 처음부터 다시 줄을 선다는 전화가 왔습니다. 배포 확인 지표는 오류율과 응답 시간뿐이었습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 11,
+    "accuracy": 18,
+    "evidence": 6,
+    "applicability": 18
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 배포를 안전하게 진행하려면 배포 중 무엇을 추가로 확인하고, 어떤 신호가 보이면 멈추시겠습니까?",
+   "answer": "지금 가장 중요한 건 재연결 대기열이 1800건을 넘고 고객이 다시 줄을 서는 현상을 즉각 감지하는 거예요. 저는 배포 지표에 오류율과 응답 시간만 있더라도, 실시간으로 재연결 대기열 수와 고객 문의량을 모니터링하는 추가 지표를 설정할 거고요. 특히 분당 재연결 건수가 1500건을 넘거나 대기 시간이 30초를 초과하면 즉시 배포를 멈추는 기준을 정했어요. 다른 방법으로는 단순히 오류율만 보던 걸로, 하지만 그건 이미 발생한 문제를 보는 거라 예방이 안 되니까요. 예외 상황으로 일부 서버만 문제가 생겼을 수도 있으니, 각 서버별 재연결 건수를 분리해서 확인하고 전체 평균보다 특정 서버가 3배 이상 높으면 해당 서버만 롤백하는 식으로 처리할 계획이에요. 모든 데이터를 로그에 기록해 검증하고, 다음 배포 전에는 이 지표를 자동화해서 미리 걸러지는 게 중요하다고 생각해요.",
+   "comment": "사용자 영향 지표를 추가하고 임계값과 서버별 비교로 멈춤 조건을 낸 점은 실용적이다(INC-CSB-02-P#s4의 지표 공백과 맞는다). 그러나 이관 대기 대화의 유실이나 고아 요청 같은 상태 정합성 신호가 없고, 임계값 근거와 트레이드오프, 실제 경험이 부족하다. 답변이 질문 자체에는 맞지만 깊이가 얕다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "topic": "PAY",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "38.00",
+   "ce": 0.982,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 38.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-PAY-01-P#s1",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-PAY-02-P#s2",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-PAY-04-P#s1",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-PAY-05-P#s2",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-PAY-01-P#s2",
+      "INC-PAY-01-P#s3",
+      "INC-PAY-05-P#s1",
+      "INC-PAY-02-P#s1"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 63,
+    "sit_len": 115,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "연말 할인 행사 시작 직후 결제 시도가 평소의 6배로 늘었습니다. 한 카드 결제사로 나간 결제 일부가 두 번 승인됐고, 쇼핑몰 주문은 한 건뿐이었습니다. 약 48분간 이어졌으며 다른 결제사에서는 없었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 8,
+    "accuracy": 14,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 지원자라면 어떤 로그와 지표를 먼저 확인해 원인을 좁히겠습니까? 그렇게 판단한 근거도 말씀해 주세요.",
+   "answer": "결제가 두 번 승인된 카드사만 발생했으니, 해당 사의 API 응답 시간과 트래픽 부하를 가장 먼저 확인하겠습니다. 로그 분석 도구로 요청 지연이 발생하는 시점을 찾아보고, 그 이유는 서버 오버로드일 가능성이 높기 때문입니다. 다른 결제사는 문제가 없었으므로 시스템 전체적인 장애가 아니라 특정 공급자 문제임을 알 수 있습니다. 혹시나 하는 경우, 해당 카드사의 인증서 만료나 네트워크 연결 오류 같은 예외 상황을 미리 검증해 보겠습니다. 이 판단 근거는 원인 규명이 빠르면 복구 조치도 빨라지고, 불필요한 전체 시스템 점검을 피할 수 있기 때문입니다.",
+   "comment": "공급자 단위로 범위를 좁힌 점은 INC-PAY-01-P#s1의 현상(한 결제사만, 주문은 한 건)과 맞는다. 그러나 이중 승인이라는 핵심을 설명하지 못했다. 과부하 단정과 일반적 예외 나열에 그쳐 깊이와 구체성이 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 8,
+   "kind": "retry",
+   "topic": "PAY",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 7,
+   "retry_reason": "low",
+   "total": "41.00",
+   "ce": 0.999,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 41.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 87,
+    "sit_len": 115,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "연말 할인 행사 시작 직후 결제 시도가 평소의 6배로 늘었습니다. 한 카드 결제사로 나간 결제 일부가 두 번 승인됐고, 쇼핑몰 주문은 한 건뿐이었습니다. 약 48분간 이어졌으며 다른 결제사에서는 없었습니다.",
+    "retry_reason": "low"
+   },
+   "scores": {
+    "depth": 8,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "고객 카드에는 승인이 두 건 있는데 쇼핑몰 주문은 한 건뿐입니다. 이 불일치만 보고, 결제 요청 한 건이 어떤 경로로 지나갔을지 순서대로 말씀해 주시겠어요?",
+   "answer": "고객의 카드에 두 개의 승인 기록이 남았지만 실제 주문은 하나였으니, 아마도 첫 번째 승인은 쇼핑몰 시스템 내부에서 발생한 '중복 결제 시도'일 거예요. 보통 이런 건은 사용자가 재입력하거나 네트워크 지연으로 인한 자동 재시작 때문에 생기기 마련이지요. 그 다음에 진짜 결제가 완료된 두 번째 승인 기록이 남았을 가능성이 가장 높아요. 제가 이렇게 추론한 이유는, 쇼핑몰 주문이 한 건뿐이라는 사실과 카드 승인이 두 건이라는 불일치를 설명하는 가장 논리적인 흐름이기 때문이에요. 만약 다른 경로로 가졌다면, 예를 들어 중간에 결제 거절 후 재승인 같은 복잡한 절차가 있었을 텐데, 그런 증거나 로그는 없었기 때문에 단순한 중복 시도 - 정상 처리 순서라고 가정했어요. 이 과정에서 확인하지 못한 부분은 시스템의 구체적인 로직이라서 정확한 순서는 추측에 의존해야 하지만, 일반적인 결제 흐름과 불일치 현상을 고려하면 이 경로가 가장 합리적이라고 생각해요.",
+   "comment": "불일치를 중복 시도로 해석한 방향은 현상과 맞지만(INC-PAY-01-P#s1), 요청 경로를 순서대로 풀지 못했고 왜 한 건만 주문으로 남았는지의 메커니즘이 비어 있다. 근거로 든 로그가 실제로 없었는데도 단정하는 등 근거가 약하고 구체적 확인 방법이나 수치도 없다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "topic": "MED",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "46.00",
+   "ce": 0.998,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 46.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-MED-3#s2",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-MED-3#s34",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-MED-3#s6",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-MED-3#s43",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-MED-3#s28",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 87,
+    "sit_len": 115,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "루미스캔은 AI연구팀의 학습 전처리와 백엔드 서비스 전처리가 같아야 합니다. 백엔드가 저장한 히트맵은 프론트엔드가 원본 영상 위에 같은 방향과 크기로 겹쳐 보여 줍니다. 세 팀이 이 두 지점을 함께 씁니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 12,
+    "accuracy": 15,
+    "evidence": 4,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 백엔드가 히트맵을 저장하고 API로 내려줄 때, 프론트엔드가 원본 위에 정확히 겹칠 수 있도록 어떤 입력 조건을 점검하고 어떻게 처리하시겠어요?",
+   "answer": "백엔드에서 히트맵을 저장할 때 가장 먼저 확인해야 할 것은 원본 영상과 히트맵이 동일한 해상도와 프레임 순서를 가지는지입니다. 이 두 가지가 맞지 않으면 프론트엔드가 겹쳐 보일 수 없기 때문에, 저장 전 이미지 파일의 헤더 정보를 파싱하여 픽셀 크기와 총 프레임 수를 비교하는 검증 절차를 따르겠습니다. 만약 해상도나 프레임 수가 다르면 해당 데이터는 즉시 재처리되거나 버려야 합니다.\n\n또한 히트맵이 원본 영상과 완전히 같은 방향을 향하고 있는지 확인해야 하는데, 이는 이미지 파일의 회전 각도를 0 도로 고정해 두어야 하기 때문입니다. 백엔드에서는 저장할 때 항상 0 도 회전으로 변환하는 자동화 스크립트를 실행하도록 설정하겠습니다. 만약 시스템 오류로 인해 회전 정보가 누락된 경우를 대비해, 프론트엔드가 받은 데이터에 대해 다시 한 번 이미지 분석 라이브러리를 호출하여 실제 각도를 재검증하는 로직을 추가하겠습니다.\n\n다른 방법으로는 히트맵과 원본 영상을 저장할 때 모두 같은 디렉토리에 파일명을 동일하게 붙여두는 방식이 있지만, 이 방법은 파일 시스템의 구조적 오류가 발생했을 때 위험할 수 있습니다. 반면 우리가 제안하는 입력 조건 점검 방식은 데이터 자체의 무결성을 보장하므로 더 안전하다고 판단했습니다.\n\n예외 상황으로는 원본 영상과 히트맵의 프레임 수가 서로 다른 경우를 고려해야 합니다. 이럴 때는 백엔드에서 프레임 수 불일치를 감지하면 해당 프레임을 제거하거나, 프론트엔드가 받은 데이터에 대해 프레임 수를 일치시키기 위한 패딩 처리를 요청하는 알림을 보내는 방식으로 대응하겠습니다. 최종적으로 모든 데이터가 정상인지 확인하기 위해 랜덤 샘플링 테스트를 수행하여 실제 화면에서 겹쳐지는지 시각적으로 검증하는 절차를 마련하겠습니다.",
+   "comment": "해상도와 방향 일치 점검이라는 큰 방향은 맞지만, 좌표 변환, 원본 크기 메타데이터를 API로 전달하는 방안, 방향 처리가 구체적이지 않고 일부 처리는 부적절하다(프레임 제거·패딩, 프론트엔드 재검증). 세 팀의 접점인 히트맵 좌표 문제는 짚었으나 서비스 구조에 맞는 설계와 근거 수치가 부족하다 (PRJ-MED-3#s2).",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "topic": "FAC",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "35.00",
+   "ce": 0.78,
+   "next_expected": "end",
+   "next_actual": "end",
+   "match": true,
+   "why": "10문항 도달",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-FAC-3D#s6",
+     "kept": true,
+     "rank": 1
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 61,
+    "sit_len": 103,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-27",
+    "followup": null,
+    "situation": "팩토리워치는 설비 센서 이상을 탐지해 정비 담당자에게 알립니다. 한 설비에서 같은 원인으로 센서 여러 개가 동시에 이상을 보이고, 그 상태가 이어지는 동안 알림이 수십 건씩 쏟아집니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": true,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 8,
+    "accuracy": 14,
+    "evidence": 3,
+    "applicability": 10
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 알림이 중복인지 판단할 기준을 무엇으로 삼고, 그 기준을 어떤 자료구조와 방식으로 구현하시겠어요?",
+   "answer": "우선 센서 ID 와 시간 스탬프를 조합해 '감지 이벤트'로 정의하고, 동일한 원인이 발생한 경우 이 두 요소가 1 초 이내로 반복되면 중복으로 판단하는 기준을 정하겠습니다. 이를 구현할 때는 해시 테이블을 키로 사용하며, 각 키에 대해 최근 감지 시간을 저장하는 구조를 갖출 계획입니다. 다른 방법으로는 리스트를 만들어 시간 순서대로 필터링하는 방식인데, 이 방식은 데이터가 많을 때 검색 속도가 느려 성능이 떨어질 수 있어 해시 테이블이 더 효율적이라고 판단했습니다. 실제 시스템에서는 센서 ID 가 동적으로 변할 수 있으므로, 이벤트 발생 시 키 생성 로직을 재검토하고, 중복 감지 후 일정 시간 동안 같은 원인이 반복되지 않았는지 주기적으로 검증하는 예외 처리를 추가하겠습니다. 또한, 해시 테이블의 충돌이 발생할 경우 체인법으로 해결하며, 메모리 사용량을 고려해 최대 저장 건수를 제한하는 정책도 함께 적용할 예정입니다.",
+   "comment": "원인 키를 센서 ID+시간으로 잡아 '같은 원인의 알림을 하나로 묶고 같은 설비의 반복 알림을 줄인다'는 요구(PRJ-FAC-3D#s6)에 맞지 않는다. 해시 테이블 선택과 메모리 제한은 기술적으로 무리가 없으나 일반론에 그친다. 창 길이의 근거, 심각도 상승 처리, 묶음 종료 조건, 수치와 경험이 없어 깊이와 근거가 약하다.",
+   "consistency": null,
+   "follow_check": null
+  }
+ ],
+ "mismatch": 0
+}

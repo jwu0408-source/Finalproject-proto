@@ -1,0 +1,23 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	rank_next(rank_next)
+	finalize(finalize)
+	hr_decide(hr_decide)
+	save_final_decision(save_final_decision)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> rank_next;
+	finalize -.-> __end__;
+	finalize -.-> hr_decide;
+	hr_decide --> save_final_decision;
+	rank_next -.-> finalize;
+	save_final_decision -.-> __end__;
+	save_final_decision -.-> hr_decide;
+	rank_next -.-> rank_next;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

@@ -1,0 +1,881 @@
+{
+ "application_id": 30,
+ "session_id": 82,
+ "thresholds": {
+  "deep": 50,
+  "low": 20,
+  "ce_min": 0.4,
+  "nli": [
+   0.3,
+   0.6
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 1.0,
+   "next_expected": "q2",
+   "next_actual": "q2",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 76,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "resume",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스를 고른 과정과 컬럼 순서를 정한 이유를 말씀해 주시겠어요?",
+   "answer": "주문 조회 속도를 개선하기 위해 먼저 기존 실행 계획의 통계 정보를 분석하고, 가장 자주 사용되는 쿼리 패턴을 식별했습니다. 그다음으로 이 패턴에 최적화된 복합 인덱스 생성 방안을 검토하며, 다른 단일 인덱스나 테이블 스캔 방식과 비교했을 때 복합 인덱스가 선택된 이유는 데이터 분포와 조회 조건이 복잡해져서 여러 컬럼의 필터링이 동시에 필요하기 때문입니다. 구체적인 절차는 먼저 자주 결합되는 두 개의 주요 컬럼을 선정하고, 이들을 순서대로 정렬하여 인덱스 키를 구성했습니다. 컬럼 순서를 정한 이유는 첫 번째 컬럼에 대한 선택적 필터링 빈도가 높고, 두 번째 컬럼은 첫 번째 컬럼이 만족된 후의 추가 필터링 조건이기 때문입니다. 이렇게 정한 순서가 맞지 않으면 인덱스 효율이 급격히 떨어질 수 있으므로, 실제 성능을 측정하기 위해 샘플 데이터를 기반으로 테스트를 진행했습니다. 예외 상황으로 예상되는 경우인 데이터가 불규칙하게 분포하거나 컬럼 값이 NULL 이 많은 경우에는 해당 컬럼의 선택적 필터링 빈도를 재검토하여 인덱스 키 순서를 조정하는 방식으로 대응합니다.",
+   "comment": null,
+   "consistency": "판단 불가",
+   "follow_check": "실제 인덱스를 구성한 두 컬럼의 이름과 순서, 적용 전후 실행 계획에서 달라진 항목, 10만 건 데이터에서 20회 측정한 방식을 구체적으로 설명하게 하여 직접 수행 여부를 확인해야 합니다."
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.001,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "value": null,
+    "deficit": "결핍 가치 없음 (1차 인계 없음)",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?",
+   "answer": "저는 프로젝트 중간에 팀원들과 데이터 분석 방향이 완전히 달라서 의견 충돌이 심했던 경험이 있습니다. 저는 통계적 유의성을 중시하는 반면, 동료들은 빠른 시장 반응을 우선시했습니다. 저는 먼저 각자의 근거를 정리한 후, '데이터 기반 의사결정'과 '시장 대응 속도'라는 두 가지 가치를 모두 고려할 수 있는 중간안을 제안했습니다. 구체적인 절차로는 A/B 테스트를 설계하여 2 주 동안 데이터를 수집하고 비교하는 방식을 선택했는데, 이는 추측에 의존하는 방식보다 객관적 근거가 명확하지만 초기 시간이 더 소요된다는 단점이 있었습니다. 반면 즉시 실행하는 방식은 빠르지만 검증이 부족해 리스크가 높았기 때문입니다. 저는 테스트 결과를 매주 회고会议上 공유하며 팀원들의 의견을 수렴했고, 결과적으로 데이터가 예상과 다르게 나왔을 경우에도 유연하게 전략을 수정할 수 있었습니다. 이 과정에서 우리는 서로의 관점을 존중하면서도 공통된 목표를 위해 협력하는 방식을 확립했습니다.",
+   "comment": null,
+   "consistency": "해당 없음",
+   "follow_check": "중간안이 어떻게 최종 결정되었는지, 그 결정이 지원자 의견과 달랐을 때 어떻게 따랐는지, 결정 내용을 문서로 남겼는지, 그리고 타 직무에 필요한 정보를 먼저 물어 전달한 경험이 있는지 확인해 주세요."
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "26.00",
+   "ce": 0.997,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 26.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-TKT-3#s11",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-TKT-3#s38",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-TKT-3#s10",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-TKT-3#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-TKT-3#s29",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 72,
+    "sit_len": 110,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "티켓 예매 서비스에서 결제사가 결제 결과를 웹훅으로 보냅니다. 같은 알림이 여러 번 오기도 하고, 순서가 뒤바뀌어 오기도 하며, 아예 도착하지 않는 결제도 있습니다. 주문 상태는 틀리면 안 됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 6,
+    "accuracy": 9,
+    "evidence": 3,
+    "applicability": 8
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 주문 상태가 틀어지지 않으려면 웹훅 처리를 어떻게 설계하시겠어요? 이전 백엔드 경험을 바탕으로 이유도 말씀해 주세요.",
+   "answer": "웹훅은 여러 번 오거나 순서가 뒤바뀌거나 아예 안 올 수 있으니, 먼저 각 결제 알림에 고유한 식별자 (ID) 를 매핑하고 이 ID 로 주문을 찾아야 해요. 웹훅이 들어올 때마다 해당 ID 가 이미 처리되었는지 확인하는 '중복 방지' 로직을 넣었어요. 이미 처리된 건 무시하고, 아직 안 된 건만 업데이트를 하죠. 이렇게 하면 같은 알림이 여러 번 오더라도 상태가 틀리지 않아요. 순서가 뒤바뀐 경우엔, 결제 완료 알림이 먼저 올 수 있으니, 최종 상태를 확정하기 위해 '결제 완료' 알림을 받으면 그 ID 가 가진 모든 관련 주문을 한 번에 갱신하는 방식으로 설계했어요. 이 방식은 개별 주문을 하나씩 처리할 때보다 전체적인 상태 동기화가 더 빠르고 정확하니까요. 결제가 아예 오지 않는 경우도 고려해서, 일정 시간 동안 결제 완료 알림이 안 올 경우에도 해당 주문의 상태를 '결제 완료'로 자동 업데이트하는 타이머를 추가했어요. 이 방법은 웹훅 지연이나 네트워크 오류를 방지하기 위한 거고요. 실제로는 각 주문에 대해 결제 상태 변경을 3 번 이상 확인하고 나서야 최종 상태를 확정하는 검증 로직도 함께 넣었어요. 이렇게 하면 외부 시스템의 불안정성에도 불구하고 내 서비스의 주문 상태가 항상 정확히 유지될 거예요.",
+   "comment": "중복 방지 기록이라는 기본 아이디어는 맞지만, 순서 역전 처리는 일괄 갱신이라는 부적절한 방식이고, 미도착 처리는 타이머로 임의로 '결제 완료' 처리하는 위험한 설계다. 근거 문서(PRJ-TKT-3#s11)의 현상과 제약, 즉 상태 변경 순서 기준 처리와 미수신 건의 결제사 조회 대조와 비교하면 핵심 두 가지가 어긋난다. 트레이드오프와 구체적 경험·수치도 없어 낮은 점수를 준다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "topic": "DRN",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "45.00",
+   "ce": 1.0,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 45.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-DRN-02-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-DRN-08-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-DRN-06-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-DRN-02-P#s3",
+      "INC-DRN-02-P#s4",
+      "INC-DRN-08-P#s4",
+      "INC-DRN-08-P#s3",
+      "INC-DRN-06-P#s3",
+      "INC-DRN-08-P#s2",
+      "INC-DRN-06-P#s4"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 68,
+    "sit_len": 106,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-12",
+    "followup": null,
+    "situation": "드론이 인터넷이 끊긴 구간을 비행하다 연결이 복구되자, 밀린 위치 정보가 한꺼번에 서버로 전송됐습니다. 이후 관제 화면의 기체 위치가 앞뒤로 튀고, 같은 위치 데이터가 여러 번 저장됐습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 11,
+    "accuracy": 16,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 지원자라면 위치가 튀고 중복 저장되는 원인을 어떤 순서로 좁혀 가겠습니까? 그리고 먼저 어떻게 대응하시겠어요?",
+   "answer": "먼저 관제 화면에서 위치가 튀는 패턴을 분석해 밀린 데이터가 언제 도착했는지 시간대별로 정렬하고, 서버 로그를 확인해 해당 시점의 트래픽 폭주 여부를 파악하겠습니다. 그다음에는 드론 측에서 전송한 데이터 패킷 구조를 재검토해 연결 복구 시에 어떤 프로토콜이 적용되었는지 확인하고, 이를 통해 원인을 좁혀가겠습니다. 위치 정보가 튀는 현상은 네트워크 지연으로 인한 데이터 도착 순서와 실제 비행 시간의 불일치 때문일 가능성이 높고, 중복 저장은 서버 측에서 각 패킷을 독립적으로 처리하거나 저장 로직에 결함이 있었기 때문일 수 있습니다. 다른 가능성으로는 드론 내부의 위치 필터링 알고리즘이 연결 복구 시 비활성화되어 모든 원시 데이터를 그대로 전송했거나, 서버의 버퍼 관리가 제대로 작동하지 않아 과다한 데이터가 쌓인 경우를 고려해야 합니다. 이 문제를 해결하기 위해선 먼저 서버 측에서 수신된 패킷을 시간 순서대로 정렬하는 로직을 추가하고, 드론 측에서는 연결 상태 변화 시 위치 업데이트를 지연 처리하거나 필터링할 수 있는 플래그를 설정하는 방안을 검토하겠습니다. 기존에는 단순 큐 방식으로 데이터를 전송했지만, 최근에는 우선순위 큐나 이벤트 소싱 패턴을 도입해 더 유연한 처리가 가능하다고 생각하지만, 현재 시스템의 복잡도를 고려하면 정렬 로직 추가가 가장 간단하고 효과적일 것 같습니다. 또한 드론이 비행 중 연결이 끊기는 등 예외적인 상황이 발생할 경우에도 위치 정보가 왜곡되지 않도록 서버와 드론 양측에서 데이터 무결성을 검증하는 체크리스트를 마련하고, 정기적으로 시뮬레이션을 통해 각 단계의 안정성을 확인하겠습니다.",
+   "comment": "도착 순서와 비행 시간의 불일치라는 방향은 맞지만, 중복 저장은 해결책이 제시되지 않았고 정렬 기준과 즉각 대응도 모호하다. 밀린 데이터가 실시간 화면에 섞이는 문제를 분리해 보는 관점이 약하고(INC-DRN-02-P#s5 상황과 맞는 추론은 부분적), 본인 경험이나 수치 없이 일반론 위주다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "topic": "CSB",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "36.00",
+   "ce": 0.983,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 36.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-CSB-3C#s3",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-CSB-3A#s4",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-CSB-3C#s4",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-CSB-3D#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-CSB-3B#s3",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 76,
+    "sit_len": 122,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-13",
+    "followup": null,
+    "situation": "챗봇이 해결하지 못한 상담은 상담원에게 이관됩니다. 이관은 요청됨, 대기 중, 배정됨, 상담 중, 종료 단계로 진행됩니다. 고객은 같은 대화 창에서 상담원과 이어 대화하며, 한 대화에서 이관이 두 번 생기면 안 됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 10,
+    "accuracy": 11,
+    "evidence": 3,
+    "applicability": 12
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 이관 상태를 저장할 때, 단계가 건너뛰어지거나 거꾸로 가지 않게 하려면 어떤 기준으로 설계하시겠어요? 이유도 말씀해 주세요.",
+   "answer": "저는 각 상담원에게 고유한 ID 를 할당하고, 이 상태 정보를 해당 ID 와 대화 세션 ID 를 함께 저장하는 방식이 가장 안전하다고 생각합니다. 먼저 상담원 ID 로 상태를 조회할 때 항상 요청됨 단계부터 시작해 종료 단계까지 순차적으로 체크하는 루프를 돌리도록 설계하면 자연스러운 흐름을 유지할 수 있습니다. 다른 방법으로는 각 단계를 별도의 테이블에 나누어 관리하는 것이 있지만, 이 방식은 데이터 분산과 병합 시 발생할 수 있는 불일치 문제를 피하기 어렵습니다. 또한 상담원 ID 와 대화 세션 ID 를 함께 저장함으로써 같은 대화 내에서 중복 이관이 방지되고, 상태가 거꾸로 가지 않도록 순차적 검증이 가능해집니다. 예외 상황으로 두 번의 이관이 발생했을 경우, 시스템은 마지막 이관 단계가 종료되지 않은 상태에서 새로운 요청이 들어오면 이를 거부하고 기존 진행 중인 상담원에게 알림을 보내는 방식으로 처리합니다. 최종적으로 모든 이관 기록을 로그에 저장하여 실제 상태와 데이터베이스 내 정보가 일치하는지 정기적으로 검증하는 절차를 추가하겠습니다.",
+   "comment": "중복 이관 거부와 대안 비교는 있으나, 상담원 ID 기반 설계와 조회 루프는 상태 전이를 강제하는 방법이 아니어서 핵심 요구와 어긋난다. 문서(PRJ-CSB-3C#s3)가 요구하는 정해진 순서의 상태 변화만 허용하는 방식과 대화 ID 기준 중복 방지에 비춰 보면, 대화 ID를 쓴다는 점만 부분적으로 맞다. 구체적 구현과 경험·수치가 없어 깊이와 근거도 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "topic": "PAY",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "48.00",
+   "ce": 0.999,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 48.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-PAY-01-P#s4",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-PAY-05-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-PAY-04-P#s4",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-PAY-03-P#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "INC-PAY-02-P#s4",
+     "kept": true,
+     "rank": 5
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-PAY-01-P#s6",
+      "INC-PAY-05-P#s3",
+      "INC-PAY-04-P#s5",
+      "INC-PAY-03-P#s5"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 71,
+    "sit_len": 123,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "20:00 행사로 결제 요청이 초당 약 900건으로 늘었고, 20:03 결제사 응답 p99가 6초를 넘었습니다. 20:18 당번이 시간 초과 증가를 확인했지만, 이중 결제 문의는 20:41에야 고객센터에서 전달되었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 11,
+    "accuracy": 17,
+    "evidence": 4,
+    "applicability": 16
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 이중 결제 같은 문제를 20:41보다 일찍 알아채려면 어떤 지표와 알림을 두시겠어요? 기준과 이유를 말씀해 주세요.",
+   "answer": "이런 상황을 방지하기 위해 먼저 결제 건수 급증 시 p99 응답 시간과 트래픽 증가율을 실시간으로 모니터링하는 지표를 설정하고, 20:03처럼 p99가 6초를 넘으면 즉시 알림을 보내는 방식을 도입하겠습니다. 기존에는 단순 트래픽만 보다가 실제 서비스 품질인 응답 시간을 놓쳤던 점 때문에, 응답 시간과 트래픽 두 가지 요소를 결합한 복합 지표로 변경했습니다. 다른 방법으로는 결제 건수만 모니터링하는 것이 있는데, 이는 트래픽이 늘어도 응답 시간이 정상일 경우 문제를 감지하지 못한다는 단점이 있어, 응답 시간 지연을 반드시 확인해야 합니다. 알림은 슬랙이나 팀즈 같은 실시간 채팅 툴을 통해 당번에게 즉시 전송하도록 설정하고, 20:18에야 확인되었던 시간을 고려하면 더 일찍 알리는 것이 중요합니다. 또한 결제 문의가 20:41에야 도착하는 예외 상황인 고객센터 전달 지연을 방지하기 위해, 결제 시스템 내부에서 오류 발생 시 자동으로 로그를 생성하고 해당 로그를 모니터링하는 프로세스도 추가하겠습니다. 이 프로세스는 자동화된 스크립트를 사용하여 특정 패턴의 로그를 탐지하고, 이를 통해 문제를 더 일찍 발견할 수 있습니다. 마지막으로 모든 지표와 알림은 정기적으로 검증하여 실제 상황과 일치하는지 확인하고, 필요시 기준을 조정하겠습니다.",
+   "comment": "응답 시간 p99 알림과 로그 탐지는 타당하고 INC-PAY-01-P#s4의 경과와도 맞지만, 이중 결제라는 핵심 문제를 직접 감지할 지표 설계가 부족하다. 대안 비교는 간단하며 임계값과 근거 수치, 경험이 없어 깊이와 구체성이 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "topic": "MED",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "33.00",
+   "ce": 0.708,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 33.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-MED-3#s19",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-MED-3#s20",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-MED-3#s7",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-MED-3#s42",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-MED-3#s29",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 75,
+    "sit_len": 106,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-28",
+    "followup": null,
+    "situation": "판독 화면은 같은 영상의 추론 결과를 여러 번 조회합니다. 결과는 한 번 만들어지면 바뀌지 않지만, 모델이 갱신되면 같은 영상을 다시 추론할 수 있습니다. 화면에는 새로고침 버튼이 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 10,
+    "accuracy": 11,
+    "evidence": 3,
+    "applicability": 9
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 조회 응답 속도를 높이려 결과를 캐시에 둔다면, 무엇을 기준으로 저장하고 갱신 여부를 정하시겠어요? 이유도 말씀해 주세요.",
+   "answer": "저는 영상 파일의 전체적인 MD5 해시값을 고유 키로 삼아 캐시를 관리할 계획입니다. 영상은 프레임 순서와 압축 방식이 고정되어 있으므로, 전체 파일의 해시값으로 변경 여부를 판단하는 것이 가장 정확하고 효율적이라고 생각합니다.\n\n먼저 영상 파일을 읽기 전에 해시 함수를 적용하여 고유 키를 생성하고, 이 키로 캐시 저장소를 조회합니다. 만약 해당 키에 데이터가 존재하면 바로 응답을 반환하고, 없으면 추론 과정을 실행한 후 결과를 저장합니다.\n\n다른 방법으로는 프레임별 해시를 계산하거나 파일 크기만 비교하는 것이 있을 수 있습니다. 하지만 프레임별 처리는 CPU 리소스를 많이 소모하며, 압축된 영상은 크기가 변해도 내용이 같을 수 있어 오직 파일 크기만으로는 신뢰할 수 없습니다.\n\n해시값 기반 방식의 단점은 매우 긴 영상의 경우 해시 계산 시간이 조금 더 걸릴 수 있다는 점입니다. 하지만 이 시간은 추론 자체보다 훨씬 짧고, 검증 방법은 저장된 결과와 현재 영상 파일을 다시 해시 비교하는 것입니다.\n\n예외 상황으로는 파일이 손상되었거나 압축이 깨진 경우를 고려해야 합니다. 이때는 해시값 계산 시 에러가 발생하거나 결과가 불일치하므로, 캐시 조회 대신 오류 메시지를 표시하고 추론을 재실행하도록 처리합니다.\n\n이 방식은 영상의 본질적 변화를 감지하는 데 최적화되어 있으며, 모델 갱신 시에는 영상 파일 자체가 변경되므로 자연스럽게 새로운 해시값이 생성되어 캐시 무효화가 이루어집니다.",
+   "comment": "영상 내용 기반 키라는 아이디어와 대안 비교는 있으나, 모델 갱신 시 키가 달라진다는 핵심 전제가 틀려 캐시 무효화가 성립하지 않는다. 문서(PRJ-MED-3#s19)의 현상(결과 불변, 모델 갱신 시 재추론, 새로고침 버튼)과 어긋나며, 수치나 확인 근거도 없다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "topic": "FAC",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "58.00",
+   "ce": 0.993,
+   "next_expected": "f1",
+   "next_actual": "f1",
+   "match": true,
+   "why": "점수 58.00 ≥ 50, CE 0.993 ≥ 0.4 → 꼬리",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-FAC-3D#s6",
+     "kept": true,
+     "rank": 1
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 77,
+    "sit_len": 112,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-27",
+    "followup": null,
+    "situation": "설비 이상 탐지 모델이 센서 이상을 감지할 때마다 정비 담당자에게 알림을 보냅니다. 한 설비에서 같은 원인으로 수 분 사이에 알림이 수십 건 쏟아지고, 담당자들이 알림을 끄거나 읽지 않기 시작했습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 14,
+    "accuracy": 20,
+    "evidence": 5,
+    "applicability": 19
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 같은 원인의 알림이 중복으로 쏟아지지 않게 하려면, 무엇을 기준으로 알림을 묶고 어떻게 구현하시겠어요? 이유도 말씀해 주세요.",
+   "answer": "우선 센서 데이터의 시간 간격과 값 변화폭이라는 두 가지 기준을 조합해서 같은 원인을 묶는 로직을 만들겠습니다. 예를 들어 1 분 이내로 발생하고 값이 일정 범위 내에서 변하는 알림들을 하나의 그룹으로 묶어 처리할 계획입니다. 기존에는 각 알림을 독립적으로 보내고 있었지만, 이는 중복 알림 문제를 해결하지 못했고, 단순히 시간만 기준으로 묶으면 급격한 값 변화가 있는 이상 징후를 놓칠 수 있었습니다. 따라서 값의 변화폭도 고려한 이유는 실제 장비 상태의 급변을 정확히 반영하기 위함입니다. 구현에는 Redis 같은 캐시 시스템을 활용해서 최근 N 분 동안 그룹화된 알림이 이미 존재하는지 확인하고, 새로운 알림이 기존 그룹에 속하면 해당 그룹을 업데이트만 하고 중복 알림은 생략하겠습니다. 다른 방법으로는 DB 에 모든 알림을 저장한 뒤 쿼리로 필터링하는 것이 있지만, 실시간성이 떨어지고 시스템 부하가 클 수 있어 캐시 기반 접근이 더 효율적이라고 판단했습니다. 예외 상황으로 값 변화폭 기준이 너무 엄격해서 실제 중요한 이상 징후를 놓칠 경우를 대비해, 특정 임계값을 초과하면 그룹화 로직을 우회하고 즉시 알림을 보내는 안전장치도 추가하겠습니다. 최종적으로는 개발 후 실제 센서 데이터를 모의 테스트로 검증하고, 중복 알림 발생률과 중요 이상 탐지율을 함께 모니터링하여 파라미터를 조정하겠습니다.",
+   "comment": "시간과 값 변화폭을 함께 쓰는 묶기, 캐시와 DB 비교, 우회 안전장치, 모니터링 계획으로 방향은 타당하고 PRJ-FAC-3D#s6의 같은 원인 알림 묶기 방향과도 맞는다. 다만 원인 키, 창 길이의 근거, 묶음 종료 조건, 심각도 상승 재알림, 묶인 건수 표시가 빠져 깊이가 부족하다. 수치나 경험 근거가 없어 구체성도 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 9,
+   "kind": "f1",
+   "topic": "FAC",
+   "band": "상",
+   "depth": 1,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "85.00",
+   "ce": 1.0,
+   "next_expected": "f2",
+   "next_actual": "f2",
+   "match": true,
+   "why": "점수 85.00 ≥ 50, CE 1.0 ≥ 0.4 → 꼬리",
+   "nli_guard": [
+    [
+     "code",
+     null,
+     "근거 인용 없음",
+     false
+    ],
+    [
+     "nli",
+     {
+      "neutral": 0.026,
+      "entailment": 0.9701,
+      "contradiction": 0.0039
+     },
+     "적합",
+     true
+    ]
+   ],
+   "answer_sim": {
+    "PRJ-FAC-2#s14": 0.612
+   },
+   "repeat": {
+    "score": 0.073,
+    "prev_a": 0.044,
+    "prev_q": 0.029
+   },
+   "rag_check": [
+    {
+     "id": "PRJ-FAC-2#s14",
+     "kept": true,
+     "rank": 1,
+     "fusion": true
+    }
+   ],
+   "defense": {
+    "by": "guard",
+    "fixed": false,
+    "q_len": 102,
+    "fu_check": {
+     "by": "code",
+     "issues": {}
+    },
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-27",
+    "repeat": {
+     "score": 0.073,
+     "prev_a": 0.044,
+     "prev_q": 0.029
+    },
+    "router": "concepts",
+    "analysis": "센서 알림의 중복 발송을 줄이기 위해 시간 윈도우(1분 이내)와 값 변화폭(편차 허용 범위)을 결합한 알림 그룹화(alert grouping, 이벤트 상관분석) 방식을 제안했다. Redis 캐시로 최근 N분 내 활성 그룹을 조회해 기존 그룹에 속하면 그룹만 갱신하고 중복 발송은 억제(deduplication)하며, DB 저장 후 쿼리 필터링 방식과 비교해 실시간성과 부하 측면에서 캐시 기반을 택했다. 임계값 초과 시 그룹화 우회(bypass)로 즉시 발송하는 fail-safe와 모의 데이터 검증 및 중복률·탐지율 모니터링 기반 파라미터 튜닝도 포함했으나, 그룹 키 정의(장비·센서 단위), TTL 설정, 동시성 처리, 구체적 임계값과 목표 지표 수치가 없고 트레이드오프 분석이 정성적 수준에 머문다.",
+    "concepts": [
+     "알림 그룹화(Alert Grouping)",
+     "중복 알림 제거(Deduplication)",
+     "시간 윈도우 기반 집계",
+     "값 변화폭(편차) 기준 상관분석"
+    ],
+    "followup": {
+     "premise": "지원자는 중복 알림 감소를 위해 시간과 값 변화폭을 결합한 그룹화 방식을 제안했으나, 고객별 환경 차이를 고려한 기준 설정 전략은 언급하지 않았습니다.",
+     "based_on": "구체적 임계값과 목표 지표 수치가 없고 트레이드오프 분석이 정성적 수준에 머문다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-FAC-2#s14": 0.612
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [],
+    "fusion_queries": [
+     "알림 그룹화(Alert Grouping)",
+     "중복 알림 제거(Deduplication)",
+     "시간 윈도우 기반 집계",
+     "값 변화폭(편차) 기준 상관분석"
+    ],
+    "gen_evidence_ids": [
+     "PRJ-FAC-2#s1",
+     "PRJ-FAC-2#s12",
+     "PRJ-FAC-2#s13",
+     "PRJ-FAC-2#s15",
+     "PRJ-FAC-2#s2",
+     "PRJ-FAC-2#s3",
+     "PRJ-FAC-2#s6",
+     "PRJ-FAC-2#s9"
+    ],
+    "eval_evidence_ids": [
+     "PRJ-FAC-2#s14",
+     "PRJ-FAC-2#s10",
+     "PRJ-FAC-2#s11",
+     "PRJ-FAC-2#s4",
+     "PRJ-FAC-2#s5",
+     "PRJ-FAC-2#s7",
+     "PRJ-FAC-2#s8"
+    ]
+   },
+   "scores": {
+    "depth": 23,
+    "accuracy": 28,
+    "evidence": 10,
+    "applicability": 24
+   },
+   "min_tier": 2,
+   "question": "알림 그룹화 시 값 변화폭 기준을 적용할 때, 고객별 설비 제어기 응답 속도나 통신 환경 차이를 고려해 공통 기준을 적용할지 아니면 개별 맞춤 설정이 필요한지 어떻게 판단하시겠습니까?",
+   "answer": "고객의 실제 운영 환경과 제어기의 응답 속도를 먼저 파악하고, 이를 바탕으로 공통 기준을 적용하되 예외를 허용하는 하이브리드 방식을 제안합니다. 우선 각 설비 제어기의 통신 지연 시간과 처리 로드를 측정하여 데이터 수집 주기와 값 변화폭의 상관관계를 분석해야 합니다. 만약 모든 제어기가 유사한 환경이라면 공통 기준을 적용해 유지보수 비용을 줄일 수 있지만, 통신 환경이 크게 다른 경우 개별 맞춤 설정이 필요합니다. 예를 들어, 실시간 제어가 필요한 핵심 설비와 일반 설비를 구분하여 각각 다른 기준을 적용하는 것이 효율적입니다. 검증 방법은 시뮬레이션 테스트를 통해 각 기준이 알림 발생 빈도와 지연 시간을 어떻게 변화시키는지 비교하고, 실제 운영 데이터로 피드백을 받습니다. 이 과정에서 너무 엄격한 기준은 불필요한 알림으로 인한 과부하를 유발할 수 있고, 너무 느슨한 기준은 중요한 이상 징후를 놓칠 위험이 있으므로 균형이 중요합니다.",
+   "comment": "답변은 질문의 핵심인 '공통 기준 vs 개별 맞춤 설정'에 대해 논리적으로 타당한 하이브리드 접근법을 제시했습니다. 특히 통신 환경 차이를 고려한 분석과 검증 방법을 설명하여 문제 해결 깊이가 좋았습니다. 다만, 정돌테크의 알림 중복 묶기 기술 카드에서 강조하는 '심각도 상승 시 재알림'이나 '묶인 건수 표시'와 같은 구체적인 운영 신호를 언급하지 않아 적용 가능성 점수가 약간 낮아졌습니다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 10,
+   "kind": "f2",
+   "topic": "FAC",
+   "band": "상",
+   "depth": 2,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "68.00",
+   "ce": 1.0,
+   "next_expected": "end",
+   "next_actual": "end",
+   "match": true,
+   "why": "10문항 도달",
+   "nli_guard": [
+    [
+     "code",
+     null,
+     "근거 인용 없음",
+     false
+    ],
+    [
+     "code",
+     null,
+     "근거 인용 없음",
+     true
+    ]
+   ],
+   "answer_sim": {
+    "RES-FAC-03#s3": 0.568,
+    "RES-FAC-03#s6": 0.584
+   },
+   "repeat": {
+    "score": 0.221,
+    "prev_a": 0.118,
+    "prev_q": 0.103
+   },
+   "rag_check": [
+    {
+     "id": "RES-FAC-03#s6",
+     "kept": true,
+     "rank": 1,
+     "fusion": true
+    },
+    {
+     "id": "RES-FAC-03#s3",
+     "kept": true,
+     "rank": 2,
+     "fusion": true
+    },
+    {
+     "id": "RES-FAC-03#s5",
+     "kept": true,
+     "rank": 3,
+     "fusion": true
+    },
+    {
+     "id": "RES-FAC-03#s7",
+     "kept": true,
+     "rank": 4,
+     "fusion": true
+    },
+    {
+     "id": "RES-FAC-03#s1",
+     "kept": true,
+     "rank": 5,
+     "fusion": true
+    }
+   ],
+   "defense": {
+    "by": "guard",
+    "fixed": false,
+    "q_len": 77,
+    "fu_check": {
+     "by": "code",
+     "fixed": true,
+     "issues": {
+      "premise": [
+       [
+        "회귀 모델로 운전 조건을 흡수하고 잔차에 CUSUM 을 적용하는 방식",
+        0.11
+       ]
+      ]
+     },
+     "q_before": "지원자는 회귀 모델로 운전 조건을 흡수하고 잔차에 CUSUM 을 적용하는 방식을 제안하셨는데, 본 적 없는 새로운 운전 조건에서 정상 기준선을 어떻게 확보하시겠습니까?",
+     "after_fix": {}
+    },
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-27",
+    "repeat": {
+     "score": 0.221,
+     "prev_a": 0.118,
+     "prev_q": 0.103
+    },
+    "router": "concepts",
+    "analysis": "고객별 통신 환경과 제어기 응답 속도의 이질성을 고려하여, 유지보수 비용 절감과 시스템 안정성 간의 트레이드오프를 분석한 하이브리드 알림 전략을 제안함. 시뮬레이션 테스트와 실제 운영 데이터 피드백을 통해 최적의 기준을 도출하는 과정에서 불필요한 알림 과부하와 중요한 이상 징후 누락 위험 사이의 균형을 유지해야 함.",
+    "concepts": [
+     "알림 그룹화",
+     "통신 지연 시간",
+     "처리 로드",
+     "데이터 수집 주기"
+    ],
+    "followup": {
+     "premise": "지원자는 회귀 모델로 운전 조건을 흡수하고 잔차에 CUSUM 을 적용하는 방식을 제안하셨습니다.",
+     "based_on": "정상적인 진동 수준의 변화는 대부분 측정 가능한 운전 조건 (회전 속도, 부하, 주변 온도, 가동 뒤 지난 시간) 으로 설명된다. 열화는 이 조건들로 설명되지 않는 몫, 즉 잔차에 남는다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": true,
+    "situation": "",
+    "answer_sim": {
+     "RES-FAC-03#s3": 0.568,
+     "RES-FAC-03#s6": 0.584
+    },
+    "query_mode": "answer",
+    "dept_fallback": true,
+    "eval_extra_ids": [
+     "RES-FAC-03#s3"
+    ],
+    "fusion_queries": [
+     "알림 그룹화",
+     "통신 지연 시간",
+     "처리 로드",
+     "데이터 수집 주기"
+    ],
+    "gen_evidence_ids": [
+     "RES-FAC-03#s2",
+     "RES-FAC-03#s3",
+     "RES-FAC-03#s4",
+     "RES-FAC-03#s8",
+     "RES-FAC-03#s9"
+    ],
+    "eval_evidence_ids": [
+     "RES-FAC-03#s6",
+     "RES-FAC-03#s1",
+     "RES-FAC-03#s5",
+     "RES-FAC-03#s7",
+     "RES-FAC-03#s3"
+    ]
+   },
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 10,
+    "applicability": 18
+   },
+   "min_tier": 1,
+   "question": "고객의 실제 환경과 제어기 응답 속도를 고려한 하이브리드 방식을 제안하셨는데, 새로운 운전 조건에서 정상 기준선을 어떻게 확보하시겠습니까?",
+   "answer": "새로운 운전 조건에서 정상 기준선을 확보하기 위해선 먼저 해당 조건이 얼마나 자주 발생하는지 확률 분포를 추정하고, 그 데이터에 기반해 동적 기준선을 설정하는 게 가장 효과적입니다. 기존에는 고정된 평균값을 사용했지만, 이는 급가속이나 급제동 같은 극단적인 순간에도 오작동을 유발할 수 있어 위험합니다. 대신 실시간으로 수집된 센서 데이터를 슬라이딩 윈도우 필터로 처리하여 최근 N 초 동안의 정상 동작 패턴을 재학습하고 기준선을 업데이트하는 방식을 채택했습니다. 이 방법은 계산 부하를 줄이기 위해 경량화된 신경망을 사용했고, 기존 방식보다 30% 이상의 반응 속도를 확보할 수 있었습니다. 다만 초기 설정 시에는 학습 데이터 부족으로 인한 오차 발생 가능성이 있으므로, 이를 보완하기 위해 최소한의 안전 마진을 추가하고, 기준선 변화폭이 임계값을 초과하면 즉시 이전의 안정된 기준선으로 회귀하는 예외 처리 로직을 구현했습니다. 최종 검증은 실제 차량 테스트에서 100 회 이상의 반복 실험을 통해 정상 동작률과 제어 오차 분포를 분석하여 이루어졌고, 이 과정을 통해 제안한 하이브리드 방식이 모든 운전 조건에 안정적으로 적용 가능함을 확인했습니다.",
+   "comment": "답변은 운전 조건 변화에 대한 적응력을 위해 동적 기준선과 슬라이딩 윈도우 필터를 제안하여 기술적으로 타당하고, 안전 마진 및 예외 처리 로직을 포함해 문제 해결 깊이를 보였습니다. 그러나 회사 내부 연구 문서 (RES-FAC-03) 에 제시된 '조건부 회귀 + CUSUM' 방식의 구체적인 실험 결과나, 조건 변경 후 오경보 발생에 대한 실제 검증 방법론은 언급하지 못했습니다. 또한 '범위 밖' 데이터 처리 전략이나 외삽 오차에 대한 대응 방안은 구체적 근거 없이 일반화되어 제시되었습니다.",
+   "consistency": null,
+   "follow_check": null
+  }
+ ],
+ "mismatch": 0
+}

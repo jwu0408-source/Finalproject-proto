@@ -1,0 +1,147 @@
+{
+ "i": 6,
+ "application_id": 123,
+ "assigned": {
+  "1": [
+   "m1-topo",
+   1
+  ],
+  "2": [
+   "m2-thresh",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1-topo",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 84,
+   "total": 100,
+   "cnt": {
+    "AC": 84,
+    "WA": 16,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2-thresh",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 22,
+   "total": 100,
+   "cnt": {
+    "AC": 22,
+    "WA": 78,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 93.6,
+ "q3": {
+  "problem_id": "llm-123",
+  "origin": "ai_live",
+  "grade": "L3",
+  "reason": "약점 인접 유형 (이진 탐색)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 1,
+ "verify": [
+  {
+   "status": "done",
+   "detail": "1회차 통과"
+  }
+ ],
+ "critic_runs": 0,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [],
+ "level": "L3",
+ "q3_type": "bsearch",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 53.0 → 골드 4",
+   "at": 1794499967.07251
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794499986.5103323
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 생략 (틀린 문제 없음 → 생략)",
+   "at": 1794499989.2837858
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794500053.112963
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "1회차 통과",
+   "at": 1794500060.4901235
+  }
+ ],
+ "agent": {
+  "tool_calls": 4,
+  "llm_calls": 4,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "errors": [],
+  "decisions": [
+   {
+    "tool": "review_code",
+    "failed": false
+   },
+   {
+    "tool": "search_units",
+    "query": "위상 정렬 DFS BFS 경계값 예외 입력",
+    "top": [
+     "JDC-BE-06",
+     "JDC-BE-21",
+     "JDC-BE-03"
+    ],
+    "critic_required": false
+   },
+   {
+    "tool": "write_problem",
+    "docs": [
+     "JDC-BE-06",
+     "JDC-BE-21"
+    ],
+    "attempt": 1
+   },
+   {
+    "tool": "verify_problem",
+    "verified": true,
+    "assigned": "llm-123"
+   }
+  ],
+  "rule_steps": [],
+  "tokens_in": 13717,
+  "tokens_out": 213,
+  "llm_seconds": 5.1,
+  "elapsed_s": 93.6
+ }
+}

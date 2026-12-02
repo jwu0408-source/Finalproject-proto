@@ -1,0 +1,86 @@
+erDiagram
+  applicant_notice {
+    bigint notice_id PK
+    bigint application_id FK
+    more other_columns_4
+  }
+  coding_invite {
+    bigint invite_id PK
+    bigint application_id FK
+    more other_columns_6
+  }
+  device_check {
+    bigint invite_id PK
+    smallint try_no PK
+    more other_columns_4
+  }
+  exam_heartbeat {
+    bigint application_id PK
+    more other_columns_2
+  }
+  final_decisions {
+    bigint decision_id PK
+    bigint application_id FK
+    bigint interview_session_id FK
+    bigint coding_session_id FK
+    bigint report_id FK
+    more other_columns_7
+  }
+  mail_log {
+    bigint mail_id PK
+    bigint application_id FK
+    more other_columns_7
+  }
+  screening_decisions {
+    bigint decision_id PK
+    bigint application_id FK
+    bigint evaluation_id FK
+    more other_columns_4
+  }
+  status_transitions {
+    text from_status PK
+    text to_status PK
+    more other_columns_1
+  }
+  applications {
+    bigint application_id PK
+    bigint candidate_id FK
+    text posting_code FK
+    more other_columns_4
+  }
+  coding_session {
+    bigint session_id PK
+    bigint application_id FK
+    more other_columns_6
+  }
+  final_report {
+    bigint report_id PK
+    bigint application_id FK
+    bigint interview_session_id FK
+    text corpus_version FK
+    more other_columns_14
+  }
+  interview_session {
+    bigint session_id PK
+    bigint application_id FK
+    text corpus_version FK
+    more other_columns_12
+  }
+  screening_evaluations {
+    bigint evaluation_id PK
+    bigint application_id FK
+    text rubric_id FK
+    integer rubric_version FK
+    more other_columns_11
+  }
+  applications ||--o{ applicant_notice : "application_id"
+  applications ||--o{ coding_invite : "application_id"
+  coding_invite ||--o{ device_check : "invite_id"
+  applications ||--o{ exam_heartbeat : "application_id"
+  applications ||--o{ final_decisions : "application_id"
+  coding_session ||--o{ final_decisions : "coding_session_id"
+  interview_session ||--o{ final_decisions : "interview_session_id"
+  final_report ||--o{ final_decisions : "report_id"
+  applications ||--o{ mail_log : "application_id"
+  applications ||--o{ screening_decisions : "application_id"
+  screening_evaluations ||--o{ screening_decisions : "evaluation_id"

@@ -1,0 +1,562 @@
+{
+ "session": {
+  "start_band": "하",
+  "band_source": "coding_result",
+  "topic_order": [
+   "MED",
+   "PAY",
+   "CSB",
+   "TKT",
+   "DRN",
+   "FAC"
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "잘못된 날짜와 빈 금액을 자동으로 채우지 않고 확인 목록에 남기기로 하셨는데, 그렇게 정한 이유와 고민하신 다른 방법이 있었는지 들려주세요.",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"잘못된 날짜와 빈 금액을 자동으로 채우지 않고 확인 목록에 남기기로 하셨는데, 그렇게 정한 이유와 고민하신 다른 방법이 있었는지 들려주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "잘못된 날짜와 비어 있는 금액은 자동으로 채우지 않고 확인 목록에 남겼습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "직접 만든 기능이나 도구를 다른 사람이 쓰기 시작한 뒤, 오류나 사용 현황을 확인하다 문제를 발견한 경험이 있나요? 그때 무엇을 했는지 말씀해 주세요.",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"직접 만든 기능이나 도구를 다른 사람이 쓰기 시작한 뒤, 오류나 사용 현황을 확인하다 문제를 발견한 경험이 있나요? 그때 무엇을 했는지 말씀해 주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "OWN",
+    "followup": null,
+    "ref_value": "OWN",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 두 전처리가 같은지 확인하려면, 어떤 입력 영상 사례들을 골라 테스트하시겠어요? 고른 기준도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"전처리 파이프라인의 불일치를 검증하기 위해, 경계선 근처에 있는 이미지나 노이즈가 심한 이미지와 같이 전처리 과정에서 가장 민감하게 반응하는 극단적인 입력 사례를 선정하여 테스트하겠습니다.\\n\\n이러한 기준은 전처리의 각 단계 (예: 노이즈 제거 강도, 색상 변환) 에서 미세한 차이가 최종 결과물에 얼마나 큰 영향을 미치는지 명확히 드러내기 위함입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "의료 영상 분류 서비스에서 AI연구팀은 학습 때 쓴 전처리로 모델을 만들었고, 백엔드는 서비스에서 영상을 같은 방식으로 전처리해 추론합니다. 두 전처리가 조금만 달라도 결과가 어긋날 수 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "weakness_summary",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 32.0,
+   "ce": 0.964,
+   "scores": {
+    "depth": 6,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 3,
+   "question": "학습 때와 서비스에서 같은 영상을 각각 전처리했는데 모델 출력이 다릅니다. 가장 먼저 무엇을 비교해 보시겠어요?",
+   "answer": "{\"role\": \"candidate\", \"question\": \"학습 때와 서비스에서 같은 영상을 각각 전처리했는데 모델 출력이 다릅니다. 가장 먼저 무엇을 비교해 보시겠어요?\", \"answer\": \"두 전처리 과정의 코드 로직과 입력 데이터 형식을 직접 비교하여, 학습 시기와 추론 시기에 어떤 단계에서 차이가 발생했는지 확인하겠습니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "의료 영상 분류 서비스에서 AI연구팀은 학습 때 쓴 전처리로 모델을 만들었고, 백엔드는 서비스에서 영상을 같은 방식으로 전처리해 추론합니다. 두 전처리가 조금만 달라도 결과가 어긋날 수 있습니다.",
+    "retry_reason": "low"
+   },
+   "total": 43.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 8,
+    "accuracy": 17,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 금액 합산 과정의 어떤 부분을 원인 후보로 의심하고, 어떤 순서로 데이터를 확인해 원인을 좁혀 가시겠어요?",
+   "answer": "{\n  \"answer\": \"합산 과정에서 데이터 소스 (취합된 매출 자료) 의 누락 또는 입력 오류를 가장 먼저 의심하며, 이를 위해 판매자별 지급 내역을 로컬 CSV 파일로 불러와 함수 분리하여 각 항목의 원천 데이터를 재검증할 계획입니다.\",\n  \"reasoning\": \"지원자의 경험 부족과 모호한 답변 경향을 보완하기 위해 구체적인 데이터 소스 (CSV) 와 기술적 접근법 (함수 분리, 재검증) 을 명시적으로 제시했습니다. 숫자 생성을 금지하고 질문의 핵심인 '원인 후보'와 '확인 순서'에 집중하여, 실제 업무에서 적용 가능한 논리적 흐름을 1~2 문장으로 압축했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "월초 마감 검증에서 판매자 미지급금 계정 잔액과 1월 지급 금액 합계가 맞지 않았습니다. 판매자 1,058명에게서 1~14원씩 차이가 났고, 지급은 예정대로 나갔으며 판매자 문의는 없었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 30.0,
+   "ce": 0.809,
+   "scores": {
+    "depth": 6,
+    "accuracy": 11,
+    "evidence": 3,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 5,
+   "question": "판매자 1,058명 모두 1원에서 14원씩만 차이가 났다면, 이 금액 크기만 보고 어떤 점을 먼저 생각해 볼 수 있을까요?",
+   "answer": "{}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "월초 마감 검증에서 판매자 미지급금 계정 잔액과 1월 지급 금액 합계가 맞지 않았습니다. 판매자 1,058명에게서 1~14원씩 차이가 났고, 지급은 예정대로 나갔으며 판매자 문의는 없었습니다.",
+    "retry_reason": "low"
+   },
+   "total": 0.0,
+   "ce": 0.005,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 조각난 텍스트를 문장 단위로 나눌 때 어떤 입력을 예외나 경계 사례로 보고, 각각 어떻게 처리하시겠어요?",
+   "answer": "{\"question\": \"이 상황에서 조각난 텍스트를 문장 단위로 나눌 때 어떤 입력을 예외나 경계 사례로 보고, 각각 어떻게 처리하시겠어요?\", \"answer\": \"문장 끝 표시가 누락된 경우나 '다.'와 같은 불완전한 접미사가 붙어 있는 경우를 예외로 보고, 해당 조각은 즉시 최종 문장으로 간주하지 않고 임시 저장합니다. 이후 추가 입력이 들어올 때까지 기다리거나, 일정 시간 동안 더 이상 입력이 없으면 현재까지의 내용을 바탕으로 가장 유력한 해석을 도출하여 응답을 완성하는 방식으로 처리하겠습니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "챗봇은 답변을 다 만들 때까지 기다리지 않고 만들어지는 대로 조금씩 고객 화면에 보냅니다. 응답 검사기는 이 조각을 문장 단위로 나눠 확인한 뒤 통과 여부를 정합니다. 문장 끝 표시는 \"다.\", \"요.\", \"?\" 등 다양합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 30.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 7,
+    "accuracy": 10,
+    "evidence": 2,
+    "applicability": 11
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 7,
+   "question": "답변이 조금씩 도착하는데 \"요금제는 변경 후 1개월간 유지되며 위약금은 없습니다. 다만 2.5\"에서 끊겼다면, 이때 문장 검사를 언제 시작하시겠어요?",
+   "answer": "{\"role\": \"candidate\", \"question\": \"답변이 조금씩 도착하는데 \\\"요금제는 변경 후 1 개월간 유지되며 위약금은 없습니다. 다만 2.5\\\"에서 끊겼다면, 이때 문장 검사를 언제 시작하시겠어요?\", \"answer\": \"문장 끝 표시가 포함된 조각이 도착했을 때만 검사를 시작하는 것이 안전합니다.\\n검사는 조각 단위로 진행되므로, \\\"다.\\\"나 \\\"요.\\\"와 같은 명확한 종료 신호가 있는 경우에만 검증 로직을 실행해야 합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "챗봇은 답변을 다 만들 때까지 기다리지 않고 만들어지는 대로 조금씩 고객 화면에 보냅니다. 응답 검사기는 이 조각을 문장 단위로 나눠 확인한 뒤 통과 여부를 정합니다. 문장 끝 표시는 \"다.\", \"요.\", \"?\" 등 다양합니다.",
+    "retry_reason": "low"
+   },
+   "total": 35.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 6,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 찾기 위해 어떤 데이터나 로그를 어떤 순서로 확인하시겠어요? 그렇게 보는 이유도 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 얕은 지원자입니다. 일반론 위주로 모호하게, 1~2문장으로 짧게 답하고 질문의 핵심을 놓치기도 합니다.\\n지원자 배경: 매출 자료 취합, 재고 대장 관리, 월간 보고서 작성 / 기술: Python, Pandas, CSV, Excel, 기재사항 없음, 로컬 CSV 파일, 함수 분리, 입력 검증, 오류 파일\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 공연 티켓 예매 중 결제사 응답이 20분 늦어져 '확인 필요' 주문 약 2,300건이 쌓였습니다. 모두 같은 결제사 결제였고 다른 결제 수단은 정상이었습니다. 고객센터에는 \\\"돈은 빠졌는데 표가 없다\\\"는 문의가 약 900건 들어왔습니다.\\n질문: 이 상황에서 원인을 찾기 위해 어떤 데이터나 로그를 어떤 순서로 확인하시겠어요? 그렇게 보는 이유도 말씀해 주세요.\\n\\n<|im_end|>assistant\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "공연 티켓 예매 중 결제사 응답이 20분 늦어져 '확인 필요' 주문 약 2,300건이 쌓였습니다. 모두 같은 결제사 결제였고 다른 결제 수단은 정상이었습니다. 고객센터에는 \"돈은 빠졌는데 표가 없다\"는 문의가 약 900건 들어왔습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 2.0,
+   "ce": 0.983,
+   "scores": {
+    "depth": 0,
+    "accuracy": 1,
+    "evidence": 0,
+    "applicability": 1
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 9,
+   "question": "결제사 응답이 늦어 '확인 필요' 주문이 쌓였을 때, 주문 한 건에서 가장 먼저 확인할 정보 하나만 꼽는다면 무엇인가요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 얕은 지원자입니다. 일반론 위주로 모호하게, 1~2문장으로 짧게 답하고 질문의 핵심을 놓치기도 합니다.\\n지원자 배경: 매출 자료 취합, 재고 대장 관리, 월간 보고서 작성 / 기술: Python, Pandas, CSV, Excel, 기재사항 없음, 로컬 CSV 파일, 함수 분리, 입력 검증, 오류 파일\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 공연 티켓 예매 중 결제사 응답이 20분 늦어져 '확인 필요' 주문 약 2,300건이 쌓였습니다. 모두 같은 결제사 결제였고 다른 결제 수단은 정상이었습니다. 고객센터에는 \\\"돈은 빠졌는데 표가 없다\\\"는 문의가 약 900건 들어왔습니다.\\n질문: 결제사 응답이 늦어 '확인 필요' 주문이 쌓였을 때, 주문 한 건에서 가장 먼저 확인할 정보 하나만 꼽는다면 무엇인가요?\\n\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "공연 티켓 예매 중 결제사 응답이 20분 늦어져 '확인 필요' 주문 약 2,300건이 쌓였습니다. 모두 같은 결제사 결제였고 다른 결제 수단은 정상이었습니다. 고객센터에는 \"돈은 빠졌는데 표가 없다\"는 문의가 약 900건 들어왔습니다.",
+    "retry_reason": "low"
+   },
+   "total": 2.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 0,
+    "accuracy": 1,
+    "evidence": 0,
+    "applicability": 1
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 10.3,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2450,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3870,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1890,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3620,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3420,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6860,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1750,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4810,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3520,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5760,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2610,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3890,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3850,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7600,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2770,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6850,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2950,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4390,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1950,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4420,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8600,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "B07",
+ "run": 1,
+ "persona": "weak",
+ "application_id": 68,
+ "seconds": 155.6,
+ "answer_latency_s": [
+  6.5,
+  8.0,
+  9.6,
+  9.6,
+  9.5,
+  8.9,
+  11.5,
+  11.4,
+  7.8,
+  14.6
+ ],
+ "with_coding": true,
+ "offtopic_items_injected": [],
+ "coding_band_given": "하"
+}

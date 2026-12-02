@@ -1,0 +1,105 @@
+# 정돌 테크 AI 채용 면접 시스템 — 파이썬 패키지 목록 (기준일 2026-11-20, DB migration 0040)
+#
+# 어떻게 만들었나: .venv-app(Python 3.12.10)에 실제 설치된 패키지(pip list)와, 저장소 코드(interview_app·tools·db_lab·tests·studio)가
+#   import 하는 패키지를 대조했다. 아래 버전은 이 PC에 설치돼 지금 시험이 통과한 값이다. 직접 쓰는 패키지만 고정했고
+#   그 밑에 딸려 오는 패키지(starlette·huggingface_hub 등)는 pip 가 알아서 푼다. pip check 로 충돌이 없음을 확인했다.
+# 이전 목록(impl_pkg/env/requirements*.txt, requirements-stage0.txt, db_lab/requirements-db.txt)은 11-11 기준이라 빠진 것·안 쓰는 것이 섞여 있다.
+#   빠졌던 것: aiortc · av · ctranslate2 · faster-whisper · pymupdf · opencv · langchain-core · scikit-learn · playwright · python-multipart
+#   목록에는 있으나 쓰지 않는 것: anthropic · openai · ollama · python-docx — LLM 호출은 httpx 로 직접 한다(interview_app/llm/providers.py).
+#
+# 설치(새 PC):
+#   py -3.12 -m venv .venv-app
+#   .venv-app\Scripts\python.exe -m pip install -r "requirements(2026-11-20).txt"
+#   .venv-app\Scripts\python.exe -m playwright install chromium        # 화면 점검(tools/ui_check.py)·브라우저 시험에만 필요
+#
+# 이 파일 하나로 되는 것은 1번(앱 환경)이다. 음성 합성(TTS)은 파이썬 버전과 패키지 버전이 달라 따로 만드는 가상환경(2번)이 필요하다.
+
+# ════════════════════════════════════════════════ 1. 앱 환경 (.venv-app, Python 3.12)
+# --- LangGraph · 체크포인트 · 추적
+langgraph==1.2.20
+langgraph-checkpoint-postgres==3.2.0
+langchain-core==1.7.7                     # 메시지·도구 형식(에이전트판 S1·S2, affect_agent)
+langsmith==0.14.17                        # 추적. 기본은 꺼짐(LANGSMITH_TRACING=false)
+
+# --- DB: Postgres 17 + pgvector (서버는 Docker)
+psycopg[binary,pool]==3.3.8
+SQLAlchemy==2.0.55                        # db_lab 마이그레이션·적재
+alembic==1.20.1
+
+# --- 검색 · 모델 (임베딩 bge-m3, 재정렬 bge-reranker, NLI, 표정 모델)
+kiwipiepy==0.24.1                         # 한국어 형태소(BM25)
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+transformers==5.22.2
+torch==2.15.0                             # 이 PC는 CPU판(2.15.0+cpu). 모델은 전부 CPU, STT만 GPU
+scikit-learn==1.9.1
+numpy==2.5.4
+
+# --- 웹 (지원자 8765 · 관리자 8766 · 연습 8767)
+fastapi==0.162.4
+uvicorn[standard]==0.54.0
+httpx==0.28.1                             # 외부 Claude API·Ollama 호출, TTS 서버 호출
+python-multipart==0.0.33                  # PDF·음성 업로드(폼)
+pydantic==2.14.3
+PyYAML==6.0.3                             # config/settings.yaml
+python-dotenv==1.2.4                      # db_lab 이 .env 를 읽을 때
+
+# --- 정기 작업 (Celery worker·beat, Redis는 Docker)
+celery==5.7.0
+redis==6.4.0
+
+# --- 이력서 PDF 읽기
+pymupdf==2.1
+
+# --- 음성·영상 (STT · WebRTC · 표정)
+faster-whisper==1.2.1                     # 모델 openai/whisper-large-v3-turbo 를 CTranslate2로 변환해 cache/stt/ 에 둔다
+ctranslate2==4.9.0
+av==19.0.2
+aiortc==1.16.0                            # 서버가 WebRTC 로 음성·영상을 받는다
+opencv-python-headless==4.11.0.86
+nvidia-cublas-cu12==12.9.2.10             # GPU(CUDA)로 STT 를 돌릴 때만 필요. 없으면 CPU 로 내려간다
+nvidia-cudnn-cu12==9.28.1.4
+
+# --- 시험 · 개발 도구
+pytest==9.2.0
+playwright==1.65.1
+langgraph-cli[inmem]==0.4.43              # LangGraph Studio(tools/studio_up.py), 개발용
+
+# 설치돼 있으나 코드가 직접 import 하지 않아 목록에서 뺀 것: pypdf 7.0.1 · pgvector 0.5.1(파이썬 쪽 어댑터, SQL 로 직접 넣음)
+#   pymupdf4llm 2.1 · pymupdf_layout 2.1 · python-docx(설치 안 됨)
+# 선택: db_lab/tools/pdf_to_fixture.py 는 pdfplumber 가 필요하나 .venv-app 에는 설치돼 있지 않다(이력서 시험 자료를 만들 때만 쓰는 도구).
+
+# ════════════════════════════════════════════════ 2. 음성 합성(TTS) 환경 — 별도 가상환경 (.venv-tts, Python 3.10)
+# 앱 환경과 합치지 않는다(numpy 1.26·transformers 4.27 등 버전이 다름). tools/tts_server.py 가 8768 에서 127.0.0.1 만 받는다.
+#   py -3.10 -m venv .venv-tts
+#   그 안에서 아래 줄의 앞 '# '를 지우고 설치한 뒤, setuptools<81 을 맞춘다. 이 PC 에서는 MeloTTS 에 패치도 적용했는데 그 절차는 저장소 문서에 없다(TRD 비기능 11장에 필요하다고만 적음).
+#   실행: .venv-tts\Scripts\python.exe tools\tts_server.py --port 8768
+# 확인된 버전(.venv-tts 에 설치됨, 이 환경이 만들어진 11-17 기준):
+# melotts==0.1.2
+# g2pkk==0.1.2
+# python-mecab-ko==1.3.7
+# python-mecab-ko-dic==2.1.1.post2
+# soundfile==0.14.0
+# torch==2.14.1
+# torchaudio==2.11.1
+# transformers==4.27.4
+# huggingface_hub==0.36.2
+# numpy==1.26.4
+# librosa==0.9.1
+# setuptools==80.10.2
+# fastapi==0.162.5
+# uvicorn==0.54.0
+# (melotts 가 끌고 오는 gruut·jamo·cn2an·pykakasi·pypinyin·nltk·inflect·loguru·txtsplit 등은 melotts 설치 때 함께 들어온다)
+
+# ════════════════════════════════════════════════ 3. 옛 표정 환경 (.venv) — 지금 코드는 쓰지 않는다
+# .venv(Python 3.12)에는 deepface 0.0.104 · tensorflow 2.21.0 · tf_keras 2.21.0 · opencv-python-headless 4.14.0.94 가 설치돼 있으나
+# 현재 표정 분석(interview_app/affect.py)은 HuggingFace 모델 trpakov/vit-face-expression 을 앱 환경(transformers·torch)에서 돌린다.
+# 새 PC 에서는 만들 필요 없다.
+
+# ════════════════════════════════════════════════ 4. 파이썬 패키지가 아닌 것 (참고)
+# Python 3.12(앱·시험) · Python 3.10(TTS) · Node.js(.claude 훅, 이 PC v24) · Docker · Ollama · Microsoft Edge(PDF 변환, headless)
+# Docker 이미지: pgvector/pgvector:pg17(5432) · redis:7-alpine(6379)
+# Ollama 모델: qwen3.5:4b(기밀 문서·PDF 읽기·affect_agent) · bge-m3
+# Hugging Face 모델(첫 실행 때 내려받음): BAAI/bge-m3 · BAAI/bge-reranker-v2-m3 · MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7 · trpakov/vit-face-expression
+# STT 모델: openai/whisper-large-v3-turbo 를 CTranslate2(float16)로 변환한 폴더 cache/stt/whisper-large-v3-turbo-ct2/ (git 에 올리지 않음, 따로 옮긴다)
+# 외부 공개 시험용: cloudflared(tools/cloudflared/cloudflared.exe, 임시 터널)

@@ -1,0 +1,8 @@
+# 감정 분석 전용 venv (면접 끝 일괄 affect_batch). 앱 venv와 분리 — TensorFlow 충돌 방지
+#   py -3.12 -m venv .venv-affect  &&  .venv-affect\Scripts\activate
+#   pip install -r env\requirements-affect.txt
+# config affect.enabled=false 인 동안(OPEN-D2) 설치하지 않아도 됨
+deepface>=0.0.103,<0.1             # actions=['emotion']만. 나이·성별·인종 추정 금지
+tf-keras                            # deepface 감정 모델이 TF 백엔드일 때 필요
+opencv-python-headless>=4.9,<5
+psycopg[binary]>=3.2,<3.4           # 결과를 interview_affect_* 표에 바로 저장

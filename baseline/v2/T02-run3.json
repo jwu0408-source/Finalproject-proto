@@ -1,0 +1,705 @@
+{
+ "session": {
+  "start_band": "중",
+  "band_source": "coding_result",
+  "topic_order": [
+   "PAY",
+   "FAC",
+   "TKT",
+   "MED",
+   "DRN",
+   "CSB"
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "프로젝트에서 준비 작업을 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 적으셨는데, 이렇게 나눈 기준과 현장에서 조정이 필요했던 부분을 말씀해 주시겠어요?",
+   "answer": "식재료가 들어와서 나가기까지 위생과 시간 관리가 달라지는 지점을 기준으로 나눴습니다. 검수는 납품 상태와 온도를 확인하는 단계, 손질은 교차오염 위험이 큰 단계, 가열은 중심온도 확인이 필요한 단계, 배식은 보관 시간이 중요한 단계라서 각각 담당자와 확인 시각을 따로 두는 게 책임 소재를 분명히 하는 데 좋다고 봤습니다. 현장에서는 손질과 가열 사이에 대기 시간이 생겨 표대로만 하면 흐름이 끊기는 경우가 있어서, 확인 시각을 고정하지 않고 앞 단계가 끝나는 시점에 맞춰 유연하게 쓰도록 조정했습니다. 다만 인원이 적은 날에는 한 사람이 두 단계를 맡다 보니 확인이 형식적으로 흐를 때가 있었고, 이 부분은 충분히 개선하지 못한 한계로 남아 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "준비 작업을 식재료 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.986,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "조리원 등 함께 일한 분들과 일하는 방식을 두고 의견이 갈렸던 경험이 있나요? 그때 어떻게 조율했고, 결정된 내용은 어떻게 공유하고 정리했는지 말씀해 주세요.",
+   "answer": "이전 직장에서 조리원 분들과 배식 순서와 준비 시간을 두고 의견이 갈린 적이 있습니다. 저는 아이들 이동 시간을 고려해 준비를 앞당기자고 했고, 조리원 분들은 음식이 식을 수 있다고 우려하셔서, 각자 입장을 먼저 충분히 들은 뒤 일주일 정도 일부 반에만 시범 적용해 보자고 제안했습니다. 결과적으로 조리 완료 시간은 조금 당기되 배식 직전 보온 확인을 넣는 방식으로 정리했고, 내용은 간단히 메모해서 주방과 교실에 붙이고 아침 회의에서 구두로도 다시 안내했습니다. 다만 그때 시범 기간 동안 불편했던 점을 체계적으로 기록하지 못해 나중에 근거를 대기가 아쉬웠고, 이후에는 의견 조율 때 확인할 항목을 미리 정해 두려고 합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "COL",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.987,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "조리 현장에서 식재료 수량을 확인하던 경험을 바탕으로, 이 상황에서 행이 조용히 빠지지 않았는지 확인할 기준을 어떻게 세울지 말씀해 주세요.",
+   "answer": "조리 현장에서 식재료가 입고되면 주문서 수량과 실제 수령 수량을 맞춰 보고, 조리 후에는 사용량과 남은 재고를 합쳐 처음 수량과 맞는지 보곤 했습니다. 그 경험을 정산 파이프라인에 옮기면, 각 단계마다 입력 건수와 출력 건수에 제외된 건수를 더한 값이 맞는지 확인하고, 건수뿐 아니라 금액 합계도 원장과 비교하는 기준을 세우겠습니다. 정제 단계에서 일부러 걸러내는 행이 있다면 조용히 버리지 않고 별도 테이블에 사유와 함께 남겨서, 빠진 건 모두 설명 가능하게 만들겠습니다. 차이가 허용 범위를 넘으면 다음 단계로 넘어가지 않고 멈추게 하는 것이 핵심인데, 허용 범위를 어느 수준으로 둘지는 실제 데이터 특성을 보고 정해야 해서 지금은 정확히 말씀드리기 어렵습니다. 또 건수와 합계가 맞아도 같은 금액의 중복과 누락이 상쇄되는 경우는 잡지 못할 수 있어서, 거래 키 단위 대조를 주기적으로 병행해야 한다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "정산 데이터는 원장에서 웨어하우스 적재, 정제, 집계를 거쳐 대사에 쓰입니다. 정제 단계에서 일부 행이 오류 없이 사라져도 다음 단계가 그대로 실행되면 보고서 금액이 틀어질 수 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "weakness_summary",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 76.0,
+   "ce": 0.994,
+   "scores": {
+    "depth": 18,
+    "accuracy": 26,
+    "evidence": 6,
+    "applicability": 26
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "정산 화면의 숫자만 틀렸고 원장과 지급 명세는 맞았을 때, 판매자가 스스로 오류를 발견하지 못하게 설계된 UI 의 근본적인 문제점은 무엇이라고 생각하시나요?",
+   "answer": "{\"content\": \"정산 화면이 실제 원장 잔액과 지급 명세를 정확히 반영하지 못하고 있다는 사실을 파악하기 위해, 데이터팀의 월초 비교 쿼리를 통해 판매자별 차이를 분석했습니다. 원장과 지급 명세가 서로 다른 숫자를 가졌음에도 판매자가 본 금액은 지급 명세 쪽으로 일치했기 때문에, 오류의 존재를 인지하지 못했습니다. 이는 UI 가 내부 데이터와 외부 정산 결과를 명확히 구분하여 시각화하지 못하고, 사용자가 직접 확인해야 할 핵심 데이터를 숨겨버린 설계 결함 때문입니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-06",
+    "repeat": {
+     "score": 0.031,
+     "prev_a": 0.031,
+     "prev_q": 0.0
+    },
+    "router": "concepts",
+    "analysis": "정산 파이프라인 각 단계에서 입력 건수가 출력 건수와 제외 건수의 합과 일치하는지 검증하는 행 수 정합성(reconciliation) 점검 기준을 제시했고, 건수뿐 아니라 금액 합계도 원장과 대조하도록 했다. 정제 단계에서 필터링된 행은 사유 코드와 함께 별도 reject(quarantine) 테이블에 적재해 데이터 계보와 추적성을 확보하고, 허용 오차(threshold)를 초과하면 다음 단계 진행을 차단하는 fail-fast 품질 게이트를 두며, 건수·합계 일치 시 중복과 누락이 상쇄되는 한계는 거래 키 단위 주기적 대조로 보완하겠다고 했다. 다만 허용 오차 수준과 그 산정 근거가 제시되지 않았고, 대조 주기, 검증 방식 간 트레이드오프, 적용 결과 수치가 빠져 있다.",
+    "concepts": [
+     "행 수 정합성 검증(row count reconciliation)",
+     "입력·출력·제외 건수 균형 검사",
+     "금액 합계 대사(원장 대조)",
+     "reject/quarantine 테이블"
+    ],
+    "followup": {
+     "premise": "지원자는 정산 파이프라인의 데이터 계보와 추적성을 확보하기 위해 필터링된 행을 별도 테이블에 적재하겠다고 답했습니다.",
+     "based_on": "정제 단계에서 일부러 걸러내는 행이 있다면 조용히 버리지 않고 별도 테이블에 사유와 함께 남겨서, 빠진 건 모두 설명 가능하게 만들겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-PAY-02#s2": 0.603,
+     "INC-PAY-04#s9": 0.67
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-PAY-02#s2"
+    ],
+    "fusion_queries": [
+     "행 수 정합성 검증(row count reconciliation)",
+     "입력·출력·제외 건수 균형 검사",
+     "금액 합계 대사(원장 대조)",
+     "reject/quarantine 테이블"
+    ],
+    "gen_evidence_ids": [
+     "INC-PAY-04#s1",
+     "INC-PAY-04#s11",
+     "INC-PAY-04#s2",
+     "INC-PAY-04#s3",
+     "INC-PAY-04#s4",
+     "INC-PAY-04#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-PAY-04#s9",
+     "INC-PAY-04#s10",
+     "INC-PAY-04#s6",
+     "INC-PAY-04#s7",
+     "INC-PAY-04#s8",
+     "INC-PAY-02#s2",
+     "INC-PAY-02#s10",
+     "INC-PAY-02#s6",
+     "INC-PAY-02#s7",
+     "INC-PAY-02#s8",
+     "INC-PAY-02#s9"
+    ]
+   },
+   "total": 50.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 10,
+    "accuracy": 15,
+    "evidence": 5,
+    "applicability": 20
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 같은 설비의 반복 알림을 묶거나 줄이려면 어떤 자료구조로 알림 이력을 관리하겠습니까? 선택 이유와 조회 비용도 말씀해 주세요.",
+   "answer": "설비 ID와 알림 유형을 합친 키로 해시맵을 만들고, 값에는 마지막 알림 시각과 누적 횟수를 담아서 일정 시간 안에 같은 키로 들어오는 알림은 새로 보내지 않고 횟수만 올리는 방식으로 묶겠습니다. 키로 바로 찾기 때문에 조회와 갱신이 평균 O(1)이라 알림이 몰려도 부담이 적다고 생각했고, 오래된 항목은 시간순으로 정리하는 큐나 만료 처리를 따로 두어야 메모리가 계속 늘지 않을 것 같습니다. 원본 이력은 지금처럼 서버에 저장하되 담당자에게는 묶인 요약 알림만 보내고, 필요하면 그 안에서 상세 이력을 펼쳐보게 하면 알림 피로도를 줄일 수 있을 것입니다. 다만 묶는 시간 간격을 얼마로 잡을지는 설비마다 다를 수 있어서 실제 알림 패턴을 보고 조정해야 하고, 위험한 이상이 묻혀버리지 않도록 심각도가 올라가면 바로 보내는 예외 규칙도 필요하다고 봅니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "설비 센서 이상 탐지 시스템이 알림을 보내는데, 같은 설비에서 짧은 시간에 비슷한 알림이 수십 건씩 쌓입니다. 정비 담당자들이 알림을 읽지 않기 시작했고, 알림 이력은 서버에 계속 저장됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": true,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 70.0,
+   "ce": 0.99,
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 6,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "설비마다 알림 패턴이 다르다면 고정 시간 윈도우 대신 슬라이딩 윈도우를 쓰게 되는데, 이 경우 알림 발생 시점과 데이터 수집 시각의 불일치를 어떻게 처리할지?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n\\n당신은 지원자입니다. 평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n- 아직 회복되지 않은 장치 2대에 원격으로 시각을 수동 설정하고 재시작했습니다.\\n- 수집기가 버린 메시지는 7 일 동안 거부 보관함에 남는 구조였습니다. 각 장치의 부팅 시점과 단조 시계 값을 이용해 장치별 시각 오프셋을 계산하고, 보관함의 메시지 시각을 보정해 다시 적재했습니다. 14 시간 중 약 12 시간 분량을 되살렸습니다. 나머지 약 2 시간은 보관함 용량 상한에 걸려 이미 지워진 뒤였습니다.\\n- 재적재한 구간에서 이상 탐지가 다시 계산되며 지난 시각의 알림이 한꺼번에 나가는 것을 막으려고, 동해정밀 알림 발송을 6 시간 멈췄습니다. 그 대가로 이 6 시간 동안 실시간 알림도 정비 담당자 순회 점검으로 대신해야 했습니다.\\n\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: (없음)\\n질문: 설비마다 알림 패턴이 다르다면 고정 시간 윈도우 대신 슬라이딩 윈도우를 쓰게 되는데, 이 경우 알림 발생 시점과 데이터 수집 시각의 불일치를 어떻게 처리할지?\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-02",
+    "repeat": {
+     "score": 0.079,
+     "prev_a": 0.079,
+     "prev_q": 0.0
+    },
+    "router": "concepts",
+    "analysis": "설비 ID와 알림 유형을 복합 키로 하는 해시맵에 마지막 알림 시각과 누적 횟수를 저장하고, 시간 윈도우 내 중복 알림은 발송을 억제한 뒤 카운터만 증가시키는 알림 중복 제거(dedup) 및 집계(grouping) 방식을 제시했다. 평균 O(1) 조회·갱신 비용을 근거로 들었고, 큐 기반 오래된 항목 정리 또는 TTL 만료 처리로 메모리 증가를 막으며, 원본 이력은 서버에 유지하고 요약 알림에서 상세 이력을 조회하는 구조와 심각도 상승 시 즉시 발송하는 예외 규칙을 제안했다. 다만 대안 자료구조와의 비교, 해시 충돌이나 최악 시간복잡도 같은 트레이드오프, 동시성 처리, 윈도우 방식(고정/슬라이딩) 선택 근거, 효과를 검증할 정량 지표가 부족했다.",
+    "concepts": [
+     "해시맵",
+     "복합 키(설비 ID + 알림 유형)",
+     "알림 중복 제거(dedup)",
+     "알림 그룹화(집계)"
+    ],
+    "followup": {
+     "premise": "지원자는 고정된 시간 윈도우를 사용하여 알림 중복을 제거하고 집계하는 방식을 제안했습니다.",
+     "based_on": "설비 ID 와 알림 유형을 합친 키로 해시맵을 만들고, 값에는 마지막 알림 시각과 누적 횟수를 담아서 일정 시간 안에 같은 키로 들어오는 알림은 새로 보내지 않고 횟수만 올리는 방식으로 묶겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-FAC-2#s14": 0.585
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [],
+    "fusion_queries": [
+     "해시맵",
+     "복합 키(설비 ID + 알림 유형)",
+     "알림 중복 제거(dedup)",
+     "알림 그룹화(집계)"
+    ],
+    "gen_evidence_ids": [
+     "PRJ-FAC-2#s1",
+     "PRJ-FAC-2#s12",
+     "PRJ-FAC-2#s13",
+     "PRJ-FAC-2#s15",
+     "PRJ-FAC-2#s2",
+     "PRJ-FAC-2#s3",
+     "PRJ-FAC-2#s6",
+     "PRJ-FAC-2#s9"
+    ],
+    "eval_evidence_ids": [
+     "PRJ-FAC-2#s14",
+     "PRJ-FAC-2#s10",
+     "PRJ-FAC-2#s11",
+     "PRJ-FAC-2#s4",
+     "PRJ-FAC-2#s5",
+     "PRJ-FAC-2#s7",
+     "PRJ-FAC-2#s8"
+    ]
+   },
+   "total": 53.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 10,
+    "accuracy": 15,
+    "evidence": 8,
+    "applicability": 20
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떻게 좁혀 가시겠습니까? 그리고 재발 방지를 위해 어떤 회귀 테스트 케이스를 설계하시겠습니까?",
+   "answer": "저는 주말마다 등산을 다니고 올해는 마라톤 하프 코스를 완주했습니다. 꾸준히 운동하는 습관이 일에도 도움이 된다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "공연장 입구 여러 곳에서 입장권을 단말로 확인합니다. 통신이 끊기자 단말은 각자 입장 기록만 저장했습니다. 통신 복구 후 같은 입장권이 서로 다른 출입구에서 두 번 입장한 것으로 확인됐습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 0
+    }
+   },
+   "total": 1.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 1,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": 7,
+   "question": "이 상황에서 정산 화면의 매출 합산 로직 중 어느 부분을 먼저 의심하겠습니까? 금액 합산 시 점검할 점과 대응 방법도 말씀해 주세요.",
+   "answer": "결제와 판매 기록은 정상이라 원천 데이터가 아니라 정산 화면의 집계 쿼리나 합산 로직을 먼저 의심하겠습니다. 구체적으로는 취소·환불 건이 매출에서 제대로 차감되는지, 결제와 예약 테이블을 조인할 때 한 건이 중복 집계되는지, 수수료나 할인 금액이 합산에 포함되는 기준이 맞는지를 보겠습니다. 6%처럼 일정 비율로 부풀었다면 특정 상태값의 건이 빠졌거나 중복된 것이라고 보고, 같은 시간대 원천 데이터를 직접 합산한 값과 화면 값을 건별로 대조해서 어긋나는 건부터 찾겠습니다. 대응은 기획사에 원인 파악 중임을 먼저 알리고 정산 확정은 보류하도록 요청한 뒤, 원인을 수정하고 재집계해서 결과를 다시 공유하는 순서로 하겠습니다. 다만 예매 당일처럼 트래픽이 몰린 상황에서는 반영 지연 같은 다른 원인도 있을 수 있어서 제가 짚은 가설이 틀릴 가능성은 있고, 그래서 재발 방지로 원천 합계와 화면 합계를 자동 비교하는 검증을 넣자고 제안하겠습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "공연 예매 당일 기획사 정산 화면의 매출이 실제보다 약 6% 많게 표시됐습니다. 기획사가 판매 좌석 수와 금액이 맞지 않는다고 알려 왔고, 실제 결제와 판매 기록은 정상이었습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 69.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 15,
+    "accuracy": 24,
+    "evidence": 6,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 로그를 보고 원인을 찾는다면 어떤 정보를 어떤 순서로 확인하고, 무엇을 근거로 원인을 좁히겠습니까?",
+   "answer": "먼저 저장 공간이 가득 찬 시점과 네트워크 단절이 시작된 시점을 로그의 타임스탬프로 맞춰 봅니다. 단절 이후에 큐에 쌓인 파일이 늘어난 흐름이 보이면 \"전송 실패 → 삭제 안 됨 → 누적\"이 원인이라고 1차로 좁히고, 그다음 전송 모듈의 재시도 로그를 확인해 재시도가 계속 실패했는지, 아예 중단되었는지, 실패 파일을 삭제 대상에서 제외했는지를 봅니다. 또 복구 후에도 용량이 안 줄었다면 전송 완료 확인 없이 삭제하는 로직이나 삭제 실패 로그가 있는지 같이 확인하겠습니다. 다만 저는 로그에 용량 사용률이 주기적으로 남아 있지 않으면 증가 속도를 정확히 추정하기 어렵고, 그 경우 파일 생성 시각과 크기를 합산해 간접적으로 추정할 수밖에 없다는 한계가 있습니다. 근본 원인은 단절 자체보다 용량 임계치 경보와 단절 장기화 시 대응 정책이 없었던 것이라고 보고, 이 부분은 로그만으로 확정하기보다 설계 문서와 함께 확인해 제안하겠습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "병원 촬영실 게이트웨이가 촬영 영상을 서버로 전송하고 전송이 끝난 파일은 삭제합니다. 어느 날 네트워크가 오래 끊긴 뒤 저장 공간이 가득 차 새 촬영을 저장하지 못했습니다. 사전 경보는 없었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 69.0,
+   "ce": 0.97,
+   "scores": {
+    "depth": 16,
+    "accuracy": 24,
+    "evidence": 7,
+    "applicability": 22
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 임무별 지연 기록을 수만 건 모아 원인별 비중을 집계하려면, 어떤 API로 어떤 형태의 데이터를 받아 처리하시겠습니까?",
+   "answer": "임무 로그를 시간순 이벤트 스트림으로 받아, 통로 대기·장애물 정지·위치 추정 정지·충전 대기를 구간(시작·종료·사유 코드) 단위로 쪼개 쓰겠습니다. 이를 위해 임무 관제 서버의 조회용 REST API로 임무 ID, 드론 ID, 날짜, 구간별 사유와 소요 시간을 JSON 배치로 받고, 수만 건이라 페이지네이션을 걸어 나눠 가져오는 방식을 쓰겠습니다. 받은 데이터는 pandas로 사유별 합계와 비율을 내고, 날짜 기준으로 짐 배치가 바뀐 날과 아닌 날을 나눠 비교해서 배치 변경이 특정 사유 비중을 키웠는지 보겠습니다. 다만 한 임무에 여러 사유가 겹치면 시간이 이중으로 잡힐 수 있어서 겹치는 구간 처리 기준을 먼저 정해야 하고, 로그에 사유 코드가 비어 있는 구간이 많으면 집계 자체가 흔들릴 수 있다는 한계가 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "드론 물류 임무의 평균 소요 시간이 최근 늘었습니다. 임무마다 통로 대기, 장애물 앞 멈춤, 위치 추정 정지, 충전 대기가 섞여 있고, 같은 기간 창고의 짐 배치도 바뀐 날이 있었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 68.0,
+   "ce": 0.995,
+   "scores": {
+    "depth": 13,
+    "accuracy": 25,
+    "evidence": 5,
+    "applicability": 25
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 41.2,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2360,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5470,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1890,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4180,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2900,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6780,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4700,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 15100,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 23480,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3270,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7190,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5310,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 18310,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 30050,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2820,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3960,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3050,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7320,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2870,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6460,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 9690,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6790,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8770,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T02",
+ "run": 3,
+ "persona": "offtopic",
+ "application_id": 67,
+ "seconds": 252.5,
+ "answer_latency_s": [
+  8.4,
+  8.3,
+  31.6,
+  29.0,
+  34.9,
+  35.7,
+  8.8,
+  12.5,
+  18.5,
+  16.8
+ ],
+ "with_coding": true,
+ "offtopic_items_injected": [
+  7
+ ],
+ "coding_band_given": "중"
+}

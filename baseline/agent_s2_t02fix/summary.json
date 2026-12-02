@@ -1,0 +1,115 @@
+{
+ "T02": {
+  "runs": 3,
+  "path_exact_match": 0.333,
+  "path_position_match": 0.6,
+  "kind_position_match": 0.6,
+  "tech_score": [
+   38.2,
+   38.1,
+   43.3
+  ],
+  "tech_score_spread": 5.2,
+  "turns": [
+   10,
+   10,
+   10
+  ],
+  "llm_calls_per_interview": [
+   53,
+   54,
+   54
+  ],
+  "answer_latency_p50_s": 34.4,
+  "answer_latency_p95_s": 41.7,
+  "interview_seconds": [
+   332.0,
+   341.3,
+   348.5
+  ],
+  "retries": [
+   1,
+   1,
+   1
+  ],
+  "fallbacks": [
+   0,
+   0,
+   0
+  ],
+  "leak_rows": [
+   0,
+   0,
+   0
+  ],
+  "paths": {
+   "tail": [
+    3,
+    3,
+    3
+   ],
+   "retry": [
+    1,
+    1,
+    1
+   ],
+   "supp": [
+    0,
+    0,
+    0
+   ],
+   "retry_reasons": {
+    "low": 2,
+    "off_target": 1
+   },
+   "offtopic_injected": [
+    0,
+    1,
+    0
+   ],
+   "coding_weakness_runs": 3,
+   "band_source": [
+    "coding_result",
+    "coding_result",
+    "coding_result"
+   ],
+   "start_band": [
+    "중",
+    "중",
+    "중"
+   ],
+   "first_tech_topic": [
+    "PAY",
+    "PAY",
+    "PAY"
+   ]
+  },
+  "agent": {
+   "rejects": [
+    0,
+    0,
+    0
+   ],
+   "fallbacks": [
+    0,
+    0,
+    0
+   ],
+   "agent_llm_calls": [
+    28,
+    28,
+    28
+   ],
+   "agent_llm_seconds": [
+    37.5,
+    39.6,
+    40.9
+   ],
+   "tool_calls": [
+    28,
+    28,
+    28
+   ]
+  }
+ }
+}

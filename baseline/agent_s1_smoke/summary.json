@@ -1,0 +1,55 @@
+{
+ "runs": 1,
+ "first_attempt_verify_pass_rate": 1.0,
+ "verify_pass_per_attempt": 1.0,
+ "generate_attempts": [
+  1
+ ],
+ "fallback_to_pool_rate": 0.0,
+ "critic_runs_total": 0,
+ "critic_runs_by_run": [
+  0
+ ],
+ "wait_seconds": [
+  117.5
+ ],
+ "wait_p50_s": 117.5,
+ "wait_p95_s": 117.5,
+ "llm_calls_per_run": [
+  2
+ ],
+ "llm_calls_by_model": {
+  "claude-sonnet-5-5": 1,
+  "claude-opus-5-5": 1
+ },
+ "grades": [
+  "L5"
+ ],
+ "types": [
+  "bsearch"
+ ],
+ "agent": {
+  "rejects": [
+   0
+  ],
+  "fallbacks": [
+   0
+  ],
+  "rule_path_runs": 0,
+  "agent_llm_calls": [
+   4
+  ],
+  "tool_calls": [
+   4
+  ],
+  "tokens_in": [
+   13594
+  ],
+  "tokens_out": [
+   164
+  ],
+  "agent_llm_seconds": [
+   4.5
+  ]
+ }
+}

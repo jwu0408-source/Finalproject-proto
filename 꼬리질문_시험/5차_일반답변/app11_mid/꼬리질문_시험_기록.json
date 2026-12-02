@@ -1,0 +1,711 @@
+{
+ "application_id": 11,
+ "session_id": 77,
+ "thresholds": {
+  "deep": 70,
+  "low": 40,
+  "ce_min": 0.4,
+  "nli": [
+   0.3,
+   0.6
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.996,
+   "next_expected": "q2",
+   "next_actual": "q2",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 81,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "resume",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스를 선택하신 과정과 그 인덱스의 컬럼 구성 이유를 말씀해 주시겠어요?",
+   "answer": "주문 조회 속도를 개선하기 위해 먼저 기존 실행 계획의 성능 데이터를 분석하고, 가장 빈번하게 사용되는 쿼리 패턴을 도출했습니다. 이 과정에서 '주문 ID'와 '고객 ID'를 함께 사용하는 복합 인덱스를 선택했는데, 이는 실제 비즈니스 로직에서 두 필드를 동시에 필터링하는 경우가 많기 때문입니다. 다른 단일 인덱스나 무인덱스 접근 방식과 비교했을 때, 이 복합 인덱스는 특정 쿼리만 최적화할 수 있는 단점이 있지만, 해당 패턴이 주를 이루므로 전체적인 성능 향상에 더 효과적이었습니다. 인덱스에 포함하지 않은 필드 조회 시에는 여전히 테이블 스캔이 발생하지만, 이는 현재 데이터 양과 쿼리 분포를 고려한 합리적인 트레이드 오프입니다. 구현 전에는 샘플 데이터를 기반으로 인덱스 생성 후 실제 쿼리 실행 시간을 측정하여 성능 개선 효과를 검증했습니다. 만약 예상치 못한 쿼리 패턴이 발견되면 인덱스 구성을 재평가하고 추가 필드를 포함하는 방식으로 유연하게 대응할 계획입니다.",
+   "comment": null,
+   "consistency": "판단 불가",
+   "follow_check": "실제 실행 계획 출력(전후 비교)과 인덱스 DDL을 보여 달라고 요청하고, 컬럼 순서의 근거, 주문 ID가 유일값인데 고객 ID를 함께 둔 이유, 10만 건·20회 측정 조건과 420ms→110ms 결과가 이 인덱스에서 나온 것인지 확인해 주세요."
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.001,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "value": null,
+    "deficit": "결핍 가치 없음 (1차 인계 없음)",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?",
+   "answer": "저는 프로젝트 중간에 팀원들과 데이터 분석 방향이 완전히 달라서 의견 충돌이 심했던 경험이 있습니다. 저는 통계적 유의성을 중시하는 반면, 동료들은 빠른 시장 반응을 우선시했습니다. 저는 먼저 각자의 근거를 정리한 후, '데이터 기반 의사결정'과 '시장 대응 속도'라는 두 가지 가치를 모두 고려할 수 있는 중간안을 제안했습니다. 구체적인 절차로는 A/B 테스트를 설계하여 2 주 동안 데이터를 수집하고 비교하는 방식을 선택했는데, 이는 추측에 의존하는 방식보다 객관적 근거가 명확하지만 초기 시간이 더 소요된다는 단점이 있었습니다. 반면 즉시 실행하는 방식은 빠르지만 검증이 부족해 리스크가 높았기 때문입니다. 저는 테스트 결과를 매주 회고会议上 공유하며 팀원들의 의견을 수렴했고, 결과적으로 데이터가 예상과 다르게 나왔을 경우에도 유연하게 전략을 수정할 수 있었습니다. 이 과정에서 우리는 서로의 관점을 존중하면서도 공통된 목표를 위해 협력하는 방식을 확립했습니다.",
+   "comment": null,
+   "consistency": "해당 없음",
+   "follow_check": "중간안이 팀 합의로 채택된 과정에서 본인 의견과 다른 결정을 따른 사례와 결정 내용을 문서로 남긴 방식, 그리고 다른 직무에 필요한 정보를 먼저 물어본 경험이 있는지 확인이 필요합니다."
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "34.00",
+   "ce": 0.999,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 34.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-TKT-3#s11",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-TKT-3#s38",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-TKT-3#s10",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-TKT-3#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-TKT-3#s29",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 85,
+    "sit_len": 103,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "결제사는 결제 결과를 웹훅으로 알립니다. 같은 알림이 여러 번 오거나 순서가 바뀌어 도착할 수 있고, 일부 알림은 아예 오지 않습니다. 서버는 결제 상태를 항상 정확히 유지해야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 6,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 12
+   },
+   "min_tier": 3,
+   "question": "주문 API에서 중복 요청 키와 상태 전이를 다뤄 보신 경험을 바탕으로, 이 상황에서 결제 상태를 어떻게 정확히 유지할지 설계하고 이유를 말씀해 주세요.",
+   "answer": "주문 API 에서 중복 요청 키나 상태 전이 문제를 겪어본 경험이 있죠. 결제 결과 웹훅이 여러 번 오거나 순서가 바뀌거나 아예 안 올 수 있는데, 서버가 항상 정확한 상태를 유지하려면 이걸 다 고려해야 해요. 단순히 웹훅만 믿고 처리하면 안 되고, 주문 ID 를 기준으로 중복을 걸러주면서 상태 전이를 다시 확인하는 로직을 넣어야 한다고 생각해요. 왜냐하면 알림이 오지 않는 경우나 잘못된 순서로 온 데이터를 막아야 하니까요.",
+   "comment": "중복·순서·미수신 문제를 인지하고 중복 제거와 상태 전이 검증이라는 방향은 맞지만, 구체 설계가 거의 없다. 결제 번호와 상태 순서 기준으로 처리한 알림을 무시하고, 미수신 건은 결제사에 조회해 맞추는 방식(PRJ-TKT-3#s11)에 비춰 보면 방향은 일부 맞으나, 미수신 보정이 빠졌고 깊이와 근거도 매우 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "topic": "TKT",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 3,
+   "retry_reason": "low",
+   "total": "27.00",
+   "ce": 0.0,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 27.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-TKT-11-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-TKT-04-P#s1",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-TKT-07-P#s4",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-TKT-04-P#s2",
+      "INC-TKT-11-P#s4",
+      "INC-TKT-04-P#s3",
+      "INC-TKT-04-P#s4",
+      "INC-TKT-07-P#s2",
+      "INC-TKT-11-P#s2",
+      "INC-TKT-07-P#s1"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 62,
+    "sit_len": 119,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-14",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "티켓 예매 서비스에서 예매가 많은 사용자의 '내 예매 내역' 조회가 느려졌습니다. 평균 응답은 2.6초, 예매가 많은 사용자의 p95는 6초였습니다. 회원 번호로 조회하며 예매 상태로 거르고 최신순으로 정렬합니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 5,
+    "accuracy": 11,
+    "evidence": 1,
+    "applicability": 10
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 지원자님이라면 느려진 원인을 어떤 순서로 확인하시겠어요? 그렇게 판단한 근거도 함께 말씀해 주세요.",
+   "answer": "일단 데이터베이스 쿼리 자체의 복잡도를 먼저 확인하고, 그다음 인덱스나 하드웨어 성능을 보겠습니다. 보통 이런 문제는 SQL 문법이나 데이터 구조 때문에 생기는 경우가 많으니까요. 그리고 서버 부하가 아니라면 코드 로직에 문제가 있을 수도 있겠네요.",
+   "comment": "질문은 예매 내역 조회 지연의 원인을 확인하는 순서와 근거를 물었는데, 답변은 쿼리·인덱스·하드웨어·코드라는 일반적 항목만 나열했다. 조회 조건과 정렬, 예매가 많은 사용자에게만 느리다는 단서를 연결하지 못했고 확인 방법과 수치도 없다. 인덱스를 언급한 점만 부분적으로 맞으며, 이는 INT-TKT-11-P#s5의 현상과도 방향이 맞지만 근거와 구체성이 매우 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "topic": "DRN",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "43.00",
+   "ce": 0.991,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 43.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-DRN-04-P#s4",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-DRN-07-P#s4",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-DRN-04-P#s3",
+      "INC-DRN-04-P#s1",
+      "INC-DRN-04-P#s2",
+      "INC-DRN-07-P#s3",
+      "INC-DRN-07-P#s2",
+      "INC-DRN-07-P#s1"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 70,
+    "sit_len": 118,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "situation": "드론 관제 서비스 스카이패스에서 운영자가 임무 생성 버튼을 한 번 눌렀는데, 같은 경로의 임무가 대기열에 두 번 쌓여 드론이 같은 임무를 중복 실행했습니다. 서버 로그에는 생성 요청이 두 건 기록되어 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 8,
+    "accuracy": 17,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 지원자님이라면 중복 생성의 원인을 어떻게 찾아 좁혀 가시겠어요? 확인할 지점과 순서를 근거와 함께 말씀해 주세요.",
+   "answer": "일단 서버 로그를 확인해서 요청이 두 번 들어온 건 맞는지 다시 한번 검증하고, 그 다음에 임무 생성 API 의 응답 상태 코드를 꼼꼼히 살펴볼 거예요. 만약 응답이 정상적이면 클라이언트 측에서 버튼 클릭 이벤트가 두 번 발생했거나, 네트워크 지연으로 인해 재전송이 일어났을 가능성이 높아요. 이 과정에서 특정 시간대나 사용자 행동 패턴 같은 외부 요인도 함께 고려해서 원인을 좁혀 나가겠습니다.",
+   "comment": "로그 검증에서 클라이언트 중복 클릭과 재전송 가설로 가는 흐름은 타당하지만, 확인 방법이 일반론에 머물고 서버 측 중복 방지 관점이 빠졌다. 근거 문서(INC-DRN-04-P#s4)가 보여 주는 현상, 즉 같은 요청이 두 번 처리되는 문제와는 방향이 맞지만 가설을 좁히는 구체성과 선택지 비교가 부족하다. 경험이나 수치 근거도 없어 깊이와 구체성 점수는 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "topic": "CSB",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "37.00",
+   "ce": 0.983,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 37.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-CSB-3C#s1",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-CSB-3A#s2",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-CSB-3A#s3",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-CSB-3C#s2",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-CSB-3A#s1",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 88,
+    "sit_len": 125,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "말동무 대화 서버는 여러 대로 운영되며, 같은 고객의 다음 메시지가 다른 서버로 갈 수 있습니다. 진행 중인 대화는 Redis에 두고 일정 시간 메시지가 없으면 지워지며, 끝난 대화는 PostgreSQL에 기록으로 남깁니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 4,
+    "accuracy": 17,
+    "evidence": 2,
+    "applicability": 14
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 대화 상태를 서버 메모리에만 두지 않고 Redis와 PostgreSQL로 나눠 저장할 때, 각각 어떤 데이터를 어떤 기준으로 둘지 말씀해 주세요.",
+   "answer": "저는 진행 중인 대화는 실시간 조회가 중요하니까 Redis에 두고, 끝난 대화는 영구 보관이 필요해서 PostgreSQL에 저장하는 방식을 쓰겠습니다. 서버 간 이동이나 데이터 분산 문제를 고려하지 않고 그냥 이렇게 나누어 관리하면 되겠네요.",
+   "comment": "Redis와 PostgreSQL의 역할을 나눈 큰 방향은 PRJ-CSB-3C#s1과 맞아 기본 정확성은 있다. 하지만 서버 간 이동 문제를 고려하지 않는다고 했고, 저장 데이터와 기준, 만료, 이관, 중복 처리 등 구체적인 설명과 근거가 없어 깊이와 구체성이 매우 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 7,
+   "kind": "retry",
+   "topic": "CSB",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 6,
+   "retry_reason": "low",
+   "total": "27.00",
+   "ce": 0.834,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 27.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 70,
+    "sit_len": 125,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "말동무 대화 서버는 여러 대로 운영되며, 같은 고객의 다음 메시지가 다른 서버로 갈 수 있습니다. 진행 중인 대화는 Redis에 두고 일정 시간 메시지가 없으면 지워지며, 끝난 대화는 PostgreSQL에 기록으로 남깁니다.",
+    "retry_reason": "low"
+   },
+   "scores": {
+    "depth": 4,
+    "accuracy": 12,
+    "evidence": 1,
+    "applicability": 10
+   },
+   "min_tier": 3,
+   "question": "고객이 채팅 중에 서버 두 대 중 다른 서버로 연결됐다고 해 보죠. 서버 메모리에만 대화 상태가 있으면 어떤 문제가 생기나요?",
+   "answer": "서버 메모리만 쓰면 고객은 갑자기 접속이 끊기거나 메시지를 못 보내는 걸 느낀다. Redis나 PostgreSQL 같은 저장소를 쓰지 않으면 데이터가 사라져 다시 시작해야 하니까 불편해.",
+   "comment": "증상 수준의 방향만 맞고 핵심 원인(서버 간 상태 비공유로 대화 이어가기 불가)을 설명하지 못했다. 문서(PRJ-CSB-3C#s1)의 전제인 '다른 서버로 가도 대화를 이어 가야 함'과 연결되는 논리가 없고, 깊이와 근거도 거의 없다. 저장소 역할 구분도 모호해 낮은 점수를 준다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "topic": "PAY",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "18.00",
+   "ce": 0.997,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 18.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-PAY-01-P#s1",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-PAY-02-P#s2",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-PAY-04-P#s1",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-PAY-05-P#s2",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-PAY-01-P#s2",
+      "INC-PAY-01-P#s3",
+      "INC-PAY-05-P#s1",
+      "INC-PAY-02-P#s1"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 63,
+    "sit_len": 118,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "연말 할인 행사 직후 결제 게이트웨이를 거쳐 한 카드 결제사로 나간 결제 일부가 두 번 승인됐습니다. 구매자 카드엔 승인 두 건이 생겼고 주문은 한 건뿐이었으며, 약 48분간 이어졌고 다른 결제사에선 없었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 4,
+    "accuracy": 6,
+    "evidence": 2,
+    "applicability": 6
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 로그와 데이터를 확인할 수 있다면, 같은 결제가 두 번 승인됐는지 어떤 기록을 대조해 판단하시겠어요?",
+   "answer": "로그를 보면 같은 주문 ID 가 두 번씩 나가는 건 아니지만, 카드 번호만 같아서 승인 기록이 겹쳐 보이는 거 같아요. 데이터는 결제 금액과 시간 차이가 48 분이라서 분명히 다른 거래로 보이지만, 혹시 시스템 오류가 아니라면 다시 확인해 볼 수도 있겠어요.",
+   "comment": "질문은 같은 결제가 두 번 승인됐는지 어떤 기록을 대조할지 묻는데, 답변은 두 건을 다른 거래로 단정하고 대조할 기록도 제시하지 않았다. 주문은 한 건이고 승인이 두 건이라는 상황(INC-PAY-01-P#s1)과도 어긋나며, 48분 지속 시간을 승인 간격으로 오해했다. 추측과 모호한 표현이 중심이라 모든 항목에서 낮게 평가한다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 9,
+   "kind": "retry",
+   "topic": "PAY",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 8,
+   "retry_reason": "low",
+   "total": "31.00",
+   "ce": 0.993,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 31.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 68,
+    "sit_len": 118,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "연말 할인 행사 직후 결제 게이트웨이를 거쳐 한 카드 결제사로 나간 결제 일부가 두 번 승인됐습니다. 구매자 카드엔 승인 두 건이 생겼고 주문은 한 건뿐이었으며, 약 48분간 이어졌고 다른 결제사에선 없었습니다.",
+    "retry_reason": "low"
+   },
+   "scores": {
+    "depth": 6,
+    "accuracy": 12,
+    "evidence": 2,
+    "applicability": 11
+   },
+   "min_tier": 3,
+   "question": "쇼핑몰 주문은 한 건인데 구매자 카드에는 같은 금액 승인이 두 건 찍혔다면, 가장 먼저 어떤 기록 하나부터 찾아보시겠어요?",
+   "answer": "일단 결제 시스템 로그를 열어두 번 승인된 기록을 확인해 보겠습니다. 왜 두 번 승인되었는지 그 원인을 파악하는 게 가장 우선순위가 될 거예요. 혹시 다른 결제사에서는 문제가 없었으니, 우리 내부 프로세스에 있는 오류나 지연으로 인해 발생한 문제일 가능성이 높아요. 이걸 해결하지 않으면 고객에게 불만족스러운 경험을 하게 되니까요.",
+   "comment": "상황 단서(다른 결제사 정상)로 내부 경로를 의심한 점은 방향이 틀리지 않지만, 어떤 기록을 대조할지 구체적으로 말하지 않아 질문에 거의 답하지 못했다. 결제사 응답 지연 뒤 재시도 같은 구체적 가설이나 확인 방법 없이 '내부 오류나 지연'으로 단정해 깊이와 근거가 부족하다 (INC-PAY-01-P#s1).",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "topic": "MED",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "37.00",
+   "ce": 0.952,
+   "next_expected": "end",
+   "next_actual": "end",
+   "match": true,
+   "why": "10문항 도달",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-MED-3#s2",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-MED-3#s34",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-MED-3#s6",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-MED-3#s43",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-MED-3#s28",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 72,
+    "sit_len": 108,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "루미스캔은 AI연구팀이 학습한 영상 분류 모델을 백엔드가 서비스합니다. 백엔드는 히트맵을 저장하고 프론트엔드가 원본 영상 위에 겹쳐 보여 줍니다. 세 팀이 영상 형식과 히트맵 좌표를 공유합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 6,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 팀 간 약속이 어긋나 히트맵이 틀어지는 걸 막으려면, 백엔드 API에서 어떤 값을 응답에 담고 어떻게 검증하시겠어요?",
+   "answer": "히트맵 데이터와 영상 좌표 같은 핵심 정보를 JSON 형식으로 정형화해서 API 응답에 담는 게 가장 확실한 방법 같아요. 각 팀이 이 표준 형식을 따르도록 가이드라인을 공유하고, 요청 시 필수 필드를 빠뜨리지 않았는지 체크하는 간단한 로직만 넣으면 될 것 같고요. 너무 복잡한 검증이나 예외 처리까지 고려할 필요는 없어 보이지만, 기본 구조가 명확해야 서로의 데이터가 잘 맞을 거예요.",
+   "comment": "JSON 정형화와 필수 필드 검사라는 방향은 틀리지 않지만 일반론에 그친다. 세 팀이 만나는 지점인 영상 형식과 히트맵 좌표(PRJ-MED-3#s2)의 불일치를 막을 구체적 값과 검증 수단이 없고, 복잡한 검증이 필요 없다고 단정해 깊이가 부족하다. 대안과 트레이드오프, 경험이나 수치 근거도 없다.",
+   "consistency": null,
+   "follow_check": null
+  }
+ ],
+ "mismatch": 0
+}

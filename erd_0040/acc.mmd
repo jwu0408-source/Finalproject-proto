@@ -1,0 +1,51 @@
+erDiagram
+  applicant_accounts {
+    bigint account_id PK
+    bigint candidate_id FK
+    more other_columns_7
+  }
+  applicant_consents {
+    bigint application_id PK
+    text kind PK
+    more other_columns_2
+  }
+  applicant_sessions {
+    text token_hash PK
+    bigint account_id FK
+    more other_columns_2
+  }
+  applicant_social_identities {
+    bigint account_id PK
+    text provider PK
+    more other_columns_2
+  }
+  inquiries {
+    bigint inquiry_id PK
+    bigint application_id FK
+    more other_columns_5
+  }
+  staff_accounts {
+    bigint staff_id PK
+    more other_columns_6
+  }
+  staff_sessions {
+    text token_hash PK
+    bigint staff_id FK
+    more other_columns_2
+  }
+  applications {
+    bigint application_id PK
+    bigint candidate_id FK
+    text posting_code FK
+    more other_columns_4
+  }
+  candidates {
+    bigint candidate_id PK
+    more other_columns_2
+  }
+  candidates ||--o{ applicant_accounts : "candidate_id"
+  applications ||--o{ applicant_consents : "application_id"
+  applicant_accounts ||--o{ applicant_sessions : "account_id"
+  applicant_accounts ||--o{ applicant_social_identities : "account_id"
+  applications ||--o{ inquiries : "application_id"
+  staff_accounts ||--o{ staff_sessions : "staff_id"

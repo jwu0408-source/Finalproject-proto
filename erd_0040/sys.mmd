@@ -1,0 +1,28 @@
+erDiagram
+  alembic_version {
+    varchar_32 version_num PK
+  }
+  checkpoint_blobs {
+    text thread_id PK
+    text checkpoint_ns PK
+    text channel PK
+    text version PK
+    more other_columns_2
+  }
+  checkpoint_migrations {
+    integer v PK
+  }
+  checkpoint_writes {
+    text thread_id PK
+    text checkpoint_ns PK
+    text checkpoint_id PK
+    text task_id PK
+    integer idx PK
+    more other_columns_4
+  }
+  checkpoints {
+    text thread_id PK
+    text checkpoint_ns PK
+    text checkpoint_id PK
+    more other_columns_4
+  }

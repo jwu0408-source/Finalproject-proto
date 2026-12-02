@@ -1,0 +1,179 @@
+{
+ "i": 9,
+ "application_id": 126,
+ "assigned": {
+  "1": [
+   "m1-bitonic",
+   1
+  ],
+  "2": [
+   "m2-thresh",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1-bitonic",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 25,
+   "total": 100,
+   "cnt": {
+    "AC": 25,
+    "WA": 75,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2-thresh",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 22,
+   "total": 100,
+   "cnt": {
+    "AC": 22,
+    "WA": 78,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 218.7,
+ "q3": {
+  "problem_id": "llm-126",
+  "origin": "ai_live",
+  "grade": "L2",
+  "reason": "문서 유형 ∩ 약점 인접 유형 (우선순위 큐)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 2,
+ "verify": [
+  {
+   "status": "fail",
+   "detail": "완전탐색과 다름 (size 1): 입력 '1 100\\n1000000000 10000\\n' → 정답 '0\\n', 완전탐색 ''"
+  },
+  {
+   "status": "done",
+   "detail": "2회차 통과"
+  }
+ ],
+ "critic_runs": 0,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [],
+ "level": "L2",
+ "q3_type": "heap",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 23.5 → 골드 5",
+   "at": 1794500353.0910842
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794500365.684405
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 생략 (틀린 문제 없음 → 생략)",
+   "at": 1794500367.5115883
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794500477.2985814
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "fail",
+   "detail": "완전탐색과 다름 (size 1): 입력 '1 100\\n1000000000 10000\\n' → 정답 '0\\n', 완전탐색 ''",
+   "at": 1794500507.349303
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "2회차 · claude",
+   "at": 1794500565.3255026
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "2회차 통과",
+   "at": 1794500571.5917969
+  }
+ ],
+ "agent": {
+  "tool_calls": 6,
+  "llm_calls": 6,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "errors": [],
+  "decisions": [
+   {
+    "tool": "review_code",
+    "failed": false
+   },
+   {
+    "tool": "search_units",
+    "query": "동적 계획법 BFS 경계값 시간 복잡도",
+    "top": [
+     "JDC-BE-03",
+     "JDC-BE-06",
+     "JDC-BE-04"
+    ],
+    "critic_required": false
+   },
+   {
+    "tool": "write_problem",
+    "docs": [
+     "JDC-BE-03",
+     "JDC-BE-06",
+     "JDC-BE-04"
+    ],
+    "attempt": 1
+   },
+   {
+    "tool": "verify_problem",
+    "verified": false,
+    "assigned": null
+   },
+   {
+    "tool": "fix_problem",
+    "attempt": 2,
+    "reason": "경계값(최소 크기 입력, 출력 형식) 처리 일치시키기"
+   },
+   {
+    "tool": "verify_problem",
+    "verified": true,
+    "assigned": "llm-126"
+   }
+  ],
+  "rule_steps": [],
+  "tokens_in": 21757,
+  "tokens_out": 324,
+  "llm_seconds": 9.0,
+  "elapsed_s": 218.7
+ }
+}

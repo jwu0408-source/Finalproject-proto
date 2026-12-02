@@ -1,0 +1,146 @@
+{
+ "i": 6,
+ "application_id": 113,
+ "assigned": {
+  "1": [
+   "m1-heat",
+   1
+  ],
+  "2": [
+   "m2-mst",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1-heat",
+   "mode": "틀린 풀이",
+   "pass": 95,
+   "total": 100,
+   "cnt": {
+    "AC": 95,
+    "WA": 5,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2-mst",
+   "mode": "정답",
+   "pass": 100,
+   "total": 100,
+   "cnt": {
+    "AC": 100,
+    "WA": 0,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 338.0,
+ "q3": {
+  "problem_id": "llm-113",
+  "origin": "ai_live",
+  "grade": "L5",
+  "reason": "약점 인접 유형 (이진 탐색)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 1,
+ "verify": [
+  {
+   "status": "done",
+   "detail": "1회차 통과"
+  }
+ ],
+ "critic_runs": 0,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [],
+ "level": "L5",
+ "q3_type": "bsearch",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 97.5 → 골드 2",
+   "at": 1794498018.4614766
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794498036.455495
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 생략 (틀린 문제 없음 → 생략)",
+   "at": 1794498039.8339026
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794498341.674736
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "1회차 통과",
+   "at": 1794498356.2972379
+  }
+ ],
+ "agent": {
+  "tool_calls": 4,
+  "llm_calls": 4,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "errors": [],
+  "decisions": [
+   {
+    "tool": "review_code",
+    "failed": false
+   },
+   {
+    "tool": "search_units",
+    "query": "누적 합 경계값 이분 탐색",
+    "top": [
+     "JDC-BE-03",
+     "JDC-BE-06",
+     "UNT-A11"
+    ],
+    "critic_required": false
+   },
+   {
+    "tool": "write_problem",
+    "docs": [
+     "UNT-A11"
+    ],
+    "attempt": 1
+   },
+   {
+    "tool": "verify_problem",
+    "verified": true,
+    "assigned": "llm-113"
+   }
+  ],
+  "rule_steps": [],
+  "tokens_in": 13654,
+  "tokens_out": 194,
+  "llm_seconds": 5.1,
+  "elapsed_s": 338.0
+ }
+}

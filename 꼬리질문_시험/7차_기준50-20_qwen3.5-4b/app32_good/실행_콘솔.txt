@@ -1,0 +1,32 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 17656.52it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:00<00:05, 75.37it/s]Loading weights:   7%|▋         | 26/393 [00:00<00:03, 95.16it/s]Loading weights:  12%|█▏        | 48/393 [00:00<00:02, 127.37it/s]Loading weights:  18%|█▊        | 70/393 [00:00<00:02, 155.92it/s]Loading weights:  23%|██▎       | 89/393 [00:00<00:01, 159.17it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 546.35it/s]
+C:\big21\interview\.venv-app\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/202 [00:00<00:04, 44.42it/s]Loading weights:  64%|██████▍   | 129/202 [00:00<00:00, 712.90it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 692.69it/s]
+[    18s] 온프레미스 모델: qwen3.5:4b
+[    18s] 지원 건 32 상태 ('coding',)
+[    34s] 면접 시작. 첫 질문 payload 키: ['item', 'kind', 'kind_name', 'min_tier', 'phase', 'question', 'situation', 'topic', 'total', 'track']
+[    42s] 문항 1 [q1] 주제#0 답변유형=good (생성 8s, 532자) 질문: 개선 전후 각 10일의 잔여량을 비교하실 때, 메뉴와 식수 차이가 있는데도 같은 평일 메뉴군을 기준으로 삼은 이유와 비교하며 
+[    49s]    답변 처리 7s
+[    56s] 문항 2 [q2] 주제#0 답변유형=good (생성 7s, 486자) 질문: 함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?
+[    65s]    답변 처리 10s
+[    73s] 문항 3 [main] 주제#1 답변유형=good (생성 8s, 554자) 질문: 이 상황에서 알림 데이터를 백엔드에서 어떤 구조로 저장하고 처리하면 좋을지, 자료구조 선택과 그 이유를 말씀해 주세요.
+[    86s]    답변 처리 13s
+[    94s] 문항 4 [main] 주제#2 답변유형=good (생성 8s, 586자) 질문: 지원자님이라면 이 상황에서 원인을 어떤 순서로 좁혀 가시겠습니까? 그리고 재발을 막기 위한 대응은 무엇을 우선하시겠습니까?
+[   128s]    답변 처리 33s
+[   133s] 문항 5 [f1] 주제#2 답변유형=good (생성 6s, 580자) 질문: 중복 주문이 발생한 시점과 결제 응답 지연이 겹친 상황에서, 같은 사용자의 후속 요청을 어떻게 구분할지 명확한 기준은 없는데 
+[   181s]    답변 처리 48s
+[   186s] 문항 6 [f2] 주제#2 답변유형=good (생성 5s, 572자) 질문: 시간 동기화 오차나 클라이언트 시간 왜곡이 발생했을 때 이 기준의 신뢰도는 어떻게 보장하시겠습니까?
+[   226s]    답변 처리 39s
+[   232s] 문항 7 [main] 주제#3 답변유형=good (생성 6s, 532자) 질문: 이 상황에서 원장 잔액이 맞지 않는 문제가 다시 생기지 않도록 금액 계산에서 무엇을 중점적으로 검증하시겠습니까? 그 이유도 말
+[   244s]    답변 처리 13s
+[   252s] 문항 8 [main] 주제#4 답변유형=good (생성 8s, 521자) 질문: 이 상황에서 전체 영상 중 3%에만 나타났다는 점을 단서로 어떤 가설을 세우고, 영향받은 영상을 어떤 기준으로 가려내시겠습니까
+[   265s]    답변 처리 13s
+[   273s] 문항 9 [main] 주제#5 답변유형=good (생성 8s, 598자) 질문: 이 상황에서 완료율 비교가 공정하려면 어떤 조건을 맞춰 임무를 묶겠습니까? 그 기준을 고객에게 어떻게 설명하겠습니까?
+[   305s]    답변 처리 32s
+[   311s] 문항 10 [f1] 주제#5 답변유형=good (생성 6s, 619자) 질문: 중복 비행으로 인한 배터리 소모가 다음 임무 취소로 이어진 사연에서, 시스템이 중복 생성을 감지하지 못한 원인을 좁히기 위해 
+[   359s]    답변 처리 48s
+[   359s] 면접 종료 (진행 10문항 응답)
+저장 완료. 불일치 0 문항 10

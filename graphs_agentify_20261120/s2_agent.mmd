@@ -1,0 +1,50 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	setup(setup)
+	generate(generate)
+	defend(defend)
+	ask(ask)
+	evaluate(evaluate)
+	save(save)
+	decide(decide)
+	final(final)
+	a_init(a_init)
+	interviewer(interviewer)
+	tools(tools<hr/><small><em>__tools = search_evidence, write_question, ask_candidate, score_answer, end_topic, end_interview</em></small>)
+	r_decide(r_decide)
+	a_back(a_back)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> setup;
+	a_back -.-> final;
+	a_back -.-> interviewer;
+	a_init --> interviewer;
+	ask -.-> evaluate;
+	ask -.-> final;
+	decide -.-> a_init;
+	decide -.-> final;
+	decide -.-> generate;
+	defend --> ask;
+	evaluate --> save;
+	generate --> defend;
+	interviewer -.-> r_decide;
+	interviewer -.-> tools;
+	r_decide -.-> ask;
+	r_decide -.-> evaluate;
+	r_decide -.-> final;
+	r_decide -.-> generate;
+	save -.-> a_back;
+	save -.-> decide;
+	setup --> generate;
+	tools -.-> final;
+	tools -.-> interviewer;
+	final --> __end__;
+	ask -.-> ask;
+	interviewer -.-> interviewer;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

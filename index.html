@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>새벽소프트 화면 투어 (Copy)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* 레이아웃: 위쪽 흐름 지도 → 단계별 화면 카드 격자 (화면 전환 순서대로) */
+:root{--bg:#f5f7fa;--card:#fff;--fg:#14233a;--muted:#5b6b80;--line:#dbe2ec;--navy:#1f3a5f;--accent:#d9822b;--chip:#e8eef6;
+--f:'IBM Plex Sans KR',system-ui,'Malgun Gothic',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--card:#17212f;--fg:#e6edf6;--muted:#9aa9bd;--line:#2a3749;--navy:#8fb3e0;--accent:#f0a453;--chip:#22324a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1722;--card:#17212f;--fg:#e6edf6;--muted:#9aa9bd;--line:#2a3749;--navy:#8fb3e0;--accent:#f0a453;--chip:#22324a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:30px;margin:0;color:var(--navy);text-wrap:balance}
+.lead{color:var(--muted);margin:6px 0 24px;max-width:70ch}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:36px}
+.flow a{background:var(--chip);color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.flow a:hover,.flow a:focus-visible{outline:2px solid var(--accent)}
+.flow span{color:var(--muted)}
+section{margin-top:40px}
+section h2{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+section h2 small{font-size:12px;color:var(--accent);letter-spacing:.06em;font-weight:700}
+section>p{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+figure a{display:block;background:#0b1220;aspect-ratio:16/10;overflow:hidden}
+figure img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+figcaption{padding:12px 14px;font-size:13px}
+figcaption b{display:block;font-size:14px;margin-bottom:2px}
+figcaption code{font-size:11.5px;color:var(--muted)}
+figcaption p{margin:4px 0 0;color:var(--muted)}
+.note{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+</style>
+<div class="wrap">
+<h1>새벽소프트 채용 시스템 · 화면 투어</h1>
+<p class="lead">가상 회사 새벽소프트의 채용 사이트가 처음부터 끝까지 실제로 돌아가는 모습입니다. 모든 화면은 자동 화면 시험(Playwright E2E)이 실제 서버에서 찍은 것이고, 데이터는 시험용 가상 지원자입니다. 이미지를 누르면 원본 크기로 열립니다.</p>
+<nav class="flow" aria-label="흐름">
+<a href="#site">채용 홈·가입</a><span>→</span><a href="#apply">지원</a><span>→</span><a href="#doc">1차 서류 결정</a><span>→</span><a href="#coding">코딩 테스트</a><span>→</span><a href="#interview">AI 화상면접</a><span>→</span><a href="#admin">관리자 확정·최종 합격</a>
+</nav>
+<div id="sections"></div>
+<p class="note">시험 환경에서는 가짜 카메라·마이크를 써서 화면 속 영상에 얼굴이 없습니다. 실제 응시에서는 증명사진과 얼굴을 ArcFace로 대조합니다(일치 기준 0.45). 지원자 화면에는 점수가 한 번도 보이지 않습니다.</p>
+</div>
+<script>
+const S=[
+["site","지원자","채용 홈 · 회원가입 · 내 정보","누구나 들어오는 첫 화면부터 가입·로그인까지.",[
+["home","채용 홈","/","회사 소개, 접수 중·접수 예정·지난 공고"],
+["signup-social","간편 가입","/signup","네이버·구글·카카오 연동"],
+["signup","이메일 가입","/signup","이름·이메일·휴대폰·비밀번호 형식 검사"],
+["signup-login","로그인","/login","가입 직후 로그인 확인"],
+["my-info","내 정보 · 회원 탈퇴","/me","정보 수정, 진행 중 지원이 있으면 재가입 제한"]]],
+["apply","지원자","지원서 작성·수정","공고에 지원하고 마감 전까지 고칩니다.",[
+["apply-form","지원서 작성","/postings/[id]/apply","팀 이력서 양식(4쪽) 그대로"],
+["apply-done","제출 완료","","서류 심사 중 상태로"],
+["apply-edit","지원서 수정","","접수 마감 전까지 수정 가능"],
+["apply-blocked","중복 지원 막기","/","진행 중인 지원이 있으면 다른 공고 지원 불가"]]],
+["doc","관리자","1차 서류 결정","AI가 우대 항목과 이력서 원문으로 추천하고, 담당자가 체크박스로 합격자를 고른 뒤 한 번에 확정·발표합니다.",[
+["doc-screened","AI 1차 검토","/admin/documents","점수 없이 추천·보류·비추천과 원문 근거"],
+["doc-decided","합격 체크","/admin/documents","체크한 사람만 합격, 나머지 불합격"],
+["doc-announced","확정·발표","/admin/documents","메일·문자·홈페이지 알림, 합격 취소는 사유 필수"],
+["doc-result","지원자 결과 화면","/me/results/[id]","합격이면 2차 응시 기간 안내"]]],
+["coding","지원자","코딩 테스트","AI 면접 전에 보는 코딩 테스트. 결과의 약점이 면접 3번 질문이 됩니다.",[
+["coding","코딩 테스트","/interview/[id]/coding","편집기·예제 실행·제출 (통과 수만 표시)"]]],
+["interview","지원자","AI 화상면접","안내 → 장치 점검·본인 확인 → 10문항 → 완료.",[
+["applications","지원 현황","/me/applications","2차 응시 안내로 이동"],
+["guide","응시 안내","/interview/[id]/guide","진행 순서·규칙·튜토리얼"],
+["precheck","장치 점검·동의","/interview/[id]/precheck","카메라·마이크·브라우저, 필수 동의"],
+["precheck-identity","본인 확인","/interview/[id]/precheck","증명사진과 얼굴 대조, 결과 바로 표시"],
+["ready","면접 준비","/interview/[id]/ready","1~3번 질문을 미리 만들어 둠"],
+["live-q1","1번 질문 (이력서 확인)","/interview/[id]/live","질문 음성(TTS) + 생각 시간 + 녹음"],
+["live-q3","3번 질문 (코딩 약점)","/interview/[id]/live","마이크·얼굴·시선 표시"],
+["live-q10","10번 질문","/interview/[id]/live","꼬리·재질문 포함 10문항"],
+["live-inquiry","문의하기","/interview/[id]/precheck","장애 시 담당자 연락처·방문 면접 안내"],
+["done","응시 완료","/interview/[id]/done","결과 발표일 안내"]]],
+["admin","관리자","채용 공고 · 면접 설정 · 결과 확정 · 최종 합격","관리자 화면 전체.",[
+["admin-posting","채용 공고 작성","/admin/postings","부서 요청 → 작성 → 부서 확인 → 게시"],
+["admin-setting-edit","AI 면접 설정","/admin/postings/[id]/interview-setting","문항 수·시간·배점·모델"],
+["admin-setting-locked","설정 잠김","","첫 응시가 시작되면 수정 불가"],
+["admin-applicants","지원자 현황","/admin/applicants","단계·1차 결과·코딩 등급·면접 상태"],
+["admin-list","AI 면접 결과 목록","/admin/interviews","응시 상태·총점·의심 건"],
+["admin-detail","면접 리포트","/admin/interviews/[id]","질문별 STT·점수·근거·표정·목소리 표기"],
+["admin-confirmed","결과 확정","/admin/interviews/[id]","검증 통과 버전만 확정 → 2차 종합 점수"],
+["admin-final","최종 합격 결정","/admin/final","종합 점수 순, 체크 후 결과 확정·알림"]]]];
+const box=document.getElementById("sections");
+box.innerHTML=S.map(([id,who,t,d,items])=>`<section id="${id}"><h2><small>${who}</small>${t}</h2><p>${d}</p><div class="grid">${
+items.map(([f,n,u,c])=>`<figure><a href="img/${f}.png" target="_blank" rel="noopener"><img src="img/${f}.png" alt="${n} 화면" loading="lazy"></a><figcaption><b>${n}</b>${u?`<code>${u}</code>`:""}<p>${c}</p></figcaption></figure>`).join("")}</div></section>`).join("");
+</script>
+
+</body></html>

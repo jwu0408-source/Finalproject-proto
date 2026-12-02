@@ -1,0 +1,148 @@
+{
+ "i": 2,
+ "application_id": 119,
+ "assigned": {
+  "1": [
+   "m1-bip",
+   1
+  ],
+  "2": [
+   "m2-macro",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1-bip",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 50,
+   "total": 100,
+   "cnt": {
+    "AC": 50,
+    "WA": 50,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2-macro",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 59,
+   "total": 100,
+   "cnt": {
+    "AC": 59,
+    "WA": 41,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 112.6,
+ "q3": {
+  "problem_id": "llm-119",
+  "origin": "ai_live",
+  "grade": "L3",
+  "reason": "문서 유형 ∩ 약점 인접 유형 (Union Find)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 1,
+ "verify": [
+  {
+   "status": "done",
+   "detail": "1회차 통과"
+  }
+ ],
+ "critic_runs": 0,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [],
+ "level": "L3",
+ "q3_type": "unionfind",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 54.5 → 골드 4",
+   "at": 1794499037.5686653
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794499050.784841
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 생략 (겹친 유형 ['bfsdfs'] → generate)",
+   "at": 1794499060.590126
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794499144.0944965
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "1회차 통과",
+   "at": 1794499149.9669325
+  }
+ ],
+ "agent": {
+  "tool_calls": 4,
+  "llm_calls": 4,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "errors": [],
+  "decisions": [
+   {
+    "tool": "review_code",
+    "failed": false
+   },
+   {
+    "tool": "search_units",
+    "query": "DFS BFS 그래프 탐색, 해시 활용",
+    "top": [
+     "JDC-BE-03",
+     "JDC-BE-21",
+     "JDC-BE-22"
+    ],
+    "critic_required": false
+   },
+   {
+    "tool": "write_problem",
+    "docs": [
+     "JDC-BE-03",
+     "JDC-BE-21",
+     "JDC-BE-22"
+    ],
+    "attempt": 1
+   },
+   {
+    "tool": "verify_problem",
+    "verified": true,
+    "assigned": "llm-119"
+   }
+  ],
+  "rule_steps": [],
+  "tokens_in": 13618,
+  "tokens_out": 167,
+  "llm_seconds": 4.7,
+  "elapsed_s": 112.6
+ }
+}

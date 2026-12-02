@@ -1,0 +1,32 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 17776.33it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   5%|▍         | 19/393 [00:00<00:02, 147.71it/s]Loading weights:  12%|█▏        | 48/393 [00:00<00:01, 217.12it/s]Loading weights:  18%|█▊        | 71/393 [00:00<00:01, 211.91it/s]Loading weights:  24%|██▍       | 94/393 [00:00<00:01, 211.71it/s]Loading weights:  30%|██▉       | 116/393 [00:00<00:01, 161.66it/s]Loading weights:  58%|█████▊    | 226/393 [00:00<00:00, 410.27it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 518.51it/s]
+C:\big21\interview\.venv-app\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/202 [00:00<00:04, 41.51it/s]Loading weights:  70%|██████▉   | 141/202 [00:00<00:00, 748.51it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 707.50it/s]
+[    18s] 온프레미스 모델: qwen3.5:4b
+[    18s] 지원 건 10 상태 ('coding',)
+[    34s] 면접 시작. 첫 질문 payload 키: ['item', 'kind', 'kind_name', 'min_tier', 'phase', 'question', 'situation', 'topic', 'total', 'track']
+[    43s] 문항 1 [q1] 주제#0 답변유형=good (생성 9s, 639자) 질문: 오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스로 결정한 과정과 다른 선택지는 무엇이었는지 들려
+[    50s]    답변 처리 7s
+[    56s] 문항 2 [q2] 주제#0 답변유형=good (생성 6s, 486자) 질문: 함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?
+[    66s]    답변 처리 10s
+[    74s] 문항 3 [main] 주제#1 답변유형=good (생성 8s, 526자) 질문: 이 상황에서, 주문 API의 중복 요청 키와 상태 전이 경험을 바탕으로 결제 상태가 틀어지지 않게 하려면 무엇을 기준으로 어떻
+[    88s]    답변 처리 14s
+[    96s] 문항 4 [main] 주제#2 답변유형=good (생성 9s, 682자) 질문: 이 상황에서 지원자라면 원인을 어떤 순서로 좁혀 가고, 화면과 저장 데이터를 바로잡기 위해 어떻게 대응하시겠어요?
+[   109s]    답변 처리 13s
+[   118s] 문항 5 [main] 주제#3 답변유형=good (생성 9s, 651자) 질문: 이 상황에서 상담원 이관이 어떤 단계에서든 실패하거나 재시도되더라도 어긋나지 않으려면, 어떤 테스트 케이스를 먼저 만드시겠어요
+[   131s]    답변 처리 13s
+[   139s] 문항 6 [retry] 주제#3 답변유형=good (생성 7s, 433자) 질문: 이 상황에서 배포를 안전하게 진행하려면 배포 중 무엇을 추가로 확인하고, 어떤 신호가 보이면 멈추시겠습니까?
+[   151s]    답변 처리 13s
+[   157s] 문항 7 [main] 주제#4 답변유형=good (생성 6s, 308자) 질문: 이 상황에서 지원자라면 어떤 로그와 지표를 먼저 확인해 원인을 좁히겠습니까? 그렇게 판단한 근거도 말씀해 주세요.
+[   168s]    답변 처리 10s
+[   175s] 문항 8 [retry] 주제#4 답변유형=good (생성 7s, 477자) 질문: 고객 카드에는 승인이 두 건 있는데 쇼핑몰 주문은 한 건뿐입니다. 이 불일치만 보고, 결제 요청 한 건이 어떤 경로로 지나갔을
+[   188s]    답변 처리 13s
+[   199s] 문항 9 [main] 주제#5 답변유형=good (생성 11s, 867자) 질문: 이 상황에서 백엔드가 히트맵을 저장하고 API로 내려줄 때, 프론트엔드가 원본 위에 정확히 겹칠 수 있도록 어떤 입력 조건을 
+[   212s]    답변 처리 13s
+[   219s] 문항 10 [main] 주제#6 답변유형=good (생성 7s, 463자) 질문: 이 상황에서 알림이 중복인지 판단할 기준을 무엇으로 삼고, 그 기준을 어떤 자료구조와 방식으로 구현하시겠어요?
+[   238s]    답변 처리 18s
+[   238s] 면접 종료 (진행 10문항 응답)
+저장 완료. 불일치 0 문항 10

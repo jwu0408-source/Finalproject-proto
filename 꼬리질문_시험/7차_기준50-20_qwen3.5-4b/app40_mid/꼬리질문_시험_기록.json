@@ -1,0 +1,744 @@
+{
+ "application_id": 40,
+ "session_id": 86,
+ "thresholds": {
+  "deep": 50,
+  "low": 20,
+  "ce_min": 0.4,
+  "nli": [
+   0.3,
+   0.6
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.999,
+   "next_expected": "q2",
+   "next_actual": "q2",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 73,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "claim": "같은 평일 메뉴군을 기준으로 개선 전후 각 10일의 식재료 잔여량을 비교했습니다.",
+    "checks": [],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "resume",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "개선 전후 각 10일의 잔여량을 비교하셨는데, 메뉴군을 같은 평일 기준으로 맞추기로 한 이유와 비교하면서 어려웠던 점이 궁금합니다.",
+   "answer": "먼저 메뉴군의 평일을 동일하게 맞추기로 한 건, 서로 다른 요일에 발생한 데이터만 비교하면 계절이나 수요 패턴의 영향이 섞여 왜곡될 수 있기 때문입니다. 예를 들어 10일 후의 잔여량을 보면 월요일 기준과 금요일 기준을 혼용하면 주말 효과나 영업일수 차이로 불공정한 결론이 나오기 쉽죠. 그래서 저는 각 메뉴군별 평일을 동일하게 유지하면서, 그 기간 내의 요일 분포와 평균 판매량 차이를 먼저 분석했습니다. 다른 방법으로는 전체 기간을 무조건 동일하게 맞추는 것이 있는데, 이 경우 주말과 평일의 판매 패턴 차이가 비교 결과에 큰 왜곡을 일으킬 수 있다는 단점이 있어 선택하지 않았습니다. 실제로 계산 과정에서 가장 어려웠던 점은 각 메뉴군의 요일별 잔여량 변동성을 정확히 분리해내는 작업이었습니다. 특히 특정 메뉴가 금요일에만 급증하는 경우를 가정할 때, 이를 평일 평균에 반영하면 실제 운영 효율을 과소평가할 위험이 있었죠. 그래서 저는 단순 합계 계산 대신 요일별 가중치 적용 방식을 검토하고, 최종적으로 각 메뉴군별 요일별 잔여량의 표준편차를 계산하여 변동성을 정량화했습니다. 이 과정에서 예외 상황으로 특정 메뉴가 3 일 이상 휴무하는 경우를 가정했을 때, 해당 기간은 비교에서 제외하거나 가중치를 조정하는 검증 절차를 추가했습니다. 이렇게 하면 단순 비교의 오류를 줄이고, 실제 운영 환경에 더 가까운 통찰을 얻을 수 있었습니다.",
+   "comment": null,
+   "consistency": "일부 불일치",
+   "follow_check": "실제 2주 기록표에서 어떤 요일·메뉴군을 어떻게 짝지었는지, 표준편차나 가중치를 실제로 계산했는지 당시 표나 수치를 들어 설명하게 해 확인합니다."
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.001,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "value": null,
+    "deficit": "결핍 가치 없음 (1차 인계 없음)",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?",
+   "answer": "저는 프로젝트 중간에 팀원들과 데이터 분석 방향이 완전히 달라서 의견 충돌이 심했던 경험이 있습니다. 저는 통계적 유의성을 중시하는 반면, 동료들은 빠른 시장 반응을 우선시했습니다. 저는 먼저 각자의 근거를 정리한 후, '데이터 기반 의사결정'과 '시장 대응 속도'라는 두 가지 가치를 모두 고려할 수 있는 중간안을 제안했습니다. 구체적인 절차로는 A/B 테스트를 설계하여 2 주 동안 데이터를 수집하고 비교하는 방식을 선택했는데, 이는 추측에 의존하는 방식보다 객관적 근거가 명확하지만 초기 시간이 더 소요된다는 단점이 있었습니다. 반면 즉시 실행하는 방식은 빠르지만 검증이 부족해 리스크가 높았기 때문입니다. 저는 테스트 결과를 매주 회고会议上 공유하며 팀원들의 의견을 수렴했고, 결과적으로 데이터가 예상과 다르게 나왔을 경우에도 유연하게 전략을 수정할 수 있었습니다. 이 과정에서 우리는 서로의 관점을 존중하면서도 공통된 목표를 위해 협력하는 방식을 확립했습니다.",
+   "comment": null,
+   "consistency": "해당 없음",
+   "follow_check": "중간안 제안 후 최종 결정은 누가 어떻게 내렸는지, 본인 의견과 달랐다면 따랐는지, 결정 내용을 문서로 남기고 타 직무에 필요한 정보를 먼저 물어 공유했는지 구체 사례로 확인해 주세요."
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "topic": "FAC",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "34.00",
+   "ce": 0.995,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 34.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-FAC-3D#s6",
+     "kept": true,
+     "rank": 1
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 71,
+    "sit_len": 103,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "설비 이상 탐지 시스템에서 알림이 하루 수십 건씩 정비 담당자에게 전달되자, 담당자들이 알림을 끄거나 읽지 않게 되었습니다. 같은 설비에서 비슷한 알림이 짧은 시간에 반복되기도 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 6,
+    "accuracy": 13,
+    "evidence": 2,
+    "applicability": 13
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 알림 데이터를 백엔드에서 저장하고 조회할 때, 어떤 자료구조나 처리 방식을 선택하시겠습니까? 이유도 말씀해 주세요.",
+   "answer": "지금처럼 같은 설비에서 비슷한 알림이 짧은 시간에 반복되는 상황에서는 그냥 다 저장하면 서버가 무너질 수 있으니 우선 알림을 필터링해서 중복을 제거하는 게 중요해요. 보통은 시간이나 내용으로 확인하고 같은 건만 남기지만, 너무 복잡하게 만들면 오히려 실수가 생길 수 있으니까 일단 간단한 로직으로 처리하는 편이 좋다고 생각해요. 나중에 데이터가 쌓이면 다시 분석해 보겠지만, 지금은 알림을 과부하 없이 전달할 수 있는 방식이 가장 우선이에요.",
+   "comment": "중복 제거와 단순한 처리라는 방향은 알림 과다 문제와 맞지만(PRJ-FAC-3D#s6), 질문이 요구한 자료구조나 처리 방식을 구체적으로 답하지 않았다. 대안 비교, 트레이드오프, 근거 수치가 없어 깊이와 구체성이 매우 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "34.00",
+   "ce": 1.0,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 34.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-TKT-08-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-TKT-05-P#s1",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-TKT-01-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-TKT-10-P#s2",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "INC-TKT-03-P#s3",
+     "kept": true,
+     "rank": 5
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-TKT-08-P#s2",
+      "INC-TKT-08-P#s1",
+      "INC-TKT-08-P#s4",
+      "INC-TKT-08-P#s3",
+      "INC-TKT-05-P#s4"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 60,
+    "sit_len": 123,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "줄서기 서비스에서 결제 확인 요청이 지연되자 사용자가 같은 요청을 다시 보냈습니다. 그 뒤 동일한 주문이 두 번 생성되고 재고도 두 번 차감된 사례가 접수됐습니다. 로그에는 같은 결제 건의 요청이 여러 번 남아 있습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 7,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 11
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 지원자라면 원인을 어떤 순서로 좁혀 가겠습니까? 그리고 확인한 뒤 어떤 방식으로 대응하겠습니까?",
+   "answer": "일단 로그를 보면 같은 결제 건이 왜 여러 번 남았는지 먼저 확인하고, 그다음 주문 생성과 재고 차감 로직을 다시 한번 점검해 보겠습니다. 보통 이런 문제는 중복 처리 방지 기능이 제대로 작동하지 않았거나, 네트워크 지연 때문에 사용자가 요청을 반복해서 보낸 경우가 많아요. 원인을 파악한 뒤에는 해당 주문을 취소하고 재고를 되돌려주는 방식으로 대응하는 게 가장 안전할 것 같습니다.",
+   "comment": "원인 후보 방향은 현상과 맞지만 '보통 많다'는 일반론에 그치고, 확인 절차와 재발 방지 설계가 없어 깊이와 구체성이 매우 부족하다. 사후 조치도 주문 취소와 재고 복구뿐이라 중복 방지, 동시성, 재시도 안전성 같은 핵심을 짚지 못했다(INC-TKT-08-P#s5 상황에 적용하기에는 구체성이 모자람).",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "topic": "PAY",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "30.00",
+   "ce": 0.999,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 30.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-PAY-3A#s6",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-PAY-3C#s6",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-PAY-3A#s4",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-PAY-3D#s5",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-PAY-3B#s3",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 68,
+    "sit_len": 103,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "결제사는 승인·취소 결과를 응답과 별도로 알림으로 보냅니다. 알림은 늦게 오거나, 두 번 오거나, 순서가 바뀌어 올 수 있습니다. 예를 들어 취소 알림이 승인 알림보다 먼저 도착합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 5,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 9
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 알림을 받아 처리하는 로직을 검증하려면, 회귀 테스트로 어떤 케이스를 만들겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "결제 승인과 취소 알림이 늦게 오거나 순서가 뒤바뀌는 상황을 만들어서 테스트해야 해요. 왜냐하면 실제 서비스에서는 알림 도착 시간이 불규칙하고 순서가 바뀌는 경우가 많기 때문이죠. 단순히 알림을 받아 처리하는 로직만 확인하는 게 아니라, 이런 혼란스러운 상황에서도 올바르게 결과를 처리하는지 검증하는 게 중요하니까요.",
+   "comment": "질문 상황을 되풀이하는 수준으로, 구체적인 회귀 테스트 케이스와 기대 결과가 없어 깊이와 근거가 매우 부족하다. 방향은 틀리지 않지만, 근거 문서(PRJ-PAY-3A#s6)가 다루는 상태 변화 검증, 중복 처리, 보관 후 재처리 같은 현상에서 추론할 수 있는 핵심 케이스도 짚지 못했다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "topic": "MED",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "40.00",
+   "ce": 0.999,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 40.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-MED-09-P#s2",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-MED-07-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-MED-11-P#s2",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-MED-11-P#s3",
+      "INC-MED-11-P#s1",
+      "INC-MED-07-P#s1",
+      "INC-MED-11-P#s4",
+      "INC-MED-09-P#s1",
+      "INC-MED-09-P#s5",
+      "INC-MED-11-P#s5"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 78,
+    "sit_len": 123,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "새 촬영 장비 도입 후 한 촬영실의 이상 의심 표시 비율이 약 8%로, 다른 촬영실의 17~19%보다 크게 낮았습니다. 서버 오류와 지연은 없었고 처리량과 응답 시간도 평소와 같았으며, 판독의가 먼저 이상을 알아챘습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 8,
+    "accuracy": 13,
+    "evidence": 4,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 서비스 상태 지표로는 잡히지 않은 이 문제를 백엔드에서 빨리 발견하려면 어떤 값을 어떻게 감시하겠습니까? 이유도 말씀해 주세요.",
+   "answer": "일단 판독의가 먼저 알아챈 걸 보면 시각적 이상이나 특정 콘텐츠에 대한 문제일 가능성이 높아요. 서버 로그나 일반적인 성능 지표로는 잡히지 않았으니, 각 촬영실별로 '이상 표시된 프레임 수'를 실시간으로 집계해서 모니터링하는 게 좋겠어요. 다른 촬영실이 17~19%인데 우리 실은 8%라니, 이 비율 차이가 너무 크니까요. 단순히 숫자만 보는 게 아니라, 이상 표시가 발생한 프레임의 시간대나 영상 파일 ID 를 함께 추적하면 근본 원인을 더 빨리 찾을 수 있을 거예요.",
+   "comment": "촬영실 간 비율 차이를 단서로 본 점과 시간대·파일 ID 추적 제안은 문서(INC-MED-09-P#s2)의 현상과 맞는다. 그러나 감시 값이 절대 프레임 수여서 정확성이 떨어지고, 임계값·비교 기준·확률 분포 같은 구체적 방법과 대안 간 트레이드오프, 수치 근거가 없어 깊이와 구체성이 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "topic": "DRN",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "29.00",
+   "ce": 0.985,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 29.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-DRN-3#s6",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-DRN-3#s36",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-DRN-3#s34",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-DRN-3#s19",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-DRN-3#s20",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 78,
+    "sit_len": 137,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "점검 임무는 경로, 순서, 촬영 지점을 담습니다. 운영자가 임무를 만들면 서버가 금지 구역 통과 여부와 배터리 왕복 가능 여부를 검사한 뒤 드론에 내려 보냅니다. 임무는 5가지 상태를 가지며 한 드론에 여러 개가 쌓이면 대기열 순서로 실행합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 4,
+    "accuracy": 12,
+    "evidence": 2,
+    "applicability": 11
+   },
+   "min_tier": 3,
+   "question": "임무 생성 요청을 받을 때 경로가 비었거나 좌표가 범위를 벗어나는 등 비정상 입력이 들어올 수 있습니다. 어떤 경우를 어떻게 처리하겠습니까?",
+   "answer": "임무 생성 시 입력값이 이상하면 서버에서 먼저 검사해서 잘못된 임무를 드론에 내려 보내지 않도록 막겠습니다. 경로나 좌표가 틀린 건 그냥 무시하고 정상적인 임무만 실행하게 하겠어요. 혹시 여러 임무가 쌓여 있으면 대기열 순서대로 처리하되, 문제 있는 건 모두 걸러내면 되니까요.",
+   "comment": "서버에서 먼저 검증한다는 방향은 맞지만, 입력 유형 구분과 오류 응답이 없고 '무시'로 처리해 운영 관점에서 부적절하다. 대기열 언급도 질문과 연결되지 않았고 트레이드오프나 근거가 없다. 임무 서버가 안전성 검사 후 내려보낸다는 흐름(PRJ-DRN-3#s6)과 일부만 맞는다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "topic": "CSB",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "27.00",
+   "ce": 0.984,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 27.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-CSB-01-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-CSB-02-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-CSB-03-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-CSB-04-P#s6",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-CSB-03-P#s6",
+      "INC-CSB-01-P#s6",
+      "INC-CSB-02-P#s6"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 71,
+    "sit_len": 116,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "요금제 개편 뒤 챗봇이 이전 요금을 안내했습니다. 고객사는 새 문서 ID로 안내문을 올리고 기존 문서에는 폐기 표시만 했습니다. 두 버전은 금액만 다르고 본문이 거의 같으며, 조각에는 시행일 정보가 없습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 5,
+    "accuracy": 12,
+    "evidence": 1,
+    "applicability": 9
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 같은 내용의 문서 버전이 여럿 공존할 때 최신 문서만 조회되도록 하려면, 데이터와 API를 어떻게 설계하시겠습니까?",
+   "answer": "현재는 새 요금제 안내 문서를 가장 먼저 보여주고 있는데, 만약 과거에 더 높은 금액을 안내한 문서가 남아있다면 고객에게 혼란을 줄 수 있어요. 그래서 최신 버전만 조회되도록 하려면 데이터베이스에서 날짜를 기준으로 가장 최근의 기록을 항상 선택하는 로직을 넣어야 하고, API 호출 시에도 이 기준을 적용해서 항상 최신 정보를 전달해야 합니다.",
+   "comment": "방향(최신 문서만 반환)은 맞지만 '날짜 기준 최신 선택'이라는 일반론에 그쳤다. 새 문서 ID와 폐기 표시만 있는 상황, 시행일 정보가 없는 조각이라는 제약(INC-CSB-01-P#s5)과 맞지 않아 그대로 적용하기 어렵다. 설계의 구체성, 트레이드오프, 근거가 모두 부족해 낮게 평가한다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "topic": "FAC",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "30.00",
+   "ce": 0.905,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 30.00 는 20~50 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 71,
+    "sit_len": 107,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-19",
+    "followup": null,
+    "situation": "예약 시스템에서 같은 자원(기체·구역)에 대한 비행 예약 요청이 하루 수만 건 들어옵니다. 각 예약은 시작·종료 시각을 가지며, 새 요청이 기존 예약과 시간대가 겹치는지 즉시 판단해야 합니다.",
+    "type_pick": null,
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": true,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 3
+    }
+   },
+   "scores": {
+    "depth": 6,
+    "accuracy": 12,
+    "evidence": 2,
+    "applicability": 10
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 새 예약이 기존 예약과 겹치는지 판단하려면 어떤 방식으로 검사하겠습니까? 선택 이유와 시간 복잡도도 말씀해 주세요.",
+   "answer": "저는 우선 모든 기존 예약을 메모리에 저장하고, 새로운 요청이 들어올 때마다 그 목록을 순회하며 시작과 종료 시간을 비교하는 방식이 가장 직관적이고 구현하기 쉬울 것 같습니다. 이 방법은 코드를 작성할 때 논리적 오류를 줄일 수 있지만, 데이터가 많으면 검색 속도가 느려질 수 있습니다. 하지만 다른 복잡한 구조를 쓰면 오히려 실수가 생길까 봐 걱정되니까요. 결국 현재 시스템의 규모와 개발 기간을 고려하면 이 방식이 가장 안전하고 확실한 해결책이라고 생각합니다.",
+   "comment": "전체 순회 방식은 동작은 하지만 요청량이 많은 환경에서 확장성이 떨어지며, 요구된 시간 복잡도 설명이 빠졌다. 대안과 트레이드오프 비교 없이 '걱정된다'는 이유로 결정했고, 수치나 경험 같은 근거도 없어 전반적으로 낮은 점수다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "20.00",
+   "ce": 0.948,
+   "next_expected": "end",
+   "next_actual": "end",
+   "match": true,
+   "why": "10문항 도달",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-TKT-3#s11",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-TKT-3#s29",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-TKT-3#s3",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-TKT-3#s10",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-TKT-3#s38",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 88,
+    "sit_len": 107,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-05",
+    "followup": null,
+    "situation": "결제사가 결제 결과를 웹훅으로 보내 줍니다. 같은 알림이 여러 번 오거나 순서가 바뀌어 올 수 있고, 일부 결제는 알림이 오지 않습니다. 결제 건은 하루 수십만 건이며 상태는 계속 갱신됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": true,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 3
+    }
+   },
+   "scores": {
+    "depth": 3,
+    "accuracy": 9,
+    "evidence": 1,
+    "applicability": 7
+   },
+   "min_tier": 3,
+   "question": "알림이 누락된 결제를 일정 주기로 찾아 결제사에 조회해야 할 때, 하루 수십만 건 중 대상 건을 어떻게 효율적으로 고르겠습니까? 시간 복잡도도 말씀해 주세요.",
+   "answer": "알림이 안 온 결제 건은 그냥 일주일마다 전체 목록을 다시 받아오면 되겠어요. 수백만 건이라서 조금 느릴 수도 있지만, 다른 복잡한 방법을 생각하기엔 너무 어렵고 검증도 필요 없으니까요. 시간 복잡도는 O(N) 정도가 될 것 같네요.",
+   "comment": "전체 재조회 방식은 동작은 하겠지만, 질문이 요구한 '대상 건 선별'에 답하지 못했고 O(N)이라는 복잡도만 제시했다. 문서(PRJ-TKT-3#s11)의 '일정 시간 뒤 직접 조회해 상태를 맞춘다'는 흐름과 달리, 일주일 단위 전체 재조회는 지연이 커서 그대로 적용하기 어렵다. 검증이 필요 없다는 단정과 근거 부족으로 깊이와 구체성도 매우 낮다.",
+   "consistency": null,
+   "follow_check": null
+  }
+ ],
+ "mismatch": 0
+}

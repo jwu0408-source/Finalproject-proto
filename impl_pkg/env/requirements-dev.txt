@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8.0,<10
+pytest-asyncio>=0.23,<2
+langgraph-cli[inmem]>=0.4,<0.5    # langgraph dev 로 서브그래프 하나씩 확인

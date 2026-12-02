@@ -1,0 +1,45 @@
+# ── 비밀·개인 설정: 절대 올리지 않는다 ─────────────────────────
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# ── 가상환경·파이썬 캐시 ─────────────────────────────────────
+.venv/
+.venv-app/
+.venv-tts/
+__pycache__/
+*.pyc
+.pytest_cache/
+.langgraph_api/
+
+# ── 실행 중 생기는 것: 로그, 샌드박스, 내려받은 모델(약 1.6GB) ──────
+cache/
+
+# ── DB 백업·덤프: 파일 하나가 130MB가 넘어 GitHub 한도(100MB)를 넘고, 데이터가 들어 있다 ──
+backup/
+backups/
+*.dump
+
+# ── 내려받는 실행 파일 (각자 받는다) ─────────────────────────
+tools/cloudflared/
+
+# ── 만들어지는 산출물: 발송 메일 사본(응시 링크 토큰 포함), 화면 캡처, 음성 샘플 ──
+outbox/
+shots/
+tts_samples/
+
+# ── 압축 사본(옛 패치·백업) ──────────────────────────────────
+*.zip
+
+# ── 운영체제·편집기 ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ── 루트에 둔 설계·TRD 문서 사본(PDF·HTML): 용량이 크고 원본은 따로 있다 ──
+# 하위 폴더는 제외하지 않는다: 시험용 이력서 추천_이력서_시험/*.pdf(tests가 읽음), interview_app/web/static/**/*.html(앱 화면)
+/*.pdf
+/*.html
+!/index.html

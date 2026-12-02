@@ -1,0 +1,32 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 18593.59it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:00<00:04, 89.62it/s]Loading weights:   5%|▌         | 21/393 [00:00<00:03, 101.35it/s]Loading weights:  10%|▉         | 38/393 [00:00<00:02, 123.96it/s]Loading weights:  16%|█▌        | 63/393 [00:00<00:01, 165.32it/s]Loading weights:  20%|██        | 80/393 [00:00<00:01, 166.01it/s]Loading weights:  25%|██▍       | 97/393 [00:00<00:01, 155.05it/s]Loading weights:  29%|██▉       | 115/393 [00:00<00:01, 151.61it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 495.12it/s]
+C:\big21\interview\.venv-app\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/202 [00:00<00:04, 43.11it/s]Loading weights:  67%|██████▋   | 135/202 [00:00<00:00, 731.41it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 705.50it/s]
+[    18s] 온프레미스 모델: qwen3:8b
+[    18s] 지원 건 14 상태 ('coding',)
+[    34s] 면접 시작. 첫 질문 payload 키: ['item', 'kind', 'kind_name', 'min_tier', 'phase', 'question', 'situation', 'topic', 'total', 'track']
+[    66s] 문항 1 [q1] 주제#0 답변유형=good (생성 32s, 399자) 질문: 오더노트에서 조회 속도를 개선할 때 실행 계획을 비교하셨다고 했는데, 복합 인덱스를 고르기까지 어떤 후보를 비교했고 어떤 점이
+[    72s]    답변 처리 6s
+[    94s] 문항 2 [q2] 주제#0 답변유형=good (생성 22s, 331자) 질문: 함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?
+[   103s]    답변 처리 9s
+[   132s] 문항 3 [main] 주제#1 답변유형=good (생성 28s, 451자) 질문: 주문 API에서 중복 요청 키와 상태 전이를 다뤄 보신 경험을 바탕으로, 이 상황에서 결제 상태를 어떻게 정확히 맞출지 설계와
+[   145s]    답변 처리 14s
+[   177s] 문항 4 [main] 주제#2 답변유형=good (생성 31s, 495자) 질문: 지원자님이 이 장애를 맡았다면 원인을 어떤 순서로 좁혀 가시겠습니까? 그리고 먼저 어떤 대응을 하시겠습니까?
+[   188s]    답변 처리 12s
+[   212s] 문항 5 [retry] 주제#2 답변유형=good (생성 24s, 380자) 질문: 이 상황에서 하루치 기록으로 '비행 시간'을 계산할 때, 값이 비거나 순서가 어긋나거나 중복된 입력을 어떻게 처리할지 근거와 
+[   224s]    답변 처리 11s
+[   249s] 문항 6 [main] 주제#3 답변유형=good (생성 25s, 422자) 질문: 이 상황에서 진행 중 대화와 끝난 대화를 서로 다른 저장소에 둘 때, 대화가 끝나는 순간 데이터가 유실되거나 어긋나지 않게 어
+[   260s]    답변 처리 11s
+[   282s] 문항 7 [retry] 주제#3 답변유형=good (생성 22s, 386자) 질문: 복사 도중 서버가 멈췄다가 같은 대화를 다시 옮기게 되면, 기록 저장소에는 어떤 문제가 생길 수 있고 어떻게 막겠습니까?
+[   294s]    답변 처리 12s
+[   325s] 문항 8 [main] 주제#4 답변유형=good (생성 31s, 506자) 질문: 이 상황에서 로그와 지표 중 무엇을 먼저 보겠습니까? 어떤 문자열이나 값으로 중복 승인 건을 찾아낼지 근거와 함께 말씀해 주세
+[   339s]    답변 처리 14s
+[   367s] 문항 9 [main] 주제#5 답변유형=good (생성 28s, 416자) 질문: 이 상황에서 히트맵 저장·전달 API가 어떤 정보를 계약에 담아야 하나요? 잘못된 크기나 방향 입력은 어떻게 처리할지 말씀해 
+[   379s]    답변 처리 12s
+[   410s] 문항 10 [main] 주제#6 답변유형=good (생성 32s, 481자) 질문: 이 상황에서 '같은 원인의 알림'을 하나로 묶으려면 어떤 기준과 자료구조를 쓰겠습니까? 묶기 오류의 위험도 함께 말씀해 주세요
+[   429s]    답변 처리 18s
+[   429s] 면접 종료 (진행 10문항 응답)
+저장 완료. 불일치 0 문항 10

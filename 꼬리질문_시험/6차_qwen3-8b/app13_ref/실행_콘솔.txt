@@ -1,0 +1,33 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 16999.47it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   3%|▎         | 12/393 [00:00<00:03, 102.28it/s]Loading weights:  10%|█         | 41/393 [00:00<00:01, 195.25it/s]Loading weights:  16%|█▌        | 61/393 [00:00<00:02, 155.45it/s]Loading weights:  21%|██        | 81/393 [00:00<00:01, 165.40it/s]Loading weights:  25%|██▌       | 99/393 [00:00<00:01, 152.22it/s]Loading weights:  29%|██▉       | 115/393 [00:00<00:01, 152.46it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 485.99it/s]
+C:\big21\interview\.venv-app\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/202 [00:00<00:04, 40.60it/s]Loading weights:  70%|██████▉   | 141/202 [00:00<00:00, 742.60it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 703.05it/s]
+[    18s] 온프레미스 모델: qwen3:8b
+[    18s] 지원 건 13 상태 ('coding',)
+[    35s] 면접 시작. 첫 질문 payload 키: ['item', 'kind', 'kind_name', 'min_tier', 'phase', 'question', 'situation', 'topic', 'total', 'track']
+[    43s] 문항 1 [q1] 주제#0 답변유형=good (생성 8s, 941자) 질문: 오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스를 선택한 과정과 다른 후보를 두고 고민한 점을 
+[    51s]    답변 처리 7s
+[    57s] 문항 2 [q2] 주제#0 답변유형=good (생성 6s, 655자) 질문: 함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?
+[    67s]    답변 처리 10s
+[    75s] 문항 3 [main] 주제#1 답변유형=ref(참고자료 1101자) (생성 7s, 830자) 질문: 백엔드 API에서 중복 요청과 상태 전이를 다룬 경험을 바탕으로, 이 상황에서 결제 상태가 틀어지지 않게 어떤 기준으로 판단할
+[   172s]    답변 처리 98s
+[   196s] 문항 4 [f1] 주제#1 답변유형=good (생성 23s, 391자) 질문: 결제 상태를 결제 번호와 상태 변경 순서로 판단하는 방식이, 결제사 응답 지연으로 인한 중복 주문 문제에도 적용될 수 있을까요
+[   415s]    답변 처리 220s
+[   419s] 문항 5 [main] 주제#2 답변유형=mid (생성 3s, 325자) 질문: 지원자라면 이 상황에서 중복 실행의 원인을 어떤 순서로 좁혀 가고, 이미 실행된 임무는 어떻게 대응하시겠어요?
+[   431s]    답변 처리 12s
+[   433s] 문항 6 [main] 주제#3 답변유형=weak (생성 2s, 117자) 질문: 이 상황에서 주문 상태 전이와 데이터 제약을 다룬 경험을 바탕으로, 문서의 유효 여부를 어떤 기준으로 판정하고 어떻게 검증하시
+[   442s]    답변 처리 9s
+[   450s] 문항 7 [retry] 주제#3 답변유형=ref(참고자료 1563자) (생성 8s, 851자) 질문: 지원자라면 이 상황에서 원인을 어떤 순서로 좁혀 가고, 재발을 막기 위해 무엇을 먼저 점검하시겠어요?
+[   582s]    답변 처리 131s
+[   603s] 문항 8 [f1] 주제#3 답변유형=good (생성 21s, 370자) 질문: 이 상황에서 이관 요청 상태가 서버 메모리에만 저장돼서 발생한 문제라면, 어떤 시나리오에서 다시 발생할 수 있을까요?
+[   933s]    답변 처리 330s
+[   957s] 문항 9 [f2] 주제#3 답변유형=good (생성 25s, 448자) 질문: 방금 "이관 요청 상태가 서버 메모리에만 저장돼서 발생한 문제라면, 서버 재시작이나…"라고 하셨는데, 그 판단이 맞는지 어떤 
+[  1178s]    답변 처리 220s
+[  1185s] 문항 10 [main] 주제#4 답변유형=ref(참고자료 1363자) (생성 7s, 914자) 질문: 이 상황에서 이중 지급의 원인을 어떤 순서로 확인하고, 이미 나간 돈은 어떻게 대응하시겠습니까?
+[  1207s]    답변 처리 21s
+[  1207s] 면접 종료 (진행 10문항 응답)
+[  1281s] S3 종합평가 75s → {'graph_version': 's3-1', 'application_id': '13', 'phase': 'S3', 'report_id': '10', 'report_status': 'ok', 'conclusion': 'extra_interview', 'flags': ['missing:screening', 'missing:coding', 'missing:handoff', 'judge:verify_retry']}
+저장 완료. 불일치 0 문항 10

@@ -1,0 +1,711 @@
+{
+ "application_id": 15,
+ "session_id": 81,
+ "thresholds": {
+  "deep": 70,
+  "low": 40,
+  "ce_min": 0.4,
+  "nli": [
+   0.3,
+   0.6
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 1.0,
+   "next_expected": "q2",
+   "next_actual": "q2",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 75,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "resume",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "오더노트에서 주문 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스를 선택한 과정과 컬럼 순서를 정한 이유를 들려주시겠어요?",
+   "answer": "오더노트에서 주문 조회 속도를 개선하기 위해 복합 인덱스를 선택한 이유는, 주로 조회되는 컬럼이 여러 개이고, 단일 인덱스로는 효율적이지 않기 때문입니다. 컬럼 순서는 조회 빈도가 높고, 조건에 필수적인 컬럼을 먼저 배치했습니다. 예를 들어, 주문 번호와 고객 ID를 먼저 넣고, 나머지 컬럼을 뒤로 배치했습니다. 이는 조건절에서 먼저 걸러지는 컬럼이 먼저 오면 인덱스 탐색이 빠르기 때문입니다. 다른 방법으로는 단일 인덱스나 클러스터드 인덱스를 고려했지만, 복합 인덱스가 조합된 조건에 더 효과적이었습니다. 예외 상황으로는 인덱스가 너무 커져 성능이 저하될 수 있으므로, 정기적으로 인덱스 통계를 확인하고, 필요 시 분할하거나 재정의하는 방식으로 검증하고 있습니다.",
+   "comment": null,
+   "consistency": "판단 불가",
+   "follow_check": "개선 전후 실행 계획에서 어떤 변화(스캔 방식, 조회 행 수 등)가 있었는지, 실제 조회 조건과 최종 인덱스 컬럼 순서를 구체적으로 설명하게 하여 본인이 직접 수행했는지 확인하세요."
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.03,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "value": null,
+    "deficit": "결핍 가치 없음 (1차 인계 없음)",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?",
+   "answer": "이전 회사에서 팀원과 프로젝트 방향에 대해 의견이 달랐던 적이 있어요. 먼저 상대의 관점을 이해하기 위해 대화를 통해 이유를 듣고, 데이터나 이전 사례를 바탕으로 논의를 진행했어요. 서로의 의견을 종합해 중간 지점을 찾고, 팀 전체의 목표에 부합하는 방향으로 조정했어요. 다른 방법으로는 의견 차이를 무시하거나 강요하는 것이 있었지만, 그는 갈등을 야기할 수 있다고 판단해 피했습니다. 예외 상황에서는 의견이 너무 엇갈릴 경우, 외부 전문가의 조언을 참고해 결정했고, 결과적으로 팀의 협업이 원활하게 진행되었습니다.",
+   "comment": null,
+   "consistency": "해당 없음",
+   "follow_check": "실제로 겪은 한 가지 프로젝트 사례(상대의 직무, 쟁점, 본인이 정리해 공유한 선택지와 근거, 결정 후 본인 의견과 달랐을 때의 행동, 결정의 문서화 여부)를 구체적으로 물어 확인해 주세요."
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "39.00",
+   "ce": 0.976,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 39.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-TKT-3#s11",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-TKT-3#s38",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-TKT-3#s10",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-TKT-3#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-TKT-3#s29",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 78,
+    "sit_len": 110,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "티켓 예매 서비스에서 결제사는 결제 결과를 웹훅으로 보냅니다. 같은 알림이 여러 번 오거나 순서가 뒤바뀌어 도착하기도 하고, 일부 결제는 알림이 아예 오지 않습니다. 결제 상태는 일관되어야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 6,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 이전 백엔드 경험의 중복 요청 키나 상태 전이 규칙을 어떻게 응용해 결제 상태를 일관되게 유지할지, 근거와 함께 말씀해 주세요.",
+   "answer": "이전 경험에서 중복 요청 키를 사용해 같은 요청을 무시하고, 상태 전이 규칙으로 결제 단계를 제어했습니다. 결제 상태는 알림이 오는 순서와 상관없이 일관되게 관리되도록 설계했고, 알림이 없어도 데이터베이스 상태를 기준으로 처리했습니다.",
+   "comment": "방향은 맞지만 세 문장 수준의 일반론이고 구체적 구현과 근거가 없다. 중복·순서 문제는 키와 상태 전이로 대응한다는 점에서 PRJ-TKT-3#s11의 방식과 맞닿아 있다. 그러나 알림 누락을 'DB 기준'으로만 처리한다는 설명은 상태를 어떻게 맞추는지 빠져 있어 불완전하고, 깊이와 근거도 매우 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "topic": "TKT",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 3,
+   "retry_reason": "low",
+   "total": "38.00",
+   "ce": 0.144,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 38.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-TKT-11-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-TKT-04-P#s1",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-TKT-07-P#s4",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-TKT-04-P#s2",
+      "INC-TKT-11-P#s4",
+      "INC-TKT-04-P#s3",
+      "INC-TKT-04-P#s4",
+      "INC-TKT-07-P#s2",
+      "INC-TKT-11-P#s2",
+      "INC-TKT-07-P#s1"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 61,
+    "sit_len": 121,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-14",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "티켓 예매 서비스에서 예매가 많은 사용자의 '내 예매 내역' 조회가 평균 2.6초, 상위 5% 사용자는 6초까지 느려졌습니다. 예매 데이터는 계속 쌓이고 있고, 서비스는 운영 중이며 조회 쿼리 자체는 단순한 편입니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 7,
+    "accuracy": 15,
+    "evidence": 2,
+    "applicability": 14
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 지연 원인을 찾기 위해 어떤 순서로 무엇을 확인하시겠습니까? 그렇게 판단한 근거도 말씀해 주세요.",
+   "answer": "먼저 서버의 현재 부하 상태를 확인하고, 데이터베이스 쿼리 성능을 점검할 것입니다. 사용자 수가 늘어나면서 쿼리 처리 능력이 따라가지 못했을 수 있기 때문입니다. 이후에는 캐싱 메커니즘과 인덱스 설정을 확인해 보고, 필요하다면 서비스 구조를 개선할 계획입니다.",
+   "comment": "방향(DB 쿼리와 인덱스 점검)은 INC-TKT-11-P#s5의 현상과 어긋나지 않지만, 확인 방법과 근거가 거의 없는 일반론 나열이다. 사용자별 편차라는 핵심 단서를 짚지 못했고 트레이드오프와 수치도 없어 깊이와 구체성이 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "topic": "DRN",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "41.00",
+   "ce": 0.965,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 41.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-DRN-04-P#s4",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-DRN-07-P#s4",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-DRN-04-P#s3",
+      "INC-DRN-04-P#s1",
+      "INC-DRN-04-P#s2",
+      "INC-DRN-07-P#s3",
+      "INC-DRN-07-P#s2",
+      "INC-DRN-07-P#s1"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 66,
+    "sit_len": 109,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "situation": "스카이패스 운영 중 같은 경로의 임무 하나가 대기열에 두 번 등록되어 드론이 같은 임무를 중복 실행했습니다. 임무 생성 API가 같은 요청을 구분하지 못한 것으로 보입니다. 로그는 남아 있습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 8,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 임무가 중복 생성된 원인을 확인하려면 어떤 로그나 데이터를 보시겠어요? 그렇게 보는 이유도 말씀해 주세요.",
+   "answer": "임무 생성 요청의 시점과 요청자 정보를 확인하면 중복 요청이 있었는지 알 수 있을 것 같아요. 같은 요청이 반복되어 처리된 가능성이 있어서, 요청 시간과 사용자 ID 등을 비교해 보는 게 좋을 것 같아요.",
+   "comment": "요청 시각과 사용자 ID를 비교하겠다는 방향은 맞지만 매우 일반적이고 짧다. 같은 사용자가 같은 경로로 짧은 간격에 보낸 요청을 찾는 데는 쓸 수 있어 적용 가능성은 일부 인정된다(INC-DRN-04-P#s4). 다만 원인 가설을 나누지 않았고 중복을 구분할 기준이나 대기열 쪽 데이터도 말하지 않아 깊이와 근거가 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "topic": "CSB",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "33.00",
+   "ce": 0.977,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 33.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-CSB-3C#s1",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-CSB-3A#s2",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-CSB-3A#s3",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-CSB-3C#s2",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-CSB-3A#s1",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 71,
+    "sit_len": 127,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "말동무 대화 서버는 여러 대가 함께 돌아가며, 고객의 다음 메시지가 어느 서버로 갈지 알 수 없습니다. 같은 대화는 서버가 바뀌거나 페이지를 새로 열어도 끊김 없이 이어져야 하고, 끝난 대화는 품질 분석과 문의 대응에 쓰입니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 5,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 12
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 진행 중인 대화의 상태와 끝난 대화의 기록을 각각 어디에 어떤 기준으로 나눠 저장하시겠어요? 이유도 말씀해 주세요.",
+   "answer": "진행 중인 대화는 서버 간에 실시간으로 동기화되도록 저장하고, 끝난 대화는 대화 ID를 기준으로 분리해 저장합니다. 이렇게 하면 대화가 이어지고, 분석도 용이해집니다.",
+   "comment": "진행 중인 대화와 끝난 대화를 나눈다는 큰 방향은 맞고 질문과도 관련이 있다. 그러나 저장 위치, 나누는 기준, 이유, 트레이드오프가 거의 없고 '실시간 동기화'도 모호하다. 페이지 새로고침 재개나 중복 메시지 같은 상황 요구도 다루지 않아 근거 문서(PRJ-CSB-3C#s1)와 견줘 적용 가능성은 제한적이다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 7,
+   "kind": "retry",
+   "topic": "CSB",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 6,
+   "retry_reason": "low",
+   "total": "37.00",
+   "ce": 0.998,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 37.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 65,
+    "sit_len": 127,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "말동무 대화 서버는 여러 대가 함께 돌아가며, 고객의 다음 메시지가 어느 서버로 갈지 알 수 없습니다. 같은 대화는 서버가 바뀌거나 페이지를 새로 열어도 끊김 없이 이어져야 하고, 끝난 대화는 품질 분석과 문의 대응에 쓰입니다.",
+    "retry_reason": "low"
+   },
+   "scores": {
+    "depth": 6,
+    "accuracy": 15,
+    "evidence": 2,
+    "applicability": 14
+   },
+   "min_tier": 3,
+   "question": "고객이 채팅 중에 새로고침을 했는데, 다음 메시지가 다른 서버로 갔습니다. 대화가 끊기지 않으려면 무엇이 필요할까요?",
+   "answer": "대화가 끊기지 않으려면, 서버 간에 데이터를 실시간으로 공유하고, 고객의 메시지가 어느 서버로 가든 대화 상태를 유지할 수 있도록 해야 합니다. 대화 기록을 중앙 저장소에 저장해 두면 서버가 바뀌어도 이어질 수 있어요. 또한, 서버 간 동기화를 잘 해줘야 해요.",
+   "comment": "중앙 저장소에 상태를 두어 서버가 바뀌어도 대화를 잇는다는 큰 방향은 PRJ-CSB-3C#s1의 제약과 맞아 정확성과 적용 가능성은 부분 점수를 받는다. 다만 '서버 간 실시간 동기화'는 모호하고, 새로고침 시 같은 대화를 식별하는 방법과 저장 방식 선택의 이유, 트레이드오프가 없어 깊이가 매우 부족하다. 경험이나 수치 같은 확인 가능한 근거도 전혀 없다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "topic": "PAY",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "40.00",
+   "ce": 0.999,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 40.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-PAY-01-P#s1",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-PAY-02-P#s2",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-PAY-04-P#s1",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-PAY-05-P#s2",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-PAY-01-P#s2",
+      "INC-PAY-01-P#s3",
+      "INC-PAY-05-P#s1",
+      "INC-PAY-02-P#s1"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 61,
+    "sit_len": 122,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "연말 할인 행사 직후 결제 승인 게이트웨이에서 한 카드 결제사로 나간 결제 일부가 두 번 승인됐습니다. 쇼핑몰 주문은 한 건뿐이었고, 약 48분간 이어졌으며 다른 결제사에는 없었습니다. 결제 시도는 평소의 6배였습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 8,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 14
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 원인을 찾으려면 어떤 가설을 세우고 어떤 순서로 확인하시겠어요? 그 판단의 근거도 말씀해 주세요.",
+   "answer": "결제 시도가 평소의 6배나 되었고, 한 카드 결제사에서만 두 번 승인된 점을 보면, 결제 시스템의 오류나 결제사의 문제일 가능성이 높습니다. 먼저 결제 시스템 내부에서 결제 요청이 중복으로 전송되었는지 확인하고, 결제사 측에서 승인 응답이 중복으로 전달되지 않았는지 확인할 계획입니다. 이는 결제 시도의 급증과 특정 결제사에 집중된 현상이 유사한 사례이기 때문입니다.",
+   "comment": "내부 중복 전송과 결제사 응답 중복을 확인한다는 방향은 현상과 어긋나지 않지만, 원인을 좁히는 과정과 확인 수단이 거의 없다. 마지막 근거 문장은 '유사한 사례'라는 말만 되풀이해 논리가 약하다. 가설은 INC-PAY-01-P#s1의 현상(한 결제사만, 부하 급증, 주문 1건)과 부분적으로 맞지만 깊이와 구체성이 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "topic": "MED",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "28.00",
+   "ce": 0.917,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 28.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-MED-3#s2",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-MED-3#s34",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-MED-3#s6",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-MED-3#s43",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-MED-3#s28",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 74,
+    "sit_len": 119,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "루미스캔은 영상 분류 결과와 히트맵을 API로 제공합니다. AI연구팀이 학습에 쓴 전처리와 서비스의 전처리가 다르면 결과가 달라지고, 백엔드가 저장한 히트맵은 프론트가 원본 위에 같은 방향과 크기로 겹쳐야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 4,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 8
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 API 요청·응답의 경계값과 예외 입력 때문에 생길 수 있는 문제를 어떻게 막고 테스트하시겠어요? 이유도 말씀해 주세요.",
+   "answer": "API 요청 시 입력값을 체크해 잘못된 데이터는 거부하고, 예외 처리를 통해 오류 메시지를 반환해 문제를 방지할 계획입니다. 테스트에서는 다양한 입력값을 시도해 어떤 경우에 문제가 생기는지 확인하고, 정상적인 흐름도 검증할 것입니다. 이렇게 하면 시스템이 안정적으로 작동할 수 있습니다.",
+   "comment": "답변은 입력 검증과 예외 처리, 테스트라는 일반적인 원칙만 언급하며 틀린 내용은 없지만 어떤 입력이 왜 문제인지 구체적이지 않다. 전처리 일치와 히트맵 좌표 정합이라는 두 접점(PRJ-MED-3#s2)에 연결하지 못해 적용 가능성이 낮고, 근거와 깊이도 거의 없다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 10,
+   "kind": "retry",
+   "topic": "MED",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 9,
+   "retry_reason": "low",
+   "total": "27.00",
+   "ce": 0.995,
+   "next_expected": "end",
+   "next_actual": "end",
+   "match": true,
+   "why": "10문항 도달",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 73,
+    "sit_len": 119,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "루미스캔은 영상 분류 결과와 히트맵을 API로 제공합니다. AI연구팀이 학습에 쓴 전처리와 서비스의 전처리가 다르면 결과가 달라지고, 백엔드가 저장한 히트맵은 프론트가 원본 위에 같은 방향과 크기로 겹쳐야 합니다.",
+    "retry_reason": "low"
+   },
+   "scores": {
+    "depth": 4,
+    "accuracy": 12,
+    "evidence": 2,
+    "applicability": 9
+   },
+   "min_tier": 3,
+   "question": "추론 서버에 의료 영상이 업로드되는데, 파일 크기가 0바이트이거나 형식이 깨졌다면 첫 번째로 무엇을 확인하고 어떻게 응답하시겠어요?",
+   "answer": "파일 크기가 0바이트이거나 형식이 깨졌다면, 먼저 업로드된 파일이 정확히 전달되었는지 확인합니다. 문제가 있다면 사용자에게 파일 재업로드를 요청하고, 정상 파일이 들어오면 처리를 계속합니다.",
+   "comment": "답변은 파일 전달 확인과 재업로드 요청이라는 일반적인 수준에 그친다. 추론 서버(FastAPI)와 작업 대기열 구조에서 필요한 서버 측 검증, 오류 응답 설계, 대기열 진입 전 차단 같은 구체적 방법이 없다(PRJ-MED-3#s2). 트레이드오프나 근거, 경험 수치도 없어 전반적으로 낮은 점수를 준다.",
+   "consistency": null,
+   "follow_check": null
+  }
+ ],
+ "mismatch": 0
+}

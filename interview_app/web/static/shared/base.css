@@ -1,0 +1,31 @@
+/* 정돌 테크 채용 사이트 공통 스타일 (지원자·관리자 사이트가 같이 쓴다) */
+:root{--navy:#1b1440;--navy2:#2a1f66;--ink:#16181f;--mute:#5d6472;--line:#e3e5ec;--bg:#f6f7fb;--card:#fff;--accent:#4f46e5;--accent-soft:#e8e7fd;--orange:#f97316;
+  --ok:#15803d;--ok-soft:#dcf2e2;--bad:#c42525;--bad-soft:#fbe3e3;--warn:#a85d06;--warn-soft:#f8ead2;--idle:#d3d6df;--dark:#10111a;--dark2:#1a1d2c}
+*{box-sizing:border-box}body{margin:0;font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header.top{display:flex;align-items:center;gap:20px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.top b{font-size:18px}header.top a{color:var(--mute);text-decoration:none;font-size:14px}header.top .sp{flex:1}
+.logo{display:inline-block;width:26px;height:26px;border-radius:50%;background:linear-gradient(#2a1f66 55%,#f97316 55%);vertical-align:middle;margin-right:8px}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 16px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1080px;margin:0 auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.tag{display:inline-block;font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;margin-right:4px}
+h2{margin:0 0 12px}.mute{color:var(--mute);font-size:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input:not([type]),input[type=text],input[type=email],input[type=password],input[type=number],input[type=tel],input[type=search],input[type=date],input[type=datetime-local],input[type=url],textarea,select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;background:var(--idle)}.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.msg{padding:10px 14px;border-radius:8px;margin:10px 0;background:var(--accent-soft)}.msg.bad{background:var(--bad-soft);color:var(--bad)}.msg.ok{background:var(--ok-soft);color:var(--ok)}
+.wait{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60vh;gap:14px}.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--accent-soft);border-top-color:var(--accent);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+/* 담당관 결정 칸: 드롭다운이 표 안에서 눈에 띄게(선택값에 따라 색), 사유가 비면 빨간 테두리 */
+select.dec{width:auto;min-width:130px;font-weight:600;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);cursor:pointer}
+select.dec:has(option[value=pass]:checked){border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+select.dec:has(option[value=reject]:checked){border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+select.dec:has(option[value=hold]:checked){border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+input.need{border:2px solid var(--bad);background:var(--bad-soft)}
+/* 알림·결과 패널: 오른쪽 아래 고정 */
+.toast{position:fixed;right:20px;bottom:20px;z-index:60;width:min(580px,92vw);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(20,20,40,.25)}
+.toast .toast-x{position:absolute;top:4px;right:8px;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:var(--mute);padding:2px 6px}
+.toast .msg{padding-right:30px}
+
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}

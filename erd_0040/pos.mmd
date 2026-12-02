@@ -1,0 +1,128 @@
+erDiagram
+  algo_type {
+    text key PK
+    more other_columns_2
+  }
+  exam_window_log {
+    bigint log_id PK
+    text posting_code FK
+    more other_columns_6
+  }
+  gate_coding_by_grade {
+    text grade PK
+    more other_columns_2
+  }
+  grade_allowed_type {
+    integer version PK
+    text grade PK
+    text algo_key PK
+  }
+  hiring_policy {
+    smallint id PK
+    more other_columns_12
+  }
+  job_descriptions {
+    text posting_code PK
+    integer version PK
+    more other_columns_3
+  }
+  job_families {
+    text code PK
+    more other_columns_1
+  }
+  job_postings {
+    text posting_code PK
+    text job_family FK
+    more other_columns_22
+  }
+  posting_skills {
+    text posting_code PK
+    integer skill_id PK
+    more other_columns_1
+  }
+  rubrics {
+    text rubric_id PK
+    integer version PK
+    more other_columns_2
+  }
+  schedule_changes {
+    bigint change_id PK
+    bigint application_id FK
+    more other_columns_6
+  }
+  schedules {
+    bigint application_id PK
+    text kind PK
+    more other_columns_3
+  }
+  skill_aliases {
+    text alias PK
+    integer skill_id FK
+  }
+  skill_field_map {
+    text field_raw PK
+    more other_columns_1
+  }
+  skills {
+    integer skill_id PK
+    more other_columns_4
+  }
+  applications {
+    bigint application_id PK
+    bigint candidate_id FK
+    text posting_code FK
+    more other_columns_4
+  }
+  coding_problem {
+    text problem_id PK
+    integer version PK
+    text type FK
+    more other_columns_25
+  }
+  doc_chunks {
+    text chunk_id PK
+    text doc_id FK
+    text algo FK
+    more other_columns_13
+  }
+  llm_ranking_run {
+    text posting_code PK
+    integer version PK
+    bigint application_id FK
+    more other_columns_4
+  }
+  rank_comparison {
+    bigint comparison_id PK
+    text posting_code FK
+    bigint app_a FK
+    bigint app_b FK
+    more other_columns_11
+  }
+  resume_skill_items {
+    bigint resume_skill_id PK
+    text token_raw PK
+    integer skill_id FK
+  }
+  screening_evaluations {
+    bigint evaluation_id PK
+    bigint application_id FK
+    text rubric_id FK
+    integer rubric_version FK
+    more other_columns_11
+  }
+  job_postings ||--o{ exam_window_log : "posting_code"
+  algo_type ||--o{ grade_allowed_type : "algo_key"
+  job_postings ||--o{ job_descriptions : "posting_code"
+  job_families ||--o{ job_postings : "job_family"
+  job_postings ||--o{ posting_skills : "posting_code"
+  skills ||--o{ posting_skills : "skill_id"
+  applications ||--o{ schedule_changes : "application_id"
+  applications ||--o{ schedules : "application_id"
+  skills ||--o{ skill_aliases : "skill_id"
+  job_postings ||--o{ applications : "posting_code"
+  algo_type ||--o{ coding_problem : "type"
+  algo_type ||--o{ doc_chunks : "algo"
+  job_postings ||--o{ llm_ranking_run : "posting_code"
+  job_postings ||--o{ rank_comparison : "posting_code"
+  skills ||--o{ resume_skill_items : "skill_id"
+  rubrics ||--o{ screening_evaluations : "rubric_id,rubric_version"

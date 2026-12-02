@@ -1,0 +1,761 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "개선 전후 잔여량을 비교하실 때, 같은 평일 메뉴군을 기준으로 삼으신 이유와 비교하며 가장 신경 쓰신 점이 무엇인지 말씀해 주시겠어요?",
+   "answer": "요일이나 행사에 따라 식수가 크게 달라져서, 주말이나 특별 메뉴가 섞이면 개선 효과인지 단순한 변동인지 구분이 안 될 것 같아 평일 같은 메뉴군으로 맞췄습니다. 비교할 때 가장 신경 쓴 부분은 조건을 최대한 같게 두는 것이었고, 그래서 식수 인원이 비슷한 날끼리 보려고 했습니다. 그 결과 잔여량이 전반적으로 줄어드는 경향은 확인했지만, 기간이 길지 않고 날씨나 선호 메뉴 같은 변수까지 완전히 통제하지는 못해서 개선 효과라고 단정하기는 어렵다고 생각합니다. 다음에는 비교 기간을 더 늘리고 메뉴별 기록을 꾸준히 남겨 판단 근거를 보완하고 싶습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "같은 평일 메뉴군을 기준으로 개선 전후 각 10일의 식재료 잔여량을 비교했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.999,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "조리원 등 다른 역할의 동료와 일하다 방식에 대해 의견이 갈렸던 경험을 말씀해 주세요. 어떻게 정리해 공유했고, 결론이 난 뒤에는 어떻게 하셨나요?",
+   "answer": "급식 보조로 일할 때 조리원 선생님과 배식 순서를 두고 의견이 갈렸는데, 저는 아이들 대기 시간을 줄이려고 반찬을 먼저 담아 두자고 했고 선생님은 음식이 식을 수 있다고 반대하셨어요. 그래서 제 주장만 하기보다 각자 걱정하는 점을 적어서 보여드렸고, 국과 밥은 바로 담고 반찬만 미리 준비하는 절충안을 말씀드렸습니다. 선생님도 그 정도면 괜찮겠다고 하셔서 며칠 그렇게 해 봤는데, 대기가 조금 줄어든 느낌은 있었지만 정확히 측정해 보지는 못했습니다. 결론이 난 뒤에는 제 방식이 아니어도 정해진 대로 따랐고, 반찬이 식는다는 얘기가 나오면 바로 말씀해 달라고 부탁드려서 계속 확인했습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "COL",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.952,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "조리 현장에서 중요한 알림과 그렇지 않은 알림을 구분해 다뤄 본 경험을 바탕으로, 이 상황에서 담당자가 놓치지 않을 알림 방식을 어떻게 판단하시겠어요?",
+   "answer": "주방에서 일할 때 오븐 온도 경보와 냉장고 문 열림 경보가 계속 울리다 보니 나중엔 다들 무시하게 되는 걸 겪었습니다. 그래서 먼저 알림을 위험도별로 나눴습니다. 식품 안전에 바로 영향을 주는 것만 즉시 알리고, 나머지는 교대 때 한 번에 확인하게 했습니다. 이 경험을 바탕으로 보면, 같은 설비에서 짧은 시간에 반복되는 알림은 하나로 묶어서 \"몇 분간 몇 회 발생\" 형태로 한 번만 보내고, 설비가 멈출 수 있거나 안전과 직결된 이상만 별도 채널로 즉시 보내는 방식이 맞다고 판단합니다. 다만 저는 센서 시스템을 직접 다뤄 본 건 아니라서, 묶는 시간 기준이나 중요도 구분은 담당자 의견과 과거 알림 기록을 보고 조정해야 하고, 너무 많이 묶으면 진짜 이상을 늦게 알릴 위험이 있다는 점은 감안해야 합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "설비 센서 이상 탐지 시스템이 이상 신호마다 정비 담당자에게 알림을 보냅니다. 같은 설비에서 짧은 시간에 알림이 하루 수십 건씩 쌓이자 담당자들이 알림을 꺼 두거나 읽지 않게 되었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 69.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 16,
+    "accuracy": 24,
+    "evidence": 7,
+    "applicability": 22
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "지원자라면 이 상황에서 정산 화면의 집계 로직 중 어디를 먼저 의심하고, 어떤 순서로 원인을 좁혀 확인하시겠어요?",
+   "answer": "결제와 판매 기록이 정상이라면 원본 데이터보다는 정산 화면 쪽 집계 로직을 먼저 의심하겠습니다. 특히 취소·환불 건이 매출에서 제대로 빠지는지, 같은 주문이 중복으로 합산되는지, 수수료나 할인 같은 금액 필드를 잘못 더하는지를 우선 보겠습니다. 순서는 문제가 생긴 시간대의 주문 몇 건을 직접 뽑아 화면 금액과 원장을 대조해 차이가 나는 패턴을 찾고, 그 패턴이 확인되면 해당 집계 쿼리나 조건을 확인하는 방식으로 좁히겠습니다. 다만 6%라는 차이가 정확히 어느 항목에서 나오는지는 제가 직접 데이터를 열어봐야 알 수 있고, 예매 당일 트래픽 때문에 캐시나 집계 시점 지연 같은 다른 원인일 가능성도 배제하지 않고 같이 확인하겠습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "공연 예매 당일, 기획사 정산 화면의 매출이 실제보다 약 6% 많게 표시됐습니다. 담당자가 판매 좌석 수와 금액이 맞지 않는다고 알려 왔고, 실제 결제와 판매 기록에는 문제가 없었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 66.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 14,
+    "accuracy": 23,
+    "evidence": 6,
+    "applicability": 23
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 정정 기록이 쌓여도 잔액이 틀리지 않는지 확인하려면, 회귀 테스트에 어떤 케이스를 넣으시겠어요? 그 이유도 말씀해 주세요.",
+   "answer": "가장 먼저 넣을 케이스는 저장된 시점(스냅샷) 이전 기록에 대한 정정이 그 이후에 들어오는 경우입니다. 잔액을 스냅샷에 이후 기록만 더해 구하는 구조라서, 정정 기록이 이후 구간에 쌓이면 합계에 반영되지만 스냅샷 안에 이미 포함된 원래 금액은 그대로 남아 값이 어긋날 수 있다고 봤습니다. 그래서 스냅샷 시점 앞뒤로 정정을 각각 넣어 보고, 스냅샷을 쓴 결과와 처음부터 전체 기록을 합산한 결과가 같은지를 기준으로 비교하는 테스트를 만들겠습니다. 같은 항목에 정정이 여러 번 연달아 붙는 경우와, 정정으로 금액이 0이 되거나 부호가 바뀌는 경우도 넣을 것 같은데, 이건 상대적으로 예상 가능한 경계값이라서 넣는 정도입니다. 다만 실제 운영 데이터에서 어떤 순서와 빈도로 정정이 들어오는지는 제가 정확히 알지 못해서, 위 케이스들이 현실의 모든 경우를 덮는다고 장담하기는 어렵고 실제 사례를 받아 계속 추가해야 한다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "페이셈 원장은 한 번 저장한 기록을 수정하거나 삭제하지 않고, 잘못된 금액은 정정 기록을 새로 덧붙입니다. 계정 잔액은 특정 시점까지의 값을 저장해 두고 그 이후 기록만 더해 구합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 71.0,
+   "ce": 0.941,
+   "scores": {
+    "depth": 15,
+    "accuracy": 24,
+    "evidence": 7,
+    "applicability": 25
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "스냅샷 시점 이후 쌓이는 정정 기록이 합산에 반영되더라도 스냅샷 내 금액이 그대로 남아 어긋나는 경우, 이 회귀 테스트가 여전히 유효한지 고려하셨나요?",
+   "answer": "{\n  \"answer\": \"스냅샷 시점 이후 추가된 정정 기록이 합산에 반영되더라도 스냅샷 내 금액이 그대로 남아 있는 현상은, 해당 시점의 데이터 상태를 정확히 포착했음을 의미하므로 회귀 테스트의 유효성을 해치지 않습니다. 제가 경험한 판독 대기 목록이나 영상 캐시 문제처럼, 특정 순간의 화면 상태가 메모리 객체나 임시 저장 공간에 고정되는 경우를 고려하여, 스냅샷이 생성된那一刻의 데이터만 기준으로 삼는 것이 핵심입니다. 이는 실제 현장에서의 작업 순서표나 재고 관리와 같이 '특정 시점의 정확한 기록'을 확보하는 데 필수적인 접근 방식과 일치합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-24",
+    "repeat": {
+     "score": 0.276,
+     "prev_a": 0.158,
+     "prev_q": 0.118
+    },
+    "router": "concepts",
+    "analysis": "지원자는 스냅샷(체크포인트) 이후의 이벤트만 합산해 잔액을 계산하는 이벤트 소싱 구조에서, 스냅샷 이전 기록에 대한 소급 정정(보정 이벤트)이 스냅샷에 반영되지 않아 잔액 불일치가 생길 수 있다고 진단했다. 이를 검증하기 위해 스냅샷 시점 전후에 정정 이벤트를 각각 삽입하고, 스냅샷 기반 계산값과 전체 이벤트 리플레이 값이 일치하는지 비교하는 회귀 테스트를 제안했다. 동일 항목에 대한 연속 정정과 0 또는 부호 반전 같은 경계값 케이스도 부수적으로 포함했으나, 실제 운영 환경의 정정 발생 순서와 빈도는 파악하지 못해 커버리지에 한계가 있다고 인정했다. 소급 정정 시 스냅샷 무효화 및 재생성 같은 해결책, 선택지 간 트레이드오프, 정량 결과는 다루지 않았다.",
+    "concepts": [
+     "스냅샷(체크포인트)",
+     "이벤트 소싱",
+     "정정(보정) 이벤트",
+     "소급 정정"
+    ],
+    "followup": {
+     "premise": "지원자는 스냅샷 시점 전후에 정정 이벤트를 삽입하여 스냅샷 기반 계산값과 전체 이벤트 리플레이 값의 일치 여부를 검증하는 회귀 테스트를 제안했습니다.",
+     "based_on": "그래서 스냅샷 시점 앞뒤로 정정을 각각 넣어 보고, 스냅샷을 쓴 결과와 처음부터 전체 기록을 합산한 결과가 같은지를 기준으로 비교하는 테스트를 만들겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-PAY-2#s7": 0.558,
+     "INC-PAY-02#s6": 0.577
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-PAY-02#s6"
+    ],
+    "fusion_queries": [
+     "스냅샷(체크포인트)",
+     "이벤트 소싱",
+     "정정(보정) 이벤트",
+     "소급 정정"
+    ],
+    "gen_evidence_ids": [
+     "PRJ-PAY-2#s1",
+     "PRJ-PAY-2#s10",
+     "PRJ-PAY-2#s11",
+     "PRJ-PAY-2#s14",
+     "PRJ-PAY-2#s15",
+     "PRJ-PAY-2#s2",
+     "PRJ-PAY-2#s5",
+     "PRJ-PAY-2#s8"
+    ],
+    "eval_evidence_ids": [
+     "PRJ-PAY-2#s7",
+     "PRJ-PAY-2#s12",
+     "PRJ-PAY-2#s13",
+     "PRJ-PAY-2#s16",
+     "PRJ-PAY-2#s17",
+     "PRJ-PAY-2#s3",
+     "PRJ-PAY-2#s4",
+     "PRJ-PAY-2#s6",
+     "PRJ-PAY-2#s9",
+     "INC-PAY-02#s6",
+     "INC-PAY-02#s10",
+     "INC-PAY-02#s7",
+     "INC-PAY-02#s8",
+     "INC-PAY-02#s9"
+    ]
+   },
+   "total": 5.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 5,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 평균 비교로는 놓친 이상을 찾으려면 어떤 데이터와 비교 방식으로 원인을 좁히시겠어요? 그 이유도 말씀해 주세요.",
+   "answer": "평균 확률은 전체 분포가 비슷해도 기흉 양성처럼 소수 클래스의 경계 부근 케이스가 어긋나는 걸 가려버릴 수 있다고 생각해서, 변환 전후 모델에 같은 입력을 넣고 케이스 단위로 짝지어 비교하겠습니다. 구체적으로는 실제 운영에서 쓰이는 임계값 기준으로 판정이 뒤집힌 케이스를 뽑고, 기흉 양성 라벨이 있는 검증 데이터와 민감도가 떨어진 시점 이후의 운영 데이터를 함께 봐서 어떤 케이스가 놓치는지 유형을 나누겠습니다. 이유는 사전 시험이 아마 평균적인 데이터나 대표 샘플 위주였을 텐데, 작은 기흉이나 촬영 조건이 다른 영상처럼 꼬리 쪽 케이스에서만 변환 오차가 임계값을 넘길 수 있기 때문입니다. 다만 저는 이 방식이 원인을 좁히는 데는 도움이 되지만, 변환 문제인지 전처리나 입력 분포 변화 같은 다른 요인인지는 같은 입력으로 배포 환경과 원본 환경을 각각 돌려보는 확인까지 해야 확정할 수 있다고 봅니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "의료 영상 AI 서비스에서 모델을 변환해 배포한 뒤, 기흉 소견 민감도가 떨어졌습니다. 변환 전후 확률 평균 비교로는 차이가 거의 보이지 않았고, 사전 시험에서도 이상이 잡히지 않았습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 72.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 16,
+    "accuracy": 25,
+    "evidence": 7,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "변환 전후 동일 입력 재현 검증 후에도 원인 규명이 안 된다면, 운영 데이터의 시간적·공간적 변동성이나 임계값 설정 자체를 변수로 삼아 어떤 추가 분석을 진행하시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-06",
+    "repeat": {
+     "score": 0.114,
+     "prev_a": 0.1,
+     "prev_q": 0.014
+    },
+    "router": "concepts",
+    "analysis": "평균 출력 확률 비교는 분포가 유사해도 기흉 양성 같은 소수 클래스의 결정 경계 부근 샘플에서 발생하는 성능 저하(민감도 하락)를 가릴 수 있다고 보고, 모델 변환(양자화·컨버전 등) 전후에 동일 입력을 투입해 샘플 단위 paired 비교를 수행하는 접근을 제시했다. 운영 임계값 기준 예측 라벨 flip 케이스를 추출하고, 라벨이 있는 검증 데이터와 민감도 하락 시점 이후의 운영 데이터를 함께 사용해 오류 유형을 층화 분석하며, 소형 병변·촬영 조건 차이 같은 long-tail 케이스에서 변환 오차가 임계값을 넘는 가설을 세웠다. 다만 변환 오차와 전처리 불일치·입력 분포 변화(data drift)를 분리하기 위한 배포 환경 대 원본 환경 동일 입력 재현 검증은 후속 단계로 언급하는 데 그쳤고, 허용 오차 기준이나 구체적 지표·수치 같은 정량적 판단 근거와 대안 간 트레이드오프는 제시되지 않았다.",
+    "concepts": [
+     "모델 변환 전후 paired 비교",
+     "소수 클래스 민감도(recall) 저하",
+     "결정 경계 부근 샘플 분석",
+     "운영 임계값 기반 예측 flip 추출"
+    ],
+    "followup": {
+     "premise": "지원자는 변환 환경과 원본 환경의 동일 입력 재현 검증을 제안했습니다.",
+     "based_on": "다만 저는 이 방식이 원인을 좁히는 데는 도움이 되지만, 변환 문제인지 전처리나 입력 분포 변화 같은 다른 요인인지는 같은 입력으로 배포 환경과 원본 환경을 각각 돌려보는 확인까지 해야 확정할 수 있다고 봅니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-MED-2#s1": 0.48,
+     "INC-MED-04#s7": 0.771
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "PRJ-MED-2#s1"
+    ],
+    "fusion_queries": [
+     "모델 변환 전후 paired 비교",
+     "소수 클래스 민감도(recall) 저하",
+     "결정 경계 부근 샘플 분석",
+     "운영 임계값 기반 예측 flip 추출"
+    ],
+    "gen_evidence_ids": [
+     "INC-MED-04#s1",
+     "INC-MED-04#s11",
+     "INC-MED-04#s2",
+     "INC-MED-04#s3",
+     "INC-MED-04#s4",
+     "INC-MED-04#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-MED-04#s7",
+     "INC-MED-04#s10",
+     "INC-MED-04#s6",
+     "INC-MED-04#s8",
+     "INC-MED-04#s9",
+     "PRJ-MED-2#s1",
+     "PRJ-MED-2#s11",
+     "PRJ-MED-2#s13",
+     "PRJ-MED-2#s15",
+     "PRJ-MED-2#s17",
+     "PRJ-MED-2#s19",
+     "PRJ-MED-2#s21",
+     "PRJ-MED-2#s23",
+     "PRJ-MED-2#s25",
+     "PRJ-MED-2#s27",
+     "PRJ-MED-2#s29",
+     "PRJ-MED-2#s3",
+     "PRJ-MED-2#s31",
+     "PRJ-MED-2#s5",
+     "PRJ-MED-2#s7",
+     "PRJ-MED-2#s9"
+    ]
+   },
+   "total": 68.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 10,
+    "applicability": 18
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 임무 로그로 두 시설을 공정하게 비교하려면 어떤 기준으로 임무를 묶고, 어떤 자료구조와 처리 방식을 쓰시겠어요? 이유도 말씀해 주세요.",
+   "answer": "먼저 임무를 조명 조건, 바닥 재질, 동시 비행 대수 구간, 임무 유형(경로 길이나 작업 종류)으로 묶어서 같은 조건끼리 비교해야 한다고 생각합니다. 공장이 낮은 이유가 시설 자체 때문인지 조건 차이 때문인지 분리하려는 것이고, 조건이 겹치는 구간에서도 격차가 남는지를 보면 고객에게 설명하기가 쉽습니다. 처리는 수십만 건이라 시설과 조건 키를 기준으로 파일이나 DB에서 한 번 훑으며 집계하는 방식이면 충분하고, 조건 조합을 키로 하는 해시맵에 시도 수와 완료 수를 쌓아 구간별 완료율을 구하겠습니다. 다만 공장에 특정 조건 조합이 거의 없으면 비교 자체가 어려워서 그 구간은 표본이 부족하다고 따로 표시해야 하고, 로그에 기록되지 않은 요인(예: 작업 난이도)은 통제하지 못한다는 한계도 고객에게 같이 말씀드리겠습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "창고와 공장 두 시설의 드론 임무 완료율을 비교하는데, 공장이 눈에 띄게 낮게 나옵니다. 두 시설은 조명, 바닥 재질, 동시 비행 대수가 다르고, 고객에게 비교 결과를 설명해야 합니다. 임무 로그는 시설별로 수십만 건 쌓여 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 73.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 17,
+    "accuracy": 25,
+    "evidence": 6,
+    "applicability": 25
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "두 드론이 같은 임무를 연속으로 실행하며 배터리 소모로 후속 임무가 취소된 사례를 고려할 때, 조건별 집계 방식과 함께 중복 비행 감지 및 재배치 자동화 문제를 어떻게 접근하시겠습니까?",
+   "answer": "{\n  \"role\": \"interview_response\",\n  \"question\": \"두 드론이 같은 임무를 연속으로 실행하며 배터리 소모로 후속 임무가 취소된 사례를 고려할 때, 조건별 집계 방식과 함께 중복 비행 감지 및 재배치 자동화 문제를 어떻게 접근하시겠습니까?\",\n  \"answer\": \"드론의 임무 데이터와 현장 작업 흐름을 통합 관리하는 시스템이 필요하다고 생각합니다. 드론 비행 로그와 발주 내역을 Excel 기반의 대장 자료로 연결해, 특정 지역이나 시간대에서의 중복 비행 패턴을 조건별로 집계하고 시각화할 수 있어야 합니다. 이를 통해 두 번째 임무가 생성되기 전에 자동으로 경고가 발생하거나, 배터리 잔량과 함께 재배치 우선순위를 자동 계산하는 로직을 도입해야 합니다. 최종적으로는 현장 공유 기능을 활용하여 운영자가 실시간으로 문제를 확인하고 대응할 수 있도록 시스템을 최적화하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-02",
+    "repeat": {
+     "score": 0.053,
+     "prev_a": 0.04,
+     "prev_q": 0.013
+    },
+    "router": "concepts",
+    "analysis": "교란 변수(조명 조건, 바닥 재질, 동시 비행 대수 구간, 임무 유형)를 기준으로 임무 로그를 층화(stratification)하고, 동일 조건 계층 안에서 시설 간 완료율을 비교해 시설 효과와 조건 효과를 분리하는 접근이다. 처리는 단일 패스(one-pass) 배치 집계로 하며, 조건 조합 복합키 기반 해시맵에 시도 수·완료 수를 누적해 계층별 완료율을 산출한다. 계층 간 공통 지지(overlap) 부족 시 표본 부족 구간을 별도 표시하고 미관측 교란 변수는 한계로 고지하나, 계층별 결과를 합산하는 표준화 방식, 통계적 유의성·신뢰구간 평가, 대안 기법 간 트레이드오프, 수치 근거는 다루지 않았다.",
+    "concepts": [
+     "층화 분석(stratification)",
+     "교란 변수 통제",
+     "조건 매칭 비교",
+     "연속형 변수 구간화(binning)"
+    ],
+    "followup": {
+     "premise": "지원자는 조건 조합을 키로 하는 해시맵에 데이터를 누적하여 집계하는 방식을 제안했습니다.",
+     "based_on": "처리 는 수십만 건이라 시설과 조건 키 를 기준으로 파일이나 DB 에서 한 번 훑으며 집계하는 방식이면 충분하고, 조건 조합 을 키 로 하는 해시맵 에 시도 수 와 완료 수 를 쌓아 구간별 완료율을 구하겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-DRN-08#s6": 0.513,
+     "INC-DRN-04#s10": 0.547
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-DRN-08#s6"
+    ],
+    "fusion_queries": [
+     "층화 분석(stratification)",
+     "교란 변수 통제",
+     "조건 매칭 비교",
+     "연속형 변수 구간화(binning)"
+    ],
+    "gen_evidence_ids": [
+     "INC-DRN-04#s1",
+     "INC-DRN-04#s11",
+     "INC-DRN-04#s2",
+     "INC-DRN-04#s3",
+     "INC-DRN-04#s4",
+     "INC-DRN-04#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-DRN-04#s10",
+     "INC-DRN-04#s6",
+     "INC-DRN-04#s7",
+     "INC-DRN-04#s8",
+     "INC-DRN-04#s9",
+     "INC-DRN-08#s6",
+     "INC-DRN-08#s10",
+     "INC-DRN-08#s7",
+     "INC-DRN-08#s8",
+     "INC-DRN-08#s9"
+    ]
+   },
+   "total": 25.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 5,
+    "accuracy": 10,
+    "evidence": 5,
+    "applicability": 5
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 43.3,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1960,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4300,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1900,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4430,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3120,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6660,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2850,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7670,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3160,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7370,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4150,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 17940,
+   "retries": 0
+  },
+  {
+   "purpose": "fu_fix:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 3280,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 29110,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3530,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6810,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6350,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 15360,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 37480,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3510,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8090,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5520,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 15500,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 23250,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 10370,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T02",
+ "run": 3,
+ "persona": "medium",
+ "application_id": 58,
+ "seconds": 302.2,
+ "answer_latency_s": [
+  7.2,
+  8.9,
+  11.7,
+  12.8,
+  37.8,
+  34.6,
+  33.4,
+  42.8,
+  33.7,
+  34.7
+ ]
+}

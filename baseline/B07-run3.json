@@ -1,0 +1,571 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "잘못된 날짜와 빈 금액을 자동으로 채우지 않고 확인 목록에 남기기로 정하셨는데, 그렇게 결정한 이유와 고민했던 다른 방법이 있었는지 들려주실 수 있을까요?",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"잘못된 날짜와 빈 금액을 자동으로 채우지 않고 확인 목록에 남기기로 정하셨는데, 그렇게 결정한 이유와 고민했던 다른 방법이 있었는지 들려주실 수 있을까요?\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "잘못된 날짜와 비어 있는 금액은 자동으로 채우지 않고 확인 목록에 남겼습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "본인이 만든 기능이나 도구를 다른 사람이 쓰기 시작한 뒤에, 직접 기록이나 사용 현황을 살피다 문제를 발견한 경험을 말씀해 주세요. 그 뒤 어떻게 하셨나요?",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"본인이 만든 기능이나 도구를 다른 사람이 쓰기 시작한 뒤에, 직접 기록이나 사용 현황을 살피다 문제를 발견한 경험을 말씀해 주세요. 그 뒤 어떻게 하셨나요?\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "OWN",
+    "followup": null,
+    "ref_value": "OWN",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 내역을 나누어 받는 방식을 설계한다면, 어떤 기준으로 다음 묶음을 가져오게 하겠습니까? 행이 겹치거나 빠질 가능성도 함께 말씀해 주세요.",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"정산 화면에서 큰 판매자의 거래 내역이 수십만 행이고, 조회 중에도 새 거래가 들어오는 상황에서 내역을 나누어 받는 방식을 설계할 때 어떤 기준으로 다음 묶음을 가져오게 하겠습니까? 또한 행이 겹치거나 빠질 가능성도 함께 말씀해 주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "정산 화면에서 큰 판매자는 한 달 거래 내역이 수십만 행입니다. 판매자가 내역을 조회하는 도중에도 새 거래가 계속 들어옵니다. 전체 내역은 파일로도 내려받을 수 있어야 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 0.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": 3,
+   "question": "이 상황에서 원인을 찾기 위해 어떤 데이터를 어떤 순서로 비교해 보겠습니까? 그렇게 판단한 근거도 말씀해 주세요.",
+   "answer": "{\"role\": \"interviewer\", \"question\": \"이 상황에서 원인을 찾기 위해 어떤 데이터를 어떤 순서로 비교해 보겠습니까? 그렇게 판단한 근거도 말씀해 주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "월초 마감 검증에서 판매자 미지급금 계정 잔액과 1월 지급 금액 합계가 맞지 않았습니다. 판매자 1,058명이 1~14원씩 차이 났고, 지급은 예정대로 나갔으며 판매자 문의는 없었습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 2.0,
+   "ce": 0.779,
+   "scores": {
+    "depth": 0,
+    "accuracy": 1,
+    "evidence": 0,
+    "applicability": 1
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 하루치가 빠진 원인으로 의심되는 입력값이나 경계 조건을 꼽고, 이를 확인할 테스트 입력 예시를 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"서버 시간 (UTC) 과 집계 기준 시간 (한국 시각) 의 차이를 고려하지 않은 경우, 날짜 경계 근처의 데이터가 다음 날로 잘못 분류되어 빠질 수 있습니다. 이를 확인하기 위해 UTC 로 23:59:59 에 기록된 데이터와 한국 시각으로 00:00:00 에 기록된 데이터를 동시에 입력하여 집계 결과를 비교하는 테스트를 수행해야 합니다.\",\n  \"reasoning\": \"지원자의 경험 부족과 모호한 답변을 보완하기 위해, 구체적인 시간대 차이 (UTC vs 한국) 와 날짜 경계 문제를 명확히 지적하고, 이를 검증할 수 있는 구체적인 테스트 시나리오 (경계값 데이터 입력) 를 제시했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "의료 영상 처리 서비스에서 일일 처리량 보고서의 특정 날짜 집계가 실제보다 하루치 적게 나왔습니다. 서버는 UTC로 시각을 저장하고, 집계는 한국 시각 기준 날짜별로 이루어집니다. 처리 작업 자체는 정상이었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 45.0,
+   "ce": 0.914,
+   "scores": {
+    "depth": 8,
+    "accuracy": 16,
+    "evidence": 4,
+    "applicability": 17
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 조금씩 도착하는 텍스트를 문장 단위로 나누려면 어떻게 구현하시겠습니까? 문장이 중간에 끊겨 도착하는 경우도 말씀해 주세요.",
+   "answer": "{\"role\": \"user\", \"content\": \"경험이 얕은 지원자입니다. 일반론 위주로 모호하게, 1~2문장으로 짧게 답하고 질문의 핵심을 놓치기도 합니다.\\n지원자 배경: 매출 자료 취합, 재고 대장 관리, 월간 보고서 작성 / 기술: Python, Pandas, CSV, Excel, 기재사항 없음, 로컬 CSV 파일, 함수 분리, 입력 검증, 오류 파일\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 챗봇 서버는 LLM 답변을 다 만들 때까지 기다리지 않고 만들어지는 대로 조금씩 고객 화면에 보냅니다. 응답 검사기는 이 답변을 문장 단위로 나누어 검사하고, 통과하지 못하면 안내 문구로 바꿉니다.\\n질문: 이 상황에서 조금씩 도착하는 텍스트를 문장 단위로 나누려면 어떻게 구현하시겠습니까? 문장이 중간에 끊겨 도착하는 경우도 말씀해 주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "챗봇 서버는 LLM 답변을 다 만들 때까지 기다리지 않고 만들어지는 대로 조금씩 고객 화면에 보냅니다. 응답 검사기는 이 답변을 문장 단위로 나누어 검사하고, 통과하지 못하면 안내 문구로 바꿉니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 4.0,
+   "ce": 0.988,
+   "scores": {
+    "depth": 0,
+    "accuracy": 2,
+    "evidence": 0,
+    "applicability": 2
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 6,
+   "question": "답변이 \"안녕하세요. 환불은\"까지만 도착했다면, 이 문장을 검사기에 넘겨도 되는지 어떻게 판단하시겠습니까?",
+   "answer": "{\"answer\": \"현재 응답이 불완전한 상태이므로 검사기를 통과할 수 없으며, 이를 안내 문구로 대체해야 합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "챗봇 서버는 LLM 답변을 다 만들 때까지 기다리지 않고 만들어지는 대로 조금씩 고객 화면에 보냅니다. 응답 검사기는 이 답변을 문장 단위로 나누어 검사하고, 통과하지 못하면 안내 문구로 바꿉니다.",
+    "retry_reason": "low"
+   },
+   "total": 15.0,
+   "ce": 0.284,
+   "scores": {
+    "depth": 3,
+    "accuracy": 6,
+    "evidence": 1,
+    "applicability": 5
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 확인 필요 주문을 정리한 뒤 결제 성공·실패 건수와 금액을 집계한다면, 어떤 자료구조와 방식으로 구현하겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 얕은 지원자입니다. 일반론 위주로 모호하게, 1~2문장으로 짧게 답하고 질문의 핵심을 놓치기도 합니다.\\n지원자 배경: 매출 자료 취합, 재고 대장 관리, 월간 보고서 작성 / 기술: Python, Pandas, CSV, Excel, 기재사항 없음, 로컬 CSV 파일, 함수 분리, 입력 검증, 오류 파일\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 티켓 예매 서비스에서 한 결제사의 응답이 20 분간 늦어져 주문 약 2,300 건이 '확인 필요' 상태가 됐습니다. 이후 약 1 시간 동안 정리가 이어졌고, 고객센터에는 '돈은 빠졌는데 표가 없다'는 문의가 약 900 건 들어왔습니다.\\n질문: 이 상황에서 확인 필요 주문을 정리한 뒤 결제 성공·실패 건수와 금액을 집계한다면, 어떤 자료구조와 방식으로 구현하겠습니까?\\n\\n<|im_end|>assistant\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "티켓 예매 서비스에서 한 결제사의 응답이 20분간 늦어져 주문 약 2,300건이 '확인 필요' 상태가 됐습니다. 이후 약 1시간 동안 정리가 이어졌고, 고객센터에는 '돈은 빠졌는데 표가 없다'는 문의가 약 900건 들어왔습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 0.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 8,
+   "question": "주문 2,300건이 담긴 CSV 파일이 있다고 해 보죠. 결제 성공과 실패 건수를 세려면, 가장 먼저 파일에서 무엇을 확인하시겠어요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 얕은 지원자입니다. 일반론 위주로 모호하게, 1~2문장으로 짧게 답하고 질문의 핵심을 놓치기도 합니다.\\n지원자 배경: 매출 자료 취합, 재고 대장 관리, 월간 보고서 작성 / 기술: Python, Pandas, CSV, Excel, 기재사항 없음, 로컬 CSV 파일, 함수 분리, 입력 검증, 오류 파일\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 티켓 예매 서비스에서 한 결제사의 응답이 20 분간 늦어져 주문 약 2,300 건이 '확인 필요' 상태가 됐습니다. 이후 약 1 시간 동안 정리가 이어졌고, 고객센터에는 '돈은 빠졌는데 표가 없다'는 문의가 약 900 건 들어왔습니다.\\n질문: 주문 2,300 건이 담긴 CSV 파일이 있다고 해 보죠. 결제 성공과 실패 건수를 세려면, 가장 먼저 파일에서 무엇을 확인하시겠어요?\\n\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "티켓 예매 서비스에서 한 결제사의 응답이 20분간 늦어져 주문 약 2,300건이 '확인 필요' 상태가 됐습니다. 이후 약 1시간 동안 정리가 이어졌고, 고객센터에는 '돈은 빠졌는데 표가 없다'는 문의가 약 900건 들어왔습니다.",
+    "retry_reason": "low"
+   },
+   "total": 3.0,
+   "ce": 0.995,
+   "scores": {
+    "depth": 0,
+    "accuracy": 2,
+    "evidence": 0,
+    "applicability": 1
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 날짜·드론·임무로 찾은 기록을 정렬해 보여 줄 때, 어떤 정렬 기준을 쓰겠습니까? 같은 값이 있을 때의 처리도 말씀해 주세요.",
+   "answer": "{\"role\": \"interview_candidate\", \"question\": \"관제 화면에서 지난 비행 기록을 날짜·드론·임무별로 조회할 때, 기록이 많고 실시간으로 추가되는 상황에서 정렬 기준과 같은 값 처리 방식을 어떻게 설정하시겠습니까?\", \"answer\": \"실시간 데이터가 계속 추가되므로 '최신 기록 우선'을 기본 정렬 기준으로 삼아 가장 최근 비행 데이터를 화면 상단에 배치하겠습니다. 동일한 날짜·드론·임무 조합이 있을 경우, 시간 순서로 정렬하여 상세 정보를 확인하게 하도록 설정합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-05",
+    "followup": null,
+    "situation": "관제 화면에서 지난 비행 기록을 날짜·드론·임무별로 조회합니다. 기록이 많아 한 번에 다 주지 못하고 나눠 보내는데, 조회 중에도 새 기록이 계속 추가됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 29.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 5,
+    "accuracy": 12,
+    "evidence": 2,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 5.8,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2330,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3570,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1860,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2920,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2680,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3990,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2490,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4310,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3380,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6510,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3280,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5480,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3180,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6470,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3200,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3960,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2420,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4700,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2400,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5380,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8860,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "B07",
+ "run": 3,
+ "persona": "weak",
+ "application_id": 27,
+ "seconds": 152.8,
+ "answer_latency_s": [
+  6.2,
+  6.8,
+  7.7,
+  8.8,
+  11.3,
+  10.0,
+  10.9,
+  7.8,
+  8.8,
+  15.2
+ ]
+}

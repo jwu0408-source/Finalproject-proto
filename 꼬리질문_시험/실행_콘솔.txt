@@ -1,0 +1,31 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 18183.33it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   4%|▍         | 17/393 [00:00<00:02, 139.24it/s]Loading weights:  13%|█▎        | 52/393 [00:00<00:01, 217.98it/s]Loading weights:  19%|█▉        | 74/393 [00:00<00:01, 188.84it/s]Loading weights:  24%|██▎       | 93/393 [00:00<00:01, 187.98it/s]Loading weights:  28%|██▊       | 112/393 [00:00<00:01, 164.75it/s]Loading weights:  33%|███▎      | 129/393 [00:00<00:01, 164.29it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 522.07it/s]
+C:\big21\interview\.venv-app\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/202 [00:00<00:05, 38.60it/s]Loading weights:  67%|██████▋   | 135/202 [00:00<00:00, 697.97it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 682.07it/s]
+[    18s] 지원 건 143 상태 ('coding',)
+[    35s] 면접 시작. 첫 질문 payload 키: ['item', 'kind', 'kind_name', 'min_tier', 'phase', 'question', 'situation', 'topic', 'total', 'track']
+[    47s] 문항 1 [q1] 주제#0 답변유형=good (생성 12s, 557자) 질문: 오더노트에서 주문 조회 속도를 개선할 때, 실행 계획을 비교하면서 복합 인덱스를 선택한 이유와 고려했던 다른 방법이 있었다면 
+[    53s]    답변 처리 7s
+[    60s] 문항 2 [q2] 주제#0 답변유형=good (생성 7s, 486자) 질문: 함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?
+[    70s]    답변 처리 10s
+[    79s] 문항 3 [main] 주제#1 답변유형=good (생성 8s, 628자) 질문: 주문 중복 요청과 재고 처리 경험을 바탕으로, 이 상황에서 같은 좌석이 두 번 팔리지 않으려면 어떤 점을 보장해야 하는지 이유
+[    92s]    답변 처리 14s
+[    98s] 문항 4 [main] 주제#2 답변유형=offtopic (생성 6s, 257자) 질문: 이 상황에서 원인을 찾으려면 어떤 로그나 데이터를 어떤 순서로 확인하시겠어요? 그리고 임시 대응은 어떻게 하시겠어요?
+[   109s]    답변 처리 11s
+[   117s] 문항 5 [retry] 주제#2 답변유형=good (생성 8s, 521자) 질문: 이 상황에서 비행 시간을 계산하는 함수를 짠다면, 어떤 경계값과 예외 입력을 먼저 떠올리고 어떻게 처리하시겠어요?
+[   129s]    답변 처리 12s
+[   133s] 문항 6 [main] 주제#3 답변유형=weak (생성 4s, 35자) 질문: 이 상황에서 같은 메시지가 두 번 들어와도 한 번만 처리되게 하려면, 고유 번호를 어디에 어떻게 기록하고 확인하시겠어요?
+[   140s]    답변 처리 7s
+[   143s] 문항 7 [retry] 주제#3 답변유형=weak (생성 4s, 56자) 질문: 고객이 전송 버튼을 눌렀는데 네트워크가 끊겨서 같은 메시지가 서버에 두 번 도착했다면, 서버가 두 번째 메시지를 어떻게 알아챌
+[   153s]    답변 처리 10s
+[   158s] 문항 8 [main] 주제#4 답변유형=mid (생성 5s, 183자) 질문: 이 상황에서 이중 승인이 생긴 원인을 가설로 세운다면, 어떤 로그의 어떤 값을 비교해 그 가설을 검증하시겠어요?
+[   168s]    답변 처리 10s
+[   178s] 문항 9 [retry] 주제#4 답변유형=good (생성 10s, 847자) 질문: 구매자 카드에 같은 금액의 승인이 두 건 찍혔는데 쇼핑몰 주문은 한 건뿐이라면, 로그에서 제일 먼저 무엇을 찾아보시겠어요?
+[   192s]    답변 처리 14s
+[   199s] 문항 10 [main] 주제#5 답변유형=good (생성 7s, 477자) 질문: 이 상황에서 영상 크기나 히트맵 좌표 입력을 받는 결과 API를 만든다면, 먼저 떠올릴 경계값과 잘못된 입력은 무엇이고 어떻게
+[   217s]    답변 처리 18s
+[   217s] 면접 종료 (진행 10문항 응답)
+[   304s] S3 종합평가 87s → {'graph_version': 's3-1', 'application_id': '143', 'phase': 'S3', 'report_id': '6', 'report_status': 'ok', 'conclusion': 'not_recommend', 'flags': ['missing:screening', 'missing:handoff', 'judge:verify_retry']}

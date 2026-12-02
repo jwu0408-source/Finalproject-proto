@@ -1,0 +1,729 @@
+{
+ "application_id": 14,
+ "session_id": 80,
+ "thresholds": {
+  "deep": 70,
+  "low": 40,
+  "ce_min": 0.4,
+  "nli": [
+   0.3,
+   0.6
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.997,
+   "next_expected": "q2",
+   "next_actual": "q2",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 79,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "resume",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "오더노트에서 조회 속도를 개선할 때 실행 계획을 비교하셨다고 했는데, 복합 인덱스를 고르기까지 어떤 후보를 비교했고 어떤 점이 결정적이었나요?",
+   "answer": "오더노트 조회 속도를 개선하기 위해 복합 인덱스를 선택하기 전에 단일 인덱스, 그룹 인덱스, 그리고 키값 분할 방식을 비교했습니다. 단일 인덱스는 특정 컬럼만 인덱싱해 조회 속도를 높이지만, 조건이 복잡할 경우 효율이 떨어졌고, 그룹 인덱스는 여러 컬럼을 함께 인덱싱해 성능을 개선할 수 있지만, 인덱스 크기가 커지면서 메모리 사용량이 증가했습니다. 복합 인덱스는 조건에 따라 인덱스를 효율적으로 사용할 수 있어, 특히 조인 조건이 많은 쿼리에서 성능 향상이 두드러졌습니다. 키값 분할 방식은 분산 처리가 필요해 복잡도가 높았기 때문에 복합 인덱스를 선택했습니다. 예외 상황에서는 인덱스가 캐시에 적재되지 않거나, 쿼리 패턴이 변경될 경우, 쿼리 실행 계획을 분석해 인덱스를 재조정하는 방식으로 검증하고 있습니다.",
+   "comment": null,
+   "consistency": "일부 불일치",
+   "follow_check": "실제 조회 쿼리의 WHERE·ORDER BY 조건, 복합 인덱스의 컬럼 순서와 그 이유, 후보별 실행 계획(EXPLAIN) 결과와 측정값을 직접 설명하게 하여 본인이 수행한 비교인지 확인해 주세요."
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "topic": null,
+   "band": null,
+   "depth": null,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": null,
+   "ce": 0.0,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "고정 순서",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 53,
+    "over_len": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "value": null,
+    "deficit": "결핍 가치 없음 (1차 인계 없음)",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "scores": null,
+   "min_tier": 3,
+   "question": "함께 일하던 사람과 생각이 달랐던 경험을 하나 골라, 그때 어떻게 행동했는지 말씀해 주시겠어요?",
+   "answer": "이전 회사에서 팀원과 의견이 расход되던 적이 있었어요. 프로젝트 일정을 어떻게 정할지에 대해 서로 다른 방식을 제안했어요. 저는 데이터 기반의 일정을 제안했고, 상대방은 유연한 방식을 주장했어요. 이를 해결하기 위해 두 가지 방식을 비교해보기로 했고, 팀원들과 함께 회의를 열어 각 방식의 장단점을 논의했어요. 데이터 기반은 예측 가능성이 높지만 유연한 방식은 외부 변수에 대응이 빠르다는 점이 있었습니다. 결국, 두 방식을 조합해 중간 일정을 설정했고, 결과적으로 효율적인 일정을 세울 수 있었습니다. 이후에는 팀원과의 소통을 더욱 강화해 의견 차이를 사전에 줄이는 방법을 도입했어요.",
+   "comment": null,
+   "consistency": "해당 없음",
+   "follow_check": "최종 결정이 본인 의견과 달랐다면 어떻게 따랐는지, 결정 내용을 문서로 남겼는지, 다른 직무 팀원에게 필요한 정보를 먼저 물어 전달한 경험이 있는지 확인이 필요합니다."
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "topic": "TKT",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "50.00",
+   "ce": 0.989,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 50.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-TKT-3#s11",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-TKT-3#s38",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-TKT-3#s10",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-TKT-3#s3",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-TKT-3#s29",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 83,
+    "sit_len": 100,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "줄서기 서비스는 결제사가 보내는 결제 결과 웹훅으로 결제 상태를 갱신합니다. 같은 알림이 여러 번 오거나 순서가 뒤바뀌어 오기도 하고, 어떤 결제는 웹훅이 아예 도착하지 않습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 11,
+    "accuracy": 16,
+    "evidence": 4,
+    "applicability": 19
+   },
+   "min_tier": 3,
+   "question": "주문 API에서 중복 요청 키와 상태 전이를 다뤄 보신 경험을 바탕으로, 이 상황에서 결제 상태를 어떻게 정확히 맞출지 설계와 이유를 말씀해 주세요.",
+   "answer": "이 상황에서 결제 상태를 정확히 맞추기 위해 중복 요청 키와 상태 전이를 관리하는 시스템을 설계했습니다. 먼저, 결제 요청 시 고유한 트랜잭션 ID를 생성하여 중복 요청을 방지하고, 이 ID를 DB에 저장했습니다. 결제 웹훅이 도착하면 해당 트랜잭션 ID로 DB를 조회해 이미 처리된 결제인지 확인하고, 처리하지 않은 경우만 상태를 갱신했습니다. 상태 전이는 결제 상태가 '결제 완료'로 변경될 때만 허용하도록 로직을 설계해, 중간 상태에서 다른 상태로 변경되는 오류를 방지했습니다. 이 방법은 DB 트랜잭션과 결합해 데이터 일관성을 유지했고, 다른 방법으로는 웹훅을 무조건 처리하는 방식을 사용했지만, 중복 처리와 상태 오류가 발생할 수 있었습니다. 예외 상황에서는 웹훅이 도착하지 않은 경우, 결제 상태를 '대기'로 유지하고, 주기적으로 결제 상태를 확인하는 메커니즘을 추가해 누락 결제를 검증했습니다.",
+   "comment": "중복 알림 무시와 누락 시 주기 조회라는 큰 방향은 맞고 PRJ-TKT-3#s11의 방식과도 어느 정도 맞는다. 그러나 순서 역전을 상태 변경 순서로 다루지 못했고, 상태 전이 규칙은 '결제 완료만 허용'이라는 모호한 설명에 그쳤다. 트레이드오프와 경험 근거도 얕아 중간 이하의 점수를 준다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "topic": "DRN",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "37.00",
+   "ce": 0.967,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 37.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-DRN-02-P#s5",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-DRN-08-P#s5",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-DRN-06-P#s5",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-DRN-02-P#s3",
+      "INC-DRN-02-P#s4",
+      "INC-DRN-08-P#s4",
+      "INC-DRN-08-P#s3",
+      "INC-DRN-06-P#s3",
+      "INC-DRN-08-P#s2",
+      "INC-DRN-06-P#s4"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 60,
+    "sit_len": 107,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-12",
+    "followup": null,
+    "situation": "드론이 인터넷이 끊겼다가 복구되자, 그동안 쌓인 텔레메트리(위치 등)가 한꺼번에 서버로 전송됐습니다. 이후 관제 화면에서 드론 위치가 앞뒤로 튀고, 같은 기록이 중복 저장된 것도 확인됐습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "scores": {
+    "depth": 8,
+    "accuracy": 14,
+    "evidence": 2,
+    "applicability": 13
+   },
+   "min_tier": 3,
+   "question": "지원자님이 이 장애를 맡았다면 원인을 어떤 순서로 좁혀 가시겠습니까? 그리고 먼저 어떤 대응을 하시겠습니까?",
+   "answer": "먼저 드론의 네트워크 상태와 서버 로그를 확인해 데이터 전송 중단 시점과 복구 시점의 시간대를 비교해 보겠습니다. 이로 인해 데이터 전송이 중단된 시점과 복구 시점 사이에 누적된 텔레메트리 데이터가 서버에 한꺼번에 전송된 것으로 추정할 수 있습니다. 다음으로 드론의 데이터 저장 방식을 확인해, 전송 중단 시점 이후 데이터가 로컬에 임시 저장되었는지 확인하겠습니다. 이는 데이터 중복 저장의 원인일 수 있습니다. 이후 서버 측에서 데이터 전송 로직을 검토해, 전송 중단 시점 이후 데이터가 중복 전송되는지 확인하겠습니다. 전송 중단 시점 이후 데이터가 중복 전송되는 경우, 서버의 데이터 중복 처리 로직이 부족했을 가능성이 크므로, 이를 개선해야 합니다. 또한, 드론의 데이터 전송 프로토콜을 확인해, 네트워크 복구 시 데이터 전송이 중단된 시점 이후 데이터를 한 번에 전송하는 방식이 아닌, 지속적으로 전송하는 방식으로 수정해야 합니다. 이는 데이터 중복 저장을 방지할 수 있습니다.",
+   "comment": "단절 후 일괄 전송이라는 현상을 파악하고 확인 순서를 제시한 점은 타당하다. 그러나 위치가 튀는 순서 문제를 놓쳤고, 중복 방지책이 구체적이지 않으며, 지속 전송으로 바꾸면 중복이 방지된다는 논리도 약하다. 즉각 대응과 대안 비교, 근거 수치가 없어 깊이와 구체성이 낮다(INC-DRN-02-P#s5 기준 적용성은 부분적).",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 5,
+   "kind": "retry",
+   "topic": "DRN",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 4,
+   "retry_reason": "low",
+   "total": "44.00",
+   "ce": 0.999,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 44.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-DRN-3#s25",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-DRN-3#s1",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-DRN-3#s18",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-DRN-3#s17",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-DRN-3#s5",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 81,
+    "sit_len": 103,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "드론은 위치·배터리·상태 값을 초당 10번 보냅니다. 데이터팀은 이를 하루 단위 지표(비행 시간, 비행 거리 등)로 집계합니다. 시험 비행과 수동 조종 구간은 지표에서 제외해야 합니다.",
+    "type_pick": "project",
+    "qtype_main": "experience",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 9,
+    "accuracy": 18,
+    "evidence": 3,
+    "applicability": 14
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 하루치 기록으로 '비행 시간'을 계산할 때, 값이 비거나 순서가 어긋나거나 중복된 입력을 어떻게 처리할지 근거와 함께 말씀해 주세요.",
+   "answer": "비행 시간을 계산할 때, 값이 비거나 순서가 어긋나거나 중복된 입력은 먼저 데이터의 일관성과 타이밍을 검토합니다. 먼저, 입력 데이터를 시간 순서대로 정렬하고, 중복된 시간 기록은 제거합니다. 값이 비어 있는 경우는 해당 시간대의 데이터를 누락으로 간주하여, 이전과 다음 데이터 사이의 시간 차이를 기준으로 추정하거나, 누락된 시간대를 제외합니다. 이러한 방법은 데이터의 정확성을 유지하면서도, 누락된 데이터를 무시함으로써 오류를 줄일 수 있습니다. 다른 방법으로는 누락된 데이터를 자동으로 채우는 방법도 있지만, 이는 데이터의 실제 상황을 반영하지 못할 수 있습니다. 예외 상황에서는 데이터의 시간 스탬프를 확인하고, 시스템 로그나 드론의 기록과 비교하여 정확한 처리를 합니다.",
+   "comment": "세 가지 불량 입력에 대한 기본 처리(정렬, 중복 제거, 누락 제외 또는 추정)는 기술적으로 무리가 없지만 일반론에 머문다. 하루 단위 지표 계산식과 제외 조건을 문서화해 원본에서 재계산할 수 있어야 한다는 근거(PRJ-DRN-3#s25)에 비춰 보면, 계산식과 판단 기준이 구체적이지 않아 적용성과 깊이가 낮다. 본인 경험이나 수치도 없다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "topic": "CSB",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "35.00",
+   "ce": 0.997,
+   "next_expected": "retry",
+   "next_actual": "retry",
+   "match": true,
+   "why": "점수 35.00 < 40 → 재질문(low)",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-CSB-3C#s1",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-CSB-3A#s2",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-CSB-3A#s3",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-CSB-3C#s2",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-CSB-3A#s1",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 81,
+    "sit_len": 119,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-13",
+    "followup": null,
+    "situation": "말동무 대화 서버는 여러 대로 운영되어 고객의 다음 메시지가 다른 서버로 갈 수 있습니다. 진행 중인 대화는 Redis에 두고 일정 시간 무응답이면 만료됩니다. 끝난 대화는 PostgreSQL에 기록으로 옮깁니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 9,
+    "accuracy": 11,
+    "evidence": 3,
+    "applicability": 12
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 진행 중 대화와 끝난 대화를 서로 다른 저장소에 둘 때, 대화가 끝나는 순간 데이터가 유실되거나 어긋나지 않게 어떻게 옮기시겠습니까?",
+   "answer": "대화가 끝나는 순간 데이터 유실을 방지하기 위해, 먼저 Redis에 저장된 대화 데이터를 PostgreSQL로 이동하기 전에, 먼저 대화 상태를 '이전 중'으로 변경하고, 이동 과정에서 오류가 발생해도 데이터가 중복으로 저장되지 않도록 처리합니다. 이동은 Redis의 `SCAN` 명령을 사용해 대화를 순차적으로 읽고, PostgreSQL에 INSERT 쿼리로 저장합니다. 이 과정에서 Redis의 데이터는 일정 시간 동안 유효하게 유지되도록 설정해, 이동 중에 새로운 메시지가 들어오지 않도록 합니다. 이 방법은 실시간성은 떨어지지만, 데이터 일관성을 유지할 수 있는 장점이 있으며, 이전 방식인 즉시 이동하는 방식보다는 오류 시 복구가 용이합니다. 예외 상황에서는 이동 중인 대화를 로그에 기록하고, 이동이 완료되면 Redis에서 데이터를 삭제합니다.",
+   "comment": "상태 표시 후 이동하고 완료 뒤 삭제한다는 큰 흐름은 유실 방지 방향으로 타당하다. 그러나 중복 방지는 구체성이 없고, TTL로 새 메시지를 막는다는 설명은 오류이며, SCAN 순회는 다중 서버의 종료 시점 이동에 맞지 않는다. 문서에 있는 대화 ID와 메시지 고유 번호 기반 멱등 처리로 이어질 여지는 있었으나 답변에서 발전시키지 않았고, 경험이나 수치도 없다 (PRJ-CSB-3C#s1).",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 7,
+   "kind": "retry",
+   "topic": "CSB",
+   "band": "하",
+   "depth": 0,
+   "retry_of": 6,
+   "retry_reason": "low",
+   "total": "57.00",
+   "ce": 0.999,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 57.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": null,
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 67,
+    "sit_len": 119,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-13",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "말동무 대화 서버는 여러 대로 운영되어 고객의 다음 메시지가 다른 서버로 갈 수 있습니다. 진행 중인 대화는 Redis에 두고 일정 시간 무응답이면 만료됩니다. 끝난 대화는 PostgreSQL에 기록으로 옮깁니다.",
+    "retry_reason": "low"
+   },
+   "scores": {
+    "depth": 12,
+    "accuracy": 20,
+    "evidence": 4,
+    "applicability": 21
+   },
+   "min_tier": 3,
+   "question": "복사 도중 서버가 멈췄다가 같은 대화를 다시 옮기게 되면, 기록 저장소에는 어떤 문제가 생길 수 있고 어떻게 막겠습니까?",
+   "answer": "복사 도중 서버가 멈춰 같은 대화를 다시 옮기게 되면, PostgreSQL에 중복 기록이 생길 수 있습니다. 이를 방지하기 위해, Redis에 대화 식별자(UUID)를 저장하고, PostgreSQL에 기록하기 전에 해당 식별자가 이미 존재하는지 확인하는 로직을 추가했습니다. 이는 PostgreSQL의 UNIQUE 제약 조건과 함께 사용해 중복 삽입을 막았습니다. 다른 방법으로는 Redis에 기록 상태를 관리해 중복 처리를 방지할 수도 있었지만, Redis의 메모리 사용량이 증가할 수 있는 단점이 있습니다. 예외 상황에서는 로그를 기록하고, 중복 기록이 발생했을 경우 알림 시스템을 통해 운영자에게 알리며, 정기적으로 데이터 일관성을 검증하는 스크립트를 실행해 문제를 사전에 방지합니다.",
+   "comment": "중복 기록이라는 문제를 정확히 짚고 UNIQUE 제약을 제시한 점은 좋지만, 확인 후 삽입 방식의 경쟁 조건과 원자적 멱등 처리, 트랜잭션 경계 등 핵심 설명이 부족하다. 대화 ID가 고유하다는 근거 문서(PRJ-CSB-3C#s1)의 구조에는 적용할 수 있다. 다만 수치나 본인 경험 같은 확인 가능한 근거가 없어 구체성이 낮다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "topic": "PAY",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "48.00",
+   "ce": 0.998,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 48.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "INC-PAY-01-P#s1",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "INC-PAY-02-P#s2",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "INC-PAY-04-P#s1",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "INC-PAY-05-P#s2",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "(같은 사건 제외)",
+     "kept": true,
+     "rank": 0,
+     "dup_skipped": [
+      "INC-PAY-01-P#s2",
+      "INC-PAY-01-P#s3",
+      "INC-PAY-05-P#s1",
+      "INC-PAY-02-P#s1"
+     ]
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 72,
+    "sit_len": 108,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "연말 할인 행사 직후 결제 승인 게이트웨이에서 특정 카드 결제사로 나간 결제 일부가 두 번 승인됐습니다. 쇼핑몰 주문은 한 건뿐이었고, 현상은 약 48분 지속됐으며 다른 결제사에서는 없었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "scores": {
+    "depth": 11,
+    "accuracy": 16,
+    "evidence": 5,
+    "applicability": 16
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 로그와 지표 중 무엇을 먼저 보겠습니까? 어떤 문자열이나 값으로 중복 승인 건을 찾아낼지 근거와 함께 말씀해 주세요.",
+   "answer": "이 상황에서는 먼저 로그를 확인하겠습니다. 결제 승인 요청이 두 번 발생했는지 확인하기 위해 결제 요청의 타임스탬프와 결제 거래 번호를 확인할 것입니다. 결제 거래 번호가 중복된 경우, 이는 두 번의 결제 요청이 발생했음을 의미합니다. 또한, 결제 승인 응답 코드와 상태 코드를 확인해 두 번의 승인 요청이 실제로 처리되었는지 확인하겠습니다. 다른 결제사에서는 문제가 없었으므로, 해당 카드 결제사의 API 호출 로그를 집중적으로 분석할 것입니다. 중복 승인 건을 찾기 위해 'transaction_id'라는 문자열을 검색할 계획입니다. 이는 결제 거래의 고유 식별자이기 때문에 중복 결제를 쉽게 식별할 수 있습니다. 다른 방법으로는 지표를 통해 결제 성공 수를 모니터링할 수도 있지만, 이는 실시간으로 중복 결제를 파악하기 어렵습니다. 예외 상황에서는 결제 거래 번호가 중복되지 않았지만, 동일한 사용자로부터 두 번의 결제 요청이 발생했을 수 있으므로, 사용자 ID와 결제 시간을 함께 검토할 것입니다.",
+   "comment": "범위를 해당 결제사 로그로 좁히고 로그와 지표를 비교한 점은 타당하지만, 중복 승인의 판별 기준이 거래 번호 중복에 치우쳐 부정확하다. 주문 한 건에 승인 두 건이라는 핵심 단서(INC-PAY-01-P#s1)를 건별 묶음 기준으로 연결하지 못했고, 재시도나 지연 같은 원인 가설과 구체적 근거도 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "topic": "MED",
+   "band": "하",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "50.00",
+   "ce": 1.0,
+   "next_expected": "main",
+   "next_actual": "main",
+   "match": true,
+   "why": "점수 50.00 는 40~70 사이 또는 재질문 불가 → 다른 주제",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-MED-3#s2",
+     "kept": true,
+     "rank": 1
+    },
+    {
+     "id": "PRJ-MED-3#s34",
+     "kept": true,
+     "rank": 2
+    },
+    {
+     "id": "PRJ-MED-3#s6",
+     "kept": true,
+     "rank": 3
+    },
+    {
+     "id": "PRJ-MED-3#s43",
+     "kept": true,
+     "rank": 4
+    },
+    {
+     "id": "PRJ-MED-3#s28",
+     "kept": true,
+     "rank": 5
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 74,
+    "sit_len": 105,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "루미스캔은 AI연구팀, 백엔드, 프론트엔드가 함께 만듭니다. 백엔드가 저장한 히트맵을 프론트가 원본 영상 위에 겹쳐 보여주는데, 영상 크기나 방향이 다르면 위치가 어긋나 보일 수 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 11,
+    "accuracy": 18,
+    "evidence": 4,
+    "applicability": 17
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 히트맵 저장·전달 API가 어떤 정보를 계약에 담아야 하나요? 잘못된 크기나 방향 입력은 어떻게 처리할지 말씀해 주세요.",
+   "answer": "히트맵 저장·전달 API는 원본 영상의 크기, 방향, 좌표 체계, 프레임 번호, 영상 ID 등을 계약에 담아야 합니다. 이는 프론트엔드가 히트맵을 정확히 위치시키기 위해 필요한 정보이기 때문입니다. 잘못된 크기나 방향 입력은 먼저 입력값을 검증하여 유효성 여부를 확인하고, 유효하지 않은 입력은 에러 메시지를 반환해 사용자에게 알립니다. 또한, 입력값이 예상 범위를 벗어나면 자동으로 기본값으로 대체하거나, 로그를 남겨 잘못된 입력이 발생한 원인을 추적할 수 있도록 합니다. 다른 방법으로는 입력값을 무조건 수용하고, 이후 프론트엔드에서 오류를 잡는 방식도 있지만, 이는 오류 발생 시 디버깅이 어려워지고, 사용자 경험도 저하될 수 있습니다. 예외 상황은 로그를 통해 추적하고, 정기적으로 입력값 검증 로직을 검토해 지속적으로 개선해야 합니다.",
+   "comment": "계약에 담을 필드 목록은 적절하고 질문과 관련도 높지만(PRJ-MED-3#s2의 좌표 정합 요구와 부합), 오류 처리는 일반적인 입력 검증 수준에 머문다. 기본값 대체는 위치 어긋남을 숨길 수 있어 위험하고, 트레이드오프 분석과 구체적 사례, 본인 경험도 부족하다.",
+   "consistency": null,
+   "follow_check": null
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "topic": "FAC",
+   "band": "중",
+   "depth": 0,
+   "retry_of": null,
+   "retry_reason": null,
+   "total": "43.00",
+   "ce": 0.999,
+   "next_expected": "end",
+   "next_actual": "end",
+   "match": true,
+   "why": "10문항 도달",
+   "nli_guard": [],
+   "answer_sim": null,
+   "repeat": null,
+   "rag_check": [
+    {
+     "id": "PRJ-FAC-3D#s6",
+     "kept": true,
+     "rank": 1
+    }
+   ],
+   "defense": {
+    "by": "forbid",
+    "fixed": false,
+    "q_len": 71,
+    "sit_len": 110,
+    "over_len": false,
+    "sit_over": false,
+    "forbid_hits": []
+   },
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-27",
+    "followup": null,
+    "situation": "설비 이상 탐지 시스템이 센서 이상을 알림으로 보냅니다. 정비 담당자 한 명이 하루 수십 건을 받자 알림을 끄거나 읽지 않습니다. 한 설비의 한 원인이 여러 센서에서 연달아 알림을 만들기도 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": true,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "scores": {
+    "depth": 10,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "min_tier": 3,
+   "question": "이 상황에서 '같은 원인의 알림'을 하나로 묶으려면 어떤 기준과 자료구조를 쓰겠습니까? 묶기 오류의 위험도 함께 말씀해 주세요.",
+   "answer": "이 상황에서 같은 원인의 알림을 하나로 묶기 위해 '알림 발생 시점의 시간 차이'와 '센서 위치의 공간적 근접성'을 기준으로 하겠습니다. 이 두 기준을 기반으로 '그래프' 자료구조를 사용하여 센서 간의 관계를 시각화하고, 동일한 원인으로 인한 알림을 그룹화할 수 있도록 하겠습니다. 시간 차이와 공간적 근접성을 기준으로 묶는 이유는, 같은 원인으로 인한 연속적인 알림이 시간과 위치적으로 밀접하게 연결되어 있기 때문입니다. 그러나 이 방법은 센서 간의 상관관계가 낮거나, 원인의 영향이 시간과 위치에 따라 달라질 수 있는 경우 묶기 오류가 발생할 수 있습니다. 이를 방지하기 위해, 다른 방법으로는 '알림의 유형과 강도'를 기준으로 묶는 방식도 고려할 수 있지만, 이는 원인의 다양성을 반영하지 못할 수 있습니다. 예외 상황에서는, 알림 발생 시점의 시간 차이가 길어도 같은 원인일 수 있으므로, 정비 담당자의 판단을 추가로 검증하는 절차를 도입할 계획입니다.",
+   "comment": "시간·공간 근접성을 기준으로 삼고 한계를 인정한 점은 알림 피로를 줄이려는 문서(PRJ-FAC-3D#s6)의 방향과 맞습니다. 그러나 그래프 사용이 시각화 수준에 머물고, 창 길이·원인 키·심각도 상승 재알림·묶인 건수 표시 같은 핵심 설계와 트레이드오프가 없습니다. 근거나 수치도 없어 깊이와 구체성이 낮습니다.",
+   "consistency": null,
+   "follow_check": null
+  }
+ ],
+ "mismatch": 0
+}

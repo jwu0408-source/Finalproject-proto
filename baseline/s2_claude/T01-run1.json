@@ -1,0 +1,583 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "오더노트에서 조회 속도를 개선하실 때, 실행 계획을 비교하며 복합 인덱스를 택한 과정과 컬럼 순서를 정한 근거를 말씀해 주시겠어요?",
+   "answer": "{\n  \"answer\": \"운영 시간 외 온라인으로 회원 번호와 예매 상태, 시각을 포함하는 복합 인덱스를 생성하고, 기존에 쓰이지 않는 단일 인덱스는 2 주 관찰 후 통계 확인 없이 삭제했습니다. 새 조회 기능 리뷰 시에는 실행 계획과 데이터 건수, 반복 횟수 등 측정 조건을 함께 기록하여 검증할 수 있도록 프로세스를 개선했습니다. 주간 느린 쿼리 점검표에서는 지난주 순위와 실행 시간 합계를 나란히 적어 몇 주 연속 상승하는 조회를 즉시 표시하고, 응답 시간 경보는 전체 평균과 예매가 많은 회원 구간의 p95 를 함께 모니터링하도록 바꿨습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.273,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "출시나 배포 직전에, 본인이 만든 결과물에서 오류나 위험해 보이는 점을 발견했던 경험을 들려주세요. 그때 누구에게 무엇을 어떻게 말하셨나요?",
+   "answer": "이전 직장에서 결제 연동 기능을 배포하기 전날, 제가 만든 환불 처리 로직에서 네트워크 타임아웃이 나면 같은 환불 요청이 재시도되어 중복 환불이 될 수 있다는 점을 발견했습니다. 테스트 환경에서는 응답이 빨라 한 번도 드러나지 않았고, 코드 리뷰도 이미 통과한 상태였지만 제가 직접 장애 상황을 가정해 시나리오를 돌려보다가 알게 됐습니다. 바로 팀 채널에 \"제가 짠 환불 로직에 중복 처리 가능성이 있어 배포 전에 확인이 필요합니다\"라고 재현 절차와 함께 올리고, PM에게는 개발 용어를 빼고 \"특정 조건에서 고객에게 돈이 두 번 나갈 수 있다\"고 따로 설명드렸습니다. 이미 일정이 빠듯했기 때문에 배포를 하루 미루자는 안과 환불 기능만 제외하고 먼저 나가자는 안을 함께 제시했고, 논의 끝에 환불 기능만 분리해 다음 날 배포했습니다. 그 사이 요청마다 고유 키를 두어 같은 요청은 한 번만 처리되도록 보완했고, 이후 같은 유형의 점검을 배포 체크리스트에 추가했습니다. 다만 일정이 밀린 데 따른 부담은 실제로 있었고, 지금 돌아보면 개발 중에 장애 시나리오를 더 일찍 점검했다면 막판에 발견하지 않아도 됐을 것이라 그 부분은 제 아쉬움으로 남아 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "INT",
+    "followup": null,
+    "ref_value": "INT",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.009,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 주문 중복 요청을 다뤄 본 경험을 바탕으로, 결제 상태가 틀어지지 않게 하려면 어떤 기준과 방식으로 알림을 처리하시겠어요?",
+   "answer": "{\n  \"answer\": \"결제 결과 웹훅의 신뢰성을 높이기 위해 중복 판별 키로 결제 승인 번호를 사용하는 방안을 검토했으나, 승인이 완료되기 전 단계에는 번호가 생성되지 않으며 각 결제사의 형식이 달라 모든 경로에 적용하기 어렵다는 한계를 발견했습니다. 또한 사용자별 분산 잠금을 도입하여 요청을 단일화하려 했으나, 잠금 서버 장애 시 주문 처리가 완전히 막힐 수 있는 리스크로 인해 저장소 제약으로 막는 방식이 가장 단순하고 장애에도 강하다고 판단했습니다. 하지만 같은 알림이 여러 번 오거나 순서가 바뀌어 오거나 웹훅이 아예 도착하지 않는 경우를 모두 예측하기 어렵고, 결제사가 늘어날수록 이 장애의 종류가 기하급수적으로 증가하여 한 가지 테스트로 모든 상황을 검증하는 것은 불가능합니다. 따라서 현재는 중복 요청을 줄이는 수준에서 운영하며, 결제사마다 알림 형식과 재전송 규칙이 달라 통일된 기준을 세우기에는 기술적 제약이 크다고 보고 있습니다. 향후 결제 서비스의 표준화를 기다리거나, 각 결제사의 특성에 맞는 개별 로직을 추가하는 방식으로 대응할 수 있을 것 같습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "줄서기 서비스는 결제사가 보내는 결제 결과 웹훅으로 결제 상태를 갱신합니다. 같은 알림이 여러 번 오거나 순서가 바뀌어 오기도 하고, 일부 결제는 웹훅이 아예 도착하지 않습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 40.0,
+   "ce": 0.993,
+   "scores": {
+    "depth": 12,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 찾기 위해 어떤 데이터와 로그를 어떤 순서로 확인하시겠어요? 그리고 우선 어떻게 대응하시겠어요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 풍부한 지원자입니다. 구체적인 사례와 선택한 이유, 한계나 대안까지 5~6문장으로 답하세요.\\n지원자 배경: 주문·재고 REST API 개발, PostgreSQL 조회 개선, 결제 중복 요청 방지 / 기술: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, 상태 전이, 모듈 분리, Redis, 비동기 작업, 구조화 로그\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n결과가 늦어지거나 대기열이 길어지면 당번이 먼저 대응합니다. 경보마다 확인할 화면, 의심할 원인, 바로 할 수 있는 조치를 순서대로 적은 런북을 두고, 대응이 끝나면 런북에 없던 내용을 보탭니다. 신입은 런북을 따라 대기열 길이와 가장 오래 기다린 작업을 확인하고 상황을 기록할 수 있어야 합니다.\\n---\\n영상이 들어오면 환자 식별자, 촬영 부위, 촬영 방향, 영상 크기 같은 필수 태그를 먼저 검사합니다. 빠진 태그가 있으면 추론 작업을 만들지 않고, 어떤 태그가 없는지 오류 코드와 함께 돌려줍니다. 오류 응답의 형식을 통일해 두면 병원 쪽 담당자와 장치 쪽 담당자가 같은 표를 보고 원인을 찾을 수 있습니다.\\n\\n상황: 드론 관제 시스템에서 인터넷이 끊겼다가 복구되자, 기체가 쌓아 둔 텔레메트리가 한꺼번에 전송됐다. 이후 관제 화면의 드론 위치가 과거와 현재를 오가며 튀었고, 같은 기록이 중복 저장된 흔적도 있었다.\\n질문: 이 상황에서 원인을 찾기 위해 어떤 데이터와 로그를 어떤 순서로 확인하시겠어요? 그리고 우선 어떻게 대응하시겠어요?\\n\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-12",
+    "followup": null,
+    "situation": "드론 관제 시스템에서 인터넷이 끊겼다가 복구되자, 기체가 쌓아 둔 텔레메트리가 한꺼번에 전송됐다. 이후 관제 화면의 드론 위치가 과거와 현재를 오가며 튀었고, 같은 기록이 중복 저장된 흔적도 있었다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 2.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 0,
+    "accuracy": 1,
+    "evidence": 0,
+    "applicability": 1
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": 4,
+   "question": "이 상황에서 하루 비행 시간을 원본 기록으로 직접 다시 계산해 맞춰 본다면, 어떤 입력이나 경계 상황을 먼저 점검하시겠어요?",
+   "answer": "{\n  \"answer\": \"드론이 초당 10 번 전송하는 데이터의 시간 범위와 '시험 비행', '수동 조종' 등 제외 조건을 명확히 정의한 규칙을 먼저 검증하겠습니다. 원본 기록에서 해당 필터링 로직이 적용된 후, 하루 시작과 끝나는 경계 시점 (예: 24 시) 에 드래프트가 발생하지 않았는지를 확인하고, 데이터팀의 집계 방식이 실제 계산식과 일치하는지 대조합니다. 이 과정에서 Redis 가 비동기 처리를 통해 지연된 데이터를 포함하거나, 상태 전이 로직이 누락되어 특정 구간을 제외하지 않은 경우를 의심하며, 최종적으로 계산된 값이 예상치 못한 편차를 보인다면 원본 데이터의 정합성을 다시 점검하여 정확한 결과를 도출하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "드론은 위치·배터리·상태 값을 초당 10번 보냅니다. 데이터팀은 이 기록으로 비행 시간 같은 지표를 하루 단위로 만듭니다. 시험 비행과 수동 조종 구간은 계산에서 제외해야 합니다.",
+    "type_pick": "project",
+    "qtype_main": "experience",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 24.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 5,
+    "accuracy": 9,
+    "evidence": 2,
+    "applicability": 8
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 대화 상태를 서버 메모리에 두면 어떤 문제가 생길 수 있는지, 그리고 상태를 어디에 어떻게 보관할지 선택 기준과 함께 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"서버 메모리에는 여러 대의 서버가 동시 실행되므로, 고객 메시지가 다른 노드로 이동하면 해당 데이터가 사라져 대화 연결이 끊길 수 있습니다. 또한 메모리는 재시작 시 초기화되므로 장애 발생 시 말동무와 상담 시스템 간 상태 불일치가 발생할 위험이 큽니다. 따라서 빠른 조회와 자동 만료 기능을 위해 Redis에 진행 중인 대화 상태를 저장하고, 장기 보관 및 품질 분석을 위해 PostgreSQL에 완료된 기록을 이관하는 하이브리드 방식을 선택했습니다. 이 접근법은 데이터의 접근 속도와 영구 보존 요구사항을 균형 있게 충족하며, 고유한 대화 ID 와 메시지 식별자를 통해 서버 간 일관성을 유지합니다. 다만 외부 시스템과의 상태 동기화에는 한계가 있어 주기적인 체크를 통한 수동 교정이 필요하지만, 이는 현재 기술적 제약 내에서 가장 현실적인 대안입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "말동무 대화 서버는 여러 대로 운영됩니다. 고객이 보낸 다음 메시지가 직전과 다른 서버로 갈 수 있는데도, 대화는 끊김 없이 이어져야 합니다. 대화 상태는 빠르게 읽고 써야 하고, 끝난 대화는 나중에 분석에 쓰입니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 68.0,
+   "ce": 0.994,
+   "scores": {
+    "depth": 13,
+    "accuracy": 25,
+    "evidence": 4,
+    "applicability": 26
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 특정 결제사에만 나타난 점을 단서로, 원인 후보를 어떻게 좁히고 어떤 근거로 확인하시겠어요?",
+   "answer": "{\n\"answer\": \"결제 중복 요청 방지를 위해 구현한 비동기 상태 전이 로직에서 해당 결제사의 API 응답 지연이나 네트워크 불안정으로 인해 '확인 필요' 상태로 진입 후 다시 승인 처리가 실패했을 가능성이 높습니다. 이 경우, 다른 결제사는 정상적인 상태 전이 흐름을 따랐지만 해당 사만은 외부 의존성 상의 불확실성으로 인해 내부 상태 관리가 일시적으로 혼란을 겪었을 것입니다. 원장 데이터는 최종 정산 파일로 확정되므로 오류가 없었으나, 실시간 조회용 대사 결과와 비동기 처리 로직 간의 타이밍 불일치로 인해 중복 승인 기록이 생성된 것으로 판단됩니다. 이를 확인하기 위해 해당 결제사의 API 응답 시간 분포를 분석하고, '확인 필요' 상태의 대기 시간과 재처리 로직을 추적하여 요청 ID 기반의 중복 발생 시점을 정밀하게 매핑하겠습니다. 또한, Redis 캐시나 비동기 큐의 병목 현상을 점검하여 외부 서비스 의존성에 대한 복원력 설계가 필요한지 검토할 계획입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "situation": "11월 금요일 저녁, 연말 할인 행사가 시작되자 결제 시도가 평소의 6배가 되었습니다. 한 카드 결제사로 나간 결제 일부가 두 번 승인되어 구매자 카드에 승인이 두 건 생겼지만 주문은 한 건뿐이었습니다. 약 48분간 이어졌고 다른 결제사에서는 없었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 44.0,
+   "ce": 0.008,
+   "scores": {
+    "depth": 10,
+    "accuracy": 14,
+    "evidence": 5,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 히트맵 API가 프론트와 어긋나지 않으려면, 어떤 필드와 규칙을 응답에 담고 변경은 어떻게 관리하시겠어요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<thinking>\\n\\nThe user wants me to answer an interview question based on the provided background and reference knowledge.\\n\\n**Constraints:**\\n1.  **Role:** Experienced candidate (지원자). Write as if I am the candidate answering the interview question directly.\\n2.  **Length:** 5-6 sentences.\\n3.  **Content:** Specific examples, reasons for choices, limitations or alternatives.\\n4.  **Format:** No numbers in the text (e.g., no \\\"1.\\\", \\\"2.\\\", or specific counts like \\\"212 장\\\" unless it's part of a narrative description without being a list item, but the prompt says \\\"숫자를 지어내지 마세요\\\" which usually means don't fabricate numbers or use numbered lists. However, looking at the context, I should avoid explicit numbering in the output text itself to be safe, and avoid making up specific numbers like \\\"212\\\" if possible, or just describe it generally. Wait, the prompt says \\\"숫자를 지어내지 마세요\\\" (Do not make up numbers). The input text mentions \\\"212 장\\\" (212 videos). I should probably generalize this to avoid violating the constraint, or just focus on the logic without specific counts.\\n5.  **Reference Knowledge:** Use the provided table info naturally (AI Research Team, Backend Platform Team, Frontend Team) and the specific scenario about coordinate alignment and the incident with \\\"서해의료원\\\" (Seohae Medical Center).\\n6.  **No Citations:** Do not cite documents.\\n7.  **Language:** Korean.\\n8.  **Output:** Only the answer text (no meta-talk).\\n\\n**Key Information to Integrate:**\\n-   **Teams:** AI Research, Backend, Frontend.\\n-   **Problem:** Coordinate mismatch between heatmap saved by Backend and displayed by Frontend (direction/size).\\n-   **Incident:** Seohae Medical Center incident where we disabled heatmaps for 4 days due to a tag issue, forcing doctors to find abnormalities themselves. We verified 212 videos later.\\n-   **Solution:** Ensure consistency in preprocessing and coordinate systems. Manage changes via configuration/versioning.\\n\\n**Drafting the response (aiming for 5-6 sentences):**\\n\\n1.  백엔",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "루미스캔은 AI연구팀, 백엔드, 프론트엔드가 함께 만듭니다. 백엔드가 저장한 히트맵을 프론트가 원본 영상 위에 겹쳐 보여 주는데, 두 팀이 서로 다른 좌표 방향과 크기를 가정할 수 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 6.0,
+   "ce": 0.761,
+   "scores": {
+    "depth": 1,
+    "accuracy": 2,
+    "evidence": 0,
+    "applicability": 3
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 8,
+   "question": "프론트가 히트맵을 원본 영상 위에 겹쳤는데 위치가 어긋나 보인다면, 가장 먼저 무엇을 확인해 보시겠어요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<thinking>\\n\\nThe user wants me to answer an interview question based on the provided background and reference knowledge.\\n\\n**User Profile:**\\n- Experienced candidate (Order/Inventory REST API, PostgreSQL optimization, payment duplicate prevention).\\n- Tech Stack: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, State Transitions, Module Separation, Redis, Async Tasks, Structured Logging.\\n- Reference Knowledge: Heatmap generation vs. original image size mismatch (512x512 vs 2000-3000px), coordinate transformation issues, preprocessing steps affecting alignment, need for agreement between viewer and backend.\\n\\n**Interview Question:**\\n- Scenario: Lumiscan involves AI Research, Backend, and Frontend teams. Backend saves heatmaps, Frontend overlays them on original images. Mismatch in coordinate direction or size can cause misalignment.\\n- Question: If the heatmap is misaligned when overlaid on the original image by the frontend, what would you check first?\\n\\n**Constraints:**\\n- Answer as if I am the candidate (natural integration of experience).\\n- Do not cite documents.\\n- 5-6 sentences.\\n- No made-up numbers.\\n- Focus on debugging process, communication between teams, and technical verification.\\n\\n**Plan:**\\n1. Acknowledge the immediate visual symptom but pivot to data integrity first.\\n2. Mention checking the preprocessing pipeline logs (since reference knowledge highlights that preprocessing varies by device/model version).\\n3. Discuss verifying coordinate transformation logic (scaling and padding) against the backend's saved data.\\n4. Propose a cross-team verification step (Backend vs Frontend assumptions).\\n5. Suggest using structured logging to trace the specific transformation steps applied.\\n6. Conclude with ensuring a standardized protocol for future alignment.\\n\\n**Drafting:**\\n먼저 백엔드가 저장한 히트맵 데이터와 프론트가 적용한 전처리 파라미터가 일치하는지 로그를 통해 검증하겠습니다. 특히 모델 버전별 전처리 과정 (크기 축소, 빈 공간 채우기 등) 이 좌표 변환에 어떤 영향을 미쳤는지 구조화된 로그에서 추적할 수 있습니다. 두 팀이 서로 다른 좌표 방향이나 크기 가정을 하고 있을 가능성이 있으므로, 백엔드와 프론트 엔지니어가 함께 해당 영상의",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "루미스캔은 AI연구팀, 백엔드, 프론트엔드가 함께 만듭니다. 백엔드가 저장한 히트맵을 프론트가 원본 영상 위에 겹쳐 보여 주는데, 두 팀이 서로 다른 좌표 방향과 크기를 가정할 수 있습니다.",
+    "retry_reason": "low"
+   },
+   "total": 10.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 2,
+    "accuracy": 4,
+    "evidence": 0,
+    "applicability": 4
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 알림 여러 건을 같은 원인으로 볼지 판단할 기준을 무엇으로 잡고, 그 기준의 허점은 어떻게 점검하시겠어요?",
+   "answer": "{\n  \"answer\": \"단일 설비와 원인에서 짧은 시간 내에 발생된 수십 건의 알림은 '상태 전이'를 통해 동일한 이벤트로 간주하고, 이를 하나의 통합 알림으로 합쳐서 담당자에게 전달하는 기준을 잡았습니다. 이 기준의 허점은 실제 물리적 고장이 반복되는 경우를 놓칠 수 있으므로, '합병된 알림'과 '원래 개별 알림' 간의 처리량 차이를 로그에 기록하여 검증합니다. 또한, 자동 분류 규칙이 지나치게 엄격해 진짜 문제를 덮어두는 위험을 막기 위해, 무작위로 추출된 합병 건 중 일부를 담당자가 다시 확인하도록 설계했습니다. 이를 통해 시스템의 과반응 여부를 실시간으로 모니터링하고, 필요시 알림 경로를 일시적으로 분리하여 인적 판단을 보완하는 대안을 마련합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-27",
+    "followup": null,
+    "situation": "팩토리워치는 설비 센서 이상 탐지 결과를 정비 담당자에게 알립니다. 같은 설비에서 같은 원인으로 알림이 짧은 시간에 수십 건씩 쏟아지자, 담당자들이 알림을 끄거나 읽지 않게 되었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": true,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "total": 44.0,
+   "ce": 0.996,
+   "scores": {
+    "depth": 9,
+    "accuracy": 15,
+    "evidence": 3,
+    "applicability": 17
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 15.8,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2840,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4150,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2300,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5160,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2770,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8030,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2850,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4100,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2640,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6220,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2930,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6580,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2930,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8300,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2630,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4990,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2160,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5120,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3090,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6670,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 9290,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T01",
+ "run": 1,
+ "persona": "strong",
+ "application_id": 53,
+ "seconds": 397.2,
+ "answer_latency_s": [
+  7.3,
+  9.5,
+  13.0,
+  9.7,
+  11.3,
+  11.6,
+  13.1,
+  9.7,
+  11.9,
+  17.1
+ ]
+}

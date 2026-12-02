@@ -1,0 +1,26 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	qualify(qualify)
+	retrieve(retrieve)
+	score(score)
+	hr_screen(hr_screen)
+	save_decision(save_decision)
+	handoff(handoff)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> qualify;
+	hr_screen --> save_decision;
+	qualify --> retrieve;
+	retrieve --> score;
+	save_decision -.-> __end__;
+	save_decision -.-> handoff;
+	save_decision -.-> hr_screen;
+	score --> hr_screen;
+	handoff --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

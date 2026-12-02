@@ -1,0 +1,581 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "개선 전후 10일씩 잔여량을 비교하셨는데, 준비 작업을 네 단계로 나누고 담당자와 확인 시각을 표에 적기로 한 이유와 실제로 현장에서 가장 조정이 어려웠던 부분은 무엇이었나요?",
+   "answer": "{\n\"answer\": \"준비 작업을 네 단계로 나누고 담당자 및 확인 시각을 표에 기록한 것은, 복잡한 발주와 조리 일정을 체계적으로 분업하여 각자의 책임 영역을 명확히 하고 실시간으로 진행 상황을 공유하기 위함입니다. 이를 통해 초기에는 각 팀 간 정보 전달의 불일치와 마감 시간 준수 여부 확인이 가장 어려웠으며, 이를 해결하기 위해 매일 정해진 시각에 표를 공유하고 즉시 조정하는 프로세스를 도입했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "준비 작업을 식재료 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.999,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "조리원 등 함께 일한 사람들과 일하는 방식을 두고 의견이 갈렸던 경험을 말씀해 주세요. 그때 어떻게 조율했고, 결정 이후에는 어떻게 하셨나요?",
+   "answer": "{\"role\": \"user\", \"content\": \"평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: (없음)\\n질문: 조리원 등 함께 일한 사람들과 일하는 방식을 두고 의견이 갈렸던 경험을 말씀해 주세요. 그때 어떻게 조율했고, 결정 이후에는 어떻게 하셨나요?\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "COL",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.99,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 알림이 너무 많은 문제를 줄이려면 알림 데이터를 어떤 기준으로 나눠 살펴보고, 어떤 항목을 저장해 두겠습니까?",
+   "answer": "{\n  \"role\": \"interview_candidate\",\n  \"question\": \"설비 센서 데이터로 이상을 탐지해 정비 담당자에게 알림을 보내는 시스템입니다. 같은 설비에서 비슷한 알림이 짧은 시간에 수십 건씩 쌓이자 담당자들이 알림을 읽지 않게 되었습니다.\\n질문: 이 상황에서 알림이 너무 많은 문제를 줄이려면 알림 데이터를 어떤 기준으로 나눠 살펴보고, 어떤 항목을 저장해 두겠습니까?\",\n  \"answer\": \"알림 발생 시간대나 해당 설비의 위치별로 데이터를 그룹화하여 유사한 패턴을 먼저 파악하겠습니다. 이를 통해 특정 시간대에 반복되는 문제인지, 특정 장비의 고장 특성이 있는지 식별할 수 있습니다.\\n그리고 각 알림에 대한 원인 분석 결과와 해결 조치 여부, 그리고 재발생 유무를 저장해 두어 향후 같은 문제가 다시 발생했을 때 즉시 대응할 수 있도록 합니다.\\n이렇게 하면 단순한 경고가 아닌 실제 문제 해결을 위한 데이터로 활용하여, 불필요한 알림 과부하를 줄일 수 있습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "설비 센서 데이터로 이상을 탐지해 정비 담당자에게 알림을 보내는 시스템입니다. 같은 설비에서 비슷한 알림이 짧은 시간에 수십 건씩 쌓이자 담당자들이 알림을 읽지 않게 되었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 44.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 9,
+    "accuracy": 17,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 찾기 위해 로그와 데이터를 어떤 순서로 확인하겠습니까? 같은 문제가 반복되지 않도록 어떻게 대응하시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "줄서기 서비스에서 결제 확인 요청이 지연되자 클라이언트가 같은 요청을 다시 보냈습니다. 그 결과 한 주문이 두 번 처리되어 재고가 두 번 차감되고 고객에게 중복 안내가 갔습니다. 서버 로그와 주문 데이터는 남아 있습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 0.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": 4,
+   "question": "이 상황에서 신입 당번이 문제 상황을 판단해 움직이려면, 세 지표 중 무엇을 먼저 보고 어떤 기준으로 심각도를 가르겠습니까?",
+   "answer": "{\n\"answer\": \"입장 속도나 좌석 선점 응답 시간보다는 결제 실패 비율을 가장 먼저 확인해야 합니다. 결제 시스템은 고객 접근의 마지막 장벽으로, 이 비율이 급증하면 실제 매출 손실과 고객 이탈이라는 즉각적인 위험이 발생하기 때문입니다. 신입 당번은 이를 '시스템 고장'인지 '특정 결제 수단 오류'인지에 따라 심각도를 판단하고, 즉시 해당 수단을 차단하거나 운영팀에 긴급 보고하는 조치를 취해야 합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "티켓 예매 오픈 중 운영 화면에서 입장 속도, 좌석 선점 응답 시간, 결제 실패 비율을 함께 봅니다. 오픈 직후 결제 실패 비율이 갑자기 올랐고, 당번은 입사한 지 얼마 안 된 신입입니다.",
+    "type_pick": "project",
+    "qtype_main": "experience",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 25.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 6,
+    "accuracy": 9,
+    "evidence": 2,
+    "applicability": 8
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 판매자별 지급액을 합산하는 코드를 짠다면, 금액 자료형과 합산 방식을 어떻게 정하고 어떤 값을 테스트하겠습니까?",
+   "answer": "{\"content\": \"금액 자료형은 정수 (int) 로 설정하여 원 단위 정밀도를 유지하고, 데이터 타입 불일치나 오버플로우를 방지합니다. 합산 방식은 누적 연산으로 각 판매자의 거래 금액을 순차적으로 더하며, 중간 계산 시에도 정수 자료형을 엄격히 적용합니다. 테스트는 0 이 아닌 최소 금액부터 수백만 건 규모의 대량 데이터를 포함하여 정상 처리와 정밀도 유지 여부를 검증합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "페이셈은 결제 승인 후 거래를 복식 원장에 기록하고, 정산 배치가 판매자별 거래 금액과 수수료를 합산해 지급액을 계산합니다. 하루 거래는 수백만 건이며 금액은 원 단위 정수입니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 42.0,
+   "ce": 0.981,
+   "scores": {
+    "depth": 8,
+    "accuracy": 17,
+    "evidence": 3,
+    "applicability": 14
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 같은 영상이 중복 처리됐는지 확인하려면 로그를 어떻게 파싱해 무엇을 기준으로 집계하겠습니까? 그리고 결과를 어떻게 해석하겠습니까?",
+   "answer": "{\n  \"answer\": \"로그 파일의 타임스탬프와 영상 식별자 (UUID 또는 파일 경로) 를 핵심 키로 삼아, 동일한 영상 ID 가 짧은 시간 간격으로 여러 번 기록된 행을 필터링하고 집계하겠습니다. 중복 처리 여부를 판단할 때는 각 영상에 대한 첫 번째 처리 완료 시점과 마지막 처리 완료 시점의 차이를 분석하여, 정상적인 단일 처리가 아닌 반복적 실행 패턴이 존재하는지 확인하겠습니다. 이를 통해 추론 대기열 지연의 원인을 '중복 처리'로 확정하고, 해당 병목 현상이 전체 판독 속도에 미친 영향을 정량적으로 평가할 수 있습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "병원 영상 서버가 PACS 재전송 때문에 같은 영상을 여러 번 받았습니다. 아침 시간에 추론 대기열이 평소보다 길어졌고, 같은 영상의 판독 결과가 중복 생성되고 처리가 지연됐습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 46.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 8,
+    "accuracy": 18,
+    "evidence": 3,
+    "applicability": 17
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 반복 규칙의 실행 시각을 계산할 때, 월말이나 자정 전후처럼 틀리기 쉬운 입력에는 무엇이 있고 각각 어떻게 처리하시겠습니까?",
+   "answer": "{\n  \"role\": \"interview_candidate\",\n  \"task\": \"answer_interview_question\",\n  \"input\": {\n    \"scenario\": \"Daily inspection tasks run at the same time. Rules are saved to prevent duplicate creation on two servers.\",\n    \"question\": \"What inputs are prone to errors when calculating execution times (e.g., month-end or midnight), and how do you handle them?\"\n  },\n  \"output_constraints\": {\n    \"length\": \"3-4 sentences\",\n    \"format\": \"answer_only\",\n    \"no_numbers\": true,\n    \"style\": \"concise\"\n  }\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "점검 임무는 매일 같은 시각에 반복됩니다. 반복 규칙을 저장해 두고 스케줄러가 시각이 되면 임무를 만듭니다. 서버는 두 대이고, 같은 임무가 두 번 만들어지면 안 됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 4.0,
+   "ce": 0.865,
+   "scores": {
+    "depth": 0,
+    "accuracy": 2,
+    "evidence": 0,
+    "applicability": 2
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 8,
+   "question": "매일 오전 열두 시 삼십 분에 반복되는 점검 임무가 있습니다. 서버 두 대가 같은 시각에 이 임무를 만들려 하면 어떤 문제가 생기나요?",
+   "answer": "{\n  \"answer\": \"서버 두 대가 동시에 같은 임무를 생성하면 중복된 작업이 발생하여 시스템 오류나 데이터 무결성 문제를 일으킬 수 있습니다. 이는 반복 규칙을 저장해 둔 스케줄러의 동기화 실패로 인해 동일한 시각에 두 번의 트랜잭션이 충돌하는 전형적인 문제입니다. 따라서 서버 간 통신을 통한 임무 생성 전 중복 확인이나 분산 작업 관리 도구를 도입하여 동시성 문제를 해결해야 합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "점검 임무는 매일 같은 시각에 반복됩니다. 반복 규칙을 저장해 두고 스케줄러가 시각이 되면 임무를 만듭니다. 서버는 두 대이고, 같은 임무가 두 번 만들어지면 안 됩니다.",
+    "retry_reason": "low"
+   },
+   "total": 27.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 5,
+    "accuracy": 11,
+    "evidence": 1,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 배포 전 평가 결과와 실제 현상이 다르게 나온 원인을 찾으려면, 어떤 데이터를 어떤 기준으로 나눠 비교하겠습니까?",
+   "answer": "{\n  \"answer\": \"먼저 배포 전과 후의 성능 차이를 분석하기 위해 '고객사 유형'을 기준으로 분포별로 나누어 비교하겠습니다. 통신사 고객사의 영향이 작고 카드사 고객사가 차단된 점을 고려할 때, 각 그룹별 데이터 양과 상담원 연결 건수를 교차분석하여 특정 그룹에 집중된 오류 패턴을 찾아내야 합니다.\\n\\n그다음에는 '배포 전 평가'와 '실제 현장'이라는 시간적 차원을 설정해 두 시점의 정확도 지표와 차단 발생 건수를 대조하겠습니다. 평가 환경이 실제 운영 환경과 다른 변수 (예: 데이터 품질, 사용자 행동) 를 포함했는지 확인하기 위해 이 두 기준을 함께 적용해야 합니다.\\n\\n마지막으로 '새 버전'과 '기존 버전'의 성능 비교를 통해 배포 자체의 문제인지, 아니면 고객사 특유의 데이터나 시스템적 요인인지 구분하겠습니다. 이를 통해 특정 고객사 유형이나 환경 조건에서 정확도가 급격히 하락하는 원인을 규명할 수 있을 것입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-08",
+    "followup": null,
+    "situation": "말동무의 응답 검사기를 새 버전으로 배포한 뒤, 한 카드사 고객사에서 정상 답변이 차단되어 상담원 연결 제안이 크게 늘었습니다. 통신사 고객사는 영향이 작았고, 배포 전 평가에서는 새 버전의 정확도가 더 높았습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 3,
+     "incident": 2
+    }
+   },
+   "total": 44.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 9,
+    "accuracy": 17,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 14.7,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2550,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4870,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1890,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4430,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2460,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6300,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2810,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3810,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3330,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6610,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3060,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6600,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2580,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6610,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2540,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4540,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1830,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5870,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2980,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7580,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8950,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T02",
+ "run": 3,
+ "persona": "medium",
+ "application_id": 24,
+ "seconds": 163.3,
+ "answer_latency_s": [
+  7.7,
+  8.4,
+  10.7,
+  8.3,
+  11.0,
+  10.5,
+  10.5,
+  7.4,
+  10.2,
+  18.0
+ ]
+}

@@ -1,0 +1,1119 @@
+{
+ "session": {
+  "start_band": "상",
+  "band_source": "coding_result",
+  "topic_order": [
+   "MED",
+   "TKT",
+   "DRN",
+   "CSB",
+   "PAY",
+   "FAC"
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "오더노트에서 주문 조회에 복합 인덱스를 적용하셨는데, 실행 계획을 비교하며 컬럼 순서는 어떻게 정하셨고 어떤 대안을 검토하셨나요?",
+   "answer": "{\n  \"answer\": \"회원 번호와 예매 상태, 그리고 예매 시각 역순으로 구성된 복합 인덱스를 설계할 때, 가장 먼저 조회 빈도가 높은 회원 번호를 첫 번째로 배치하고, 필터링에 자주 사용되는 예매 상태를 두 번째로, 마지막으로 정렬이 필요한 예매 시각을 세 번째로 순서를 정했습니다. 이 과정에서 단일 인덱스만 존재하던 기존 테이블의 실행 계획을 분석하여, 전체 데이터를 읽은 후 상태를 거르고 다시 정렬하는 비효율적인 패턴을 확인했고, 이에 대해 회원 번호와 상태만 포함하는 복합 인덱스를 먼저 적용한 뒤, 실제 성능 개선 효과를 검증하기 위해 데이터 양과 반복 횟수를 명시한 실행 계획 비교를 수행했습니다. 이 과정에서 새로운 조회 기능 리뷰 시에는 단순히 인덱스 구조뿐만 아니라 구체적인 측정 조건을 함께 기록하도록 프로세스를 개선하여, 향후 유사한 최적화 작업의 투명성을 높였습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.954,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "출시나 마감이 가까운 시점에 본인이 만든 결과물에서 돈이나 사용자에게 문제가 될 수 있는 부분을 발견한 경험이 있나요? 그때 누구에게 무엇을 어떻게 전했나요?",
+   "answer": "{\n  \"answer\": \"2026 년 1 월 말, 솔빛마켓과 미리내몰의 판매자 미지급금 잔액 합계가 실제 지급 금액과 불일치하여 회계 마감 기준을 충족하지 못한다는 사실을 발견했습니다. 결제사와의 대사가 정상적이었음에도 형식만 맞춘 데이터 오류를 식별하는 데는 한계가 있었으며, 수백 건의 예외 거래를 담당자가 직접 확인해야 하는 구조적 문제를 드러냈습니다. 이 문제를 즉시 팀장에게 보고하고, 1 월 마감을 취소하여 정정 지급 프로세스를 재개하도록 요청했습니다. 또한 해당 이슈가 ISS-PAY-02 와 RES-PAY-03 과 같은 연구 과제와 연결될 수 있음을 제안하며 장기적인 자동화 대안을 논의했습니다. 현재는 상태 전이와 모듈 분리를 활용한 비동기 처리를 도입하여 데이터 검증의 정확성을 높이는 방향으로 개선 작업을 진행 중입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "INT",
+    "followup": null,
+    "ref_value": "INT",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 서버가 같은 결제 요청을 두 번 받아도 한 번만 처리되게 하려면, 어떤 기준으로 중복을 판별하고 어떤 경우를 가장 조심하시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<thinking>\\n\\nThe user wants me to answer an interview question based on the provided background and reference knowledge.\\n\\n**Constraints:**\\n1.  **Role:** Experienced candidate (지원자). Tone should be natural, confident, and professional.\\n2.  **Content:** Must incorporate specific examples, reasons for choices, limitations, and alternatives.\\n3.  **Length:** Exactly 5 to 6 sentences.\\n4.  **Format:** Answer only the text of the response (no meta-talk).\\n5.  **Reference Knowledge Integration:** Use the provided knowledge about payment duplication prevention naturally without citing documents.\\n    *   Key points: Avoided auto-retry due to network issues causing duplicate purchases; rejected global unique ID because formats vary per payment provider and pre-approval requests lack IDs; rejected distributed locks due to potential deadlocks if lock server fails; chose storage-based constraints as the most robust/simple solution.\\n    *   Current approach described in knowledge: Etag/Idempotency key sent with request, server checks status before processing, handles \\\"pending\\\" state, retries via polling.\\n6.  **No Fabricated Numbers:** Do not invent specific numbers (e.g., \\\"50ms\\\", \\\"100 requests\\\").\\n7.  **Scenario:** Ticket booking screen, payment response missing, user anxious to retry during peak load.\\n8.  **Question:** How to distinguish duplicates and what case is most cautious?\\n\\n**Plan:**\\n1.  Start by stating the core strategy: using an idempotency key sent with every request to check for prior processing.\\n2.  Explain the server-side logic: checking status before processing, handling pending states, and polling for final results.\\n3.  Address the \\\"most cautious\\\" part: The risk of network interruption causing duplicate purchases if auto-retry is disabled, so we balance this with the idempotency key.\\n4.  Mention why other methods (like distributed locks) were rejected (single point of failure risk).\\n5.  Conclude with the chosen solution's robustness (storage-based constraint + idempotency key).\\n\\n**Drafting sentences (aiming for 5-6):**\\n1.  서버가 같은 결제 요청을 두 번 받아도 한 번만 처리되게 하려면, 각 주문마다 고유한",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "TKT",
+     "next_kind": "main",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "PRJ-TKT-3#s7"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 1
+    },
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "티켓 예매 화면에서 결제 요청을 보냈는데 응답이 오지 않았습니다. 서버가 결제를 처리했는지 알 수 없고, 사용자는 불안해서 버튼을 다시 누르려 합니다. 예매가 몰려 일부 요청이 실패하는 시간대입니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "weakness_summary",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 13.0,
+   "ce": 0.996,
+   "scores": {
+    "depth": 2,
+    "accuracy": 6,
+    "evidence": 0,
+    "applicability": 5
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 3,
+   "question": "같은 결제 요청이 두 번 들어왔을 때, 서버가 '같은 요청'이라고 판단하는 기준을 실제로 무엇으로 삼으셨는지 하나만 말씀해 주시겠어요?",
+   "answer": "저는 클라이언트가 결제 화면에 진입하는 시점에 생성한 멱등성 키(UUID)를 기준으로 삼았습니다. 이전 프로젝트에서 응답 타임아웃 뒤 사용자가 버튼을 다시 눌러 이중 결제가 의심되는 문의가 들어온 적이 있었는데, 그때 사용자 ID와 금액, 상품 조합으로 중복을 판단하던 방식이 문제였습니다. 같은 사람이 같은 금액으로 정당하게 두 장을 사는 경우까지 막을 수 있었기 때문입니다. 그래서 '의도가 같은 요청'을 키 하나로 표현하게 했고, 재시도할 때는 반드시 같은 키를 재사용하도록 클라이언트를 고쳤습니다. 서버는 이 키에 유니크 제약을 걸어 최초 요청만 처리하고, 이후 같은 키가 들어오면 새로 결제하지 않고 저장해 둔 결과를 그대로 돌려주도록 했습니다. 처리 중에 같은 키가 또 들어오는 경우는 '진행 중' 상태로 응답해 사용자가 불안해서 누르더라도 안전하게 했습니다. 한계도 분명한데, 키를 새로 만드는 방식으로 재시도하는 클라이언트나 새로고침으로 화면이 다시 생성되는 경우에는 키가 달라져 막지 못하므로, 외부 결제사의 주문번호 단위 중복 방지와 사후 대사로 한 번 더 보완해야 한다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "retry_narrow",
+     "focus": "",
+     "topic": "TKT",
+     "next_kind": "retry",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "PRJ-TKT-3#s7"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "티켓 예매 화면에서 결제 요청을 보냈는데 응답이 오지 않았습니다. 서버가 결제를 처리했는지 알 수 없고, 사용자는 불안해서 버튼을 다시 누르려 합니다. 예매가 몰려 일부 요청이 실패하는 시간대입니다.",
+    "retry_reason": "off_target"
+   },
+   "total": 78.0,
+   "ce": 0.956,
+   "scores": {
+    "depth": 18,
+    "accuracy": 27,
+    "evidence": 8,
+    "applicability": 25
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "처리 중 요청에 '진행 중' 응답을 보내는 방식이 통할지 몰라도, 결제 완료 알림이 여러 번 오거나 순서가 뒤바뀌는 경우 상태가 어긋날 수 있는데 이를 어떻게 검증하시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n경험이 풍부한 지원자입니다. 구체적인 사례와 선택한 이유, 한계나 대안까지 5~6문장으로 답하세요.\\n지원자 배경: 주문·재고 REST API 개발, PostgreSQL 조회 개선, 결제 중복 요청 방지 / 기술: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, 상태 전이, 모듈 분리, Redis, 비동기 작업, 구조화 로그\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n같은 요청을 알아보는 기준을 어디까지 둘지는 여전히 판단이 필요합니다. 예를 들어 사용자가 한참 뒤 같은 표를 정말로 한 장 더 사려는 경우와, 늦게 도착한 재요청을 어떻게 구분할지 분명한 기준이 없습니다. 또 주문, 결제, 좌석 서비스가 서로 다른 순서로 응답을 받을 때 취소와 재시도가 엇갈리면 상태가 어긋날 수 있는데, 모든 엇갈림을 시험으로 덮기는 어렵습니다. 결제사가 보내는 결제 완료 알림이 여러 번 오거나 순서가 바뀌어 오는 경우도 이 장애 당시에는 따로 확인하지 못했습니다. 결제사가 늘어날수록 이런 경우의 수는 더 커지고, 결제사마다 알림 형식과 재전송 규칙도 달라 한 가지 시험으로 확인하기 어렵습니다.\\n---\\n결제사는 승인, 취소, 매입 결과를 응답과 별도로 알림 (웹훅) 으로도 보내 줍니다. 알림은 늦게 오거나, 두 번 오거나, 순서가 바뀌어 올 수 있습니다. 예를 들어 취소 알림이 승인 알림보다 먼저 도착할 수 있습니다. 그래서 알림을 받으면 바로 상태를 덮어쓰지 않고, 거래별로 허용된 상태 변화 (승인 → 부분 취소 → 전체 취소) 만 받아들이는 상태 기계로 검사합니다. 이미 지난 상태로 되돌리는 알림은 기록만 남기고 무시하며, 아직 모르는 거래의 알림은 잠시 보관했다가 다시 처리합니다. 같은 알림을 두 번 받아도 결과가 같도록 알림 고유 번호로 중복을 거릅니다. 알림을 받았다는 응답은 처리 결과를 저장한 뒤에 보내, 저장 전에 서버가 죽어도 결제사가 알림을 다시 보내게 합니다.\\n\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "f1",
+     "focus": "처리 중에 같은 키가 또 들어오는 경우 진행 중 응답과 유니크 제약으로 최초 요청만 처리",
+     "topic": "TKT",
+     "next_kind": "f1",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "INC-TKT-08#s9"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "fusion": true,
+    "jdc_id": "JDC-BE-11",
+    "repeat": {
+     "score": 0.169,
+     "prev_a": 0.099,
+     "prev_q": 0.07
+    },
+    "router": "concepts",
+    "analysis": "클라이언트가 결제 화면 진입 시점에 생성한 멱등성 키(UUID)를 중복 요청 판단 기준으로 삼았고, 재시도 시 동일 키를 재사용하도록 클라이언트를 수정했다. 서버는 해당 키에 유니크 제약을 적용해 최초 요청만 처리하고, 이후 동일 키 요청에는 저장된 처리 결과를 반환(응답 재생)하며, 처리 중인 요청에는 '진행 중' 상태를 반환해 동시 중복 요청을 방어했다. 기존 방식(사용자 ID·금액·상품 조합 기반 중복 판정)은 정당한 동일 조건 복수 구매를 오탐(false positive)으로 차단하는 문제가 있었다는 점을 원인으로 제시했다. 키 재생성·화면 재생성 시 키가 달라지는 한계는 PG사 주문번호 단위 중복 방지와 사후 대사(reconciliation)로 보완해야 한다고 인식했으나, 키 저장소 구조, 키 만료(TTL) 정책, 동일 키에 다른 페이로드가 들어오는 경우의 검증, 동시성 제어 구현 및 적용 후 효과 수치는 언급되지 않았다.\n[면접관이 짚은 초점] 처리 중에 같은 키가 또 들어오는 경우 진행 중 응답과 유니크 제약으로 최초 요청만 처리",
+    "concepts": [
+     "멱등성 키(Idempotency Key)",
+     "UUID",
+     "중복 요청 방지",
+     "유니크 제약(Unique Constraint)"
+    ],
+    "followup": {
+     "premise": "지원자는 동시성 제어에 멱등성 키와 진행 중 상태를 사용했다.",
+     "based_on": "처리 중에 같은 키가 또 들어오는 경우는 '진행 중' 상태로 응답해 사용자가 불안해서 누르더라도 안전하게 했습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-TKT-02#s6": 0.641,
+     "INC-TKT-08#s9": 0.771
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-TKT-02#s6"
+    ],
+    "fusion_queries": [
+     "멱등성 키(Idempotency Key)",
+     "UUID",
+     "중복 요청 방지",
+     "유니크 제약(Unique Constraint)"
+    ],
+    "gen_evidence_ids": [
+     "INC-TKT-08#s1",
+     "INC-TKT-08#s11",
+     "INC-TKT-08#s2",
+     "INC-TKT-08#s3",
+     "INC-TKT-08#s4",
+     "INC-TKT-08#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-TKT-08#s9",
+     "INC-TKT-08#s10",
+     "INC-TKT-08#s6",
+     "INC-TKT-08#s7",
+     "INC-TKT-08#s8",
+     "INC-TKT-02#s6",
+     "INC-TKT-02#s10",
+     "INC-TKT-02#s7",
+     "INC-TKT-02#s8",
+     "INC-TKT-02#s9"
+    ]
+   },
+   "total": 63.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 10,
+    "accuracy": 25,
+    "evidence": 10,
+    "applicability": 18
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떤 순서로 좁혀 가시겠습니까? 그리고 확인 전까지 환자 안전을 위해 서비스를 어떻게 다루시겠습니까?",
+   "answer": "{\n  \"answer\": \"우선 병변 좌우 반전 문제가 특정 장비 영상에서만 발생했으므로, 해당 하드웨어의 렌즈 왜곡이나 이미지 인버전 설정 등 데이터 입력 단계의 결함을 가장 먼저 의심합니다. 이어 모델 출력 자체는 정상이었으므로 추론 로직과 히트맵 생성 알고리즘을 재검토하여, 입력 데이터가 어떻게 해석되는지 확인하는 순서로 원인 규명을 진행하겠습니다. 이 과정에서 임상 현장에 이미 사용 중인 서비스이므로, 즉시 모든 병원을 중단하거나 서비스를 멈추는 것은 환자 안전 위험을 초래하므로, 해당 장비 영상만 필터링하거나 수동으로 위치를 교정하는 임시 조치와 병행하여 운영을 지속하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "MED",
+     "next_kind": "main",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "INC-MED-02-P#s5"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "company",
+    "jdc_id": "JDC-BE-16",
+    "followup": null,
+    "situation": "의료 영상 AI 서비스에서 히트맵이 병변 위치와 좌우 반대로 표시됐습니다. 모델 출력은 정상이었고, 일부 병원 장비의 영상에서만 발생했습니다. 이미 임상 현장에서 해당 화면이 사용된 상태입니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 36.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 8,
+    "accuracy": 12,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "MED",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": 6,
+   "question": "이 상황에서 결과 조회를 캐시에 둔다면 캐시 키를 무엇으로 구성하겠습니까? 그렇게 정한 이유와 오래된 결과가 남을 위험을 어떻게 보겠습니까?",
+   "answer": "{\"content\": \"영상 식별자와 모델 버전을 결합한 복합 키로 캐시를 구성하여, 모델 업데이트 시에도 최신 결과를 보장합니다. 이는 서버의 결과 생성 로직과 동일한 '영상이 한 번 정해지면 바뀌지 않는다'는 전제를 따르되, 재처리 대기열로 인한 재추론 가능성을 명시적으로 고려하기 때문입니다. 응답 헤더에 캐시 유무를 포함시켜 클라이언트가 새로고침 여부를 결정하도록 하여, 유효하지 않은 오래된 결과가 노출되는 위험을 최소화합니다. 또한 서버와 클라이언트 모두 동일한 키 규칙을 문서화하여 불일치를 방지하고, 필요시 Redis 등의 외부 스토어로 확장 가능한 구조를 유지합니다.\", \"role\": \"interview_response\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "retry_rephrase",
+     "focus": "",
+     "topic": "MED",
+     "next_kind": "retry",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "PRJ-MED-3#s19"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-28",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "판독 화면은 같은 영상의 추론 결과를 여러 번 조회합니다. 결과는 한 번 만들어지면 바뀌지 않습니다. 모델이 바뀌어 다시 추론하는 경우가 있고, 화면은 응답이 캐시에서 왔는지에 따라 새로고침 동작을 정합니다.",
+    "type_pick": "project",
+    "qtype_main": "experience",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 67.0,
+   "ce": 0.991,
+   "scores": {
+    "depth": 12,
+    "accuracy": 25,
+    "evidence": 4,
+    "applicability": 26
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 서버와 기체의 상태 표가 어긋나지 않았는지 검증하는 회귀 테스트를 설계한다면, 어떤 케이스를 우선 넣겠습니까?",
+   "answer": "{\n  \"answer\": \"먼저 드론의 '착륙' 또는 '점검 필요'과 같은 임무 종료 후 상태를 서버와 기체 간에 동기화하지 못해 명령이 거절되는 가장 빈번한 에러 케이스를 우선으로 선정합니다. 이는 실제 비행 중 통신 지연이나 배터리 부족으로 상태 업데이트가 늦어질 때 가장 위험한 시나리오이기 때문입니다. 그다음으로는 '임무 중' 상태에서 서버의 새로운 명령을 기체가 즉시 처리하지 못해 상태 표가 어긋나는 경우와, 반대로 기체에서 발생한 비상 상황 (예: 위치 추정 실패) 을 서버가 실시간으로 인지하지 못하는 지연 케이스를 추가합니다. 이러한 핵심 에러 시나리오들은 기존에 작성된 모든 시뮬레이터 테스트와 실제 비행 데이터를 기반으로 자동화되어 있으며, 새 기능 배포 전 반드시 통과해야 합니다. 회귀 테스트 커버리지가 100% 를 달성하기는 어렵지만, 가장 위험한 상태 전환 경로를 집중적으로 검증함으로써 시스템의 안정성을 확보합니다. 만약 특정 상황의 시뮬레이션이 부족하다면, 과거 실제 비행 로그를 분석하여 유사한 패턴을 찾아내거나, 최소한의 테스트 케이스만 포함하는 '최소 실패 사례' 전략을 적용하여 배포 위험을 줄입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "DRN",
+     "next_kind": "main",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "PRJ-DRN-3#s19"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "드론은 대기, 이륙, 임무 중, 귀환, 착륙, 점검 필요 같은 상태를 가집니다. 서버는 현재 상태에서 허용된 명령만 보내고, 기체도 같은 상태 표로 명령을 한 번 더 확인합니다. 두 표가 어긋나면 명령이 거절됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 33.0,
+   "ce": 0.996,
+   "scores": {
+    "depth": 8,
+    "accuracy": 12,
+    "evidence": 3,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 8,
+   "question": "말씀하신 케이스 중 '서버와 기체의 상태 표 자체가 서로 다른 버전일 때' 잡아내는 테스트가 있다면, 입력과 기대 결과를 어떻게 잡으시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<thinking>\\n\\nThe user wants me to answer an interview question based on the provided background and knowledge.\\n\\n**User Background:**\\n- Experienced candidate.\\n- Developed order/inventory REST API, improved PostgreSQL queries, prevented duplicate payment requests.\\n- Tech stack: Python, FastAPI, HTML/CSS, JavaScript, PostgreSQL, SQL, State Machine, Modularization, Redis, Async tasks, Structured Logging.\\n\\n**Reference Knowledge (to be naturally integrated):**\\n1.  **Dark Corridor Problem:** Low light areas in warehouses reduce feature detection for localization and increase camera shake during movement. Structure-based positioning fails in the dark. This is a known issue that scales with factory size. The solution isn't finalized yet (adding sensors vs. algorithm changes).\\n2.  **Sensor Units & Timezones:** Firmware versions have different units (mV vs V). Battery voltage averaging gets skewed if mixed. Solution: Store firmware version and unit per record, normalize to a single unit when creating metrics. Store time in UTC; convert to local time only for display/reports.\\n3.  **State Machine Logic:** Drone states (Idle, Takeoff, Mission, Return, Landing, Check). Server sends commands based on allowed states. Drone confirms command with state table. Mismatch = reject command.\\n\\n**Interview Question:**\\n- Scenario: What if the server and drone's state tables are different versions? How do you handle this test case (input vs expected result)?\\n\\n**Constraints:**\\n- Answer as an interviewee.\\n- Write only the answer text (no meta-talk).\\n- Do not make up numbers.\\n- Length: 5-6 sentences.\\n- Include specific examples, reasons for choice, limitations, or alternatives.\\n- Do not cite documents.\\n\\n**Plan:**\\n1.  Acknowledge the version mismatch as a critical failure mode in state synchronization.\\n2.  Propose a solution using the existing pattern of storing metadata (firmware/version) alongside state data, similar to how sensor units are handled.\\n3.  Explain the logic: Server checks drone's reported version against its own; if mismatched, reject command and trigger a sync protocol or downgrade request.\\n4.  Mention the limitation: This assumes the drone can report its version reliably (which it should, given the battery/unit normalization experience).\\",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "retry_narrow",
+     "focus": "",
+     "topic": "DRN",
+     "next_kind": "retry",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "PRJ-DRN-3#s19"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "드론은 대기, 이륙, 임무 중, 귀환, 착륙, 점검 필요 같은 상태를 가집니다. 서버는 현재 상태에서 허용된 명령만 보내고, 기체도 같은 상태 표로 명령을 한 번 더 확인합니다. 두 표가 어긋나면 명령이 거절됩니다.",
+    "retry_reason": "off_target"
+   },
+   "total": 9.0,
+   "ce": 0.992,
+   "scores": {
+    "depth": 2,
+    "accuracy": 3,
+    "evidence": 1,
+    "applicability": 3
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 어떤 순서로 좁혀 가시겠습니까? 확인된 뒤 재발을 막기 위해 서버 상태를 어떻게 다루실지도 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"먼저 재접속 시점과 상담원 이관 요청이 쌓인 시간대를 정밀 분석하여, 중복 발생의 정확한 타이밍을 파악합니다. 그다음 클라이언트와 서버 양쪽에서 메시지 처리 로직을 추적하며, 특히 비동기 작업이 완료되기 전에도 새로운 요청이 들어오는 '중복 처리' 패턴을 확인합니다. 이 과정에서 상태 전이와 모듈 분리가 제대로 작동했는지, 그리고 Redis 가 중복 방지 역할을 수행했는지를 검증합니다. 원인을 규명하면 클라이언트 측에서 재접속 시 기존 상태를 먼저 동기화하는 로직을 추가하고, 서버 측에서는 비동기 작업 완료 대기까지 기다리는 패턴을 강화하여 해결책을 적용합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "CSB",
+     "next_kind": "main",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "INC-CSB-02-P#s5"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "company",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "챗봇 서비스 배포 중 서버를 내리자 연결이 끊긴 위젯이 다른 서버로 재접속했습니다. 대화는 복원됐지만 상담원 이관 대기 중이던 일부 고객이 빈 대화로 연결됐고, 상담 시스템에는 이관 요청이 중복으로 쌓였습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 35.0,
+   "ce": 0.924,
+   "scores": {
+    "depth": 7,
+    "accuracy": 14,
+    "evidence": 3,
+    "applicability": 11
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 32.1,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2520,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5140,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2010,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5170,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2070,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3170,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2100,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1850,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6610,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1990,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:off_target",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3000,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1850,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1690,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7470,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2180,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5160,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 17300,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1700,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1730,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 35800,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1930,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2010,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2920,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1720,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2570,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7430,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1810,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2730,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2110,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1880,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6740,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2090,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1880,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2950,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1790,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2140,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7330,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1920,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:off_target",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2130,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2790,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1730,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8630,
+   "retries": 0
+  },
+  {
+   "purpose": "eval_scores:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4890,
+   "retries": 0
+  },
+  {
+   "purpose": "eval_scores:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1750,
+   "retries": 1
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1830,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1800,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3050,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1740,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2870,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6830,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 10280,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "agent": {
+  "tool_calls": 27,
+  "llm_calls": 27,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "fallbacks_count": 0,
+  "errors": [],
+  "decisions": [
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "TKT",
+    "difficulty": "상",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-TKT-3#s7"
+    ],
+    "base": "",
+    "tools_for_question": 1,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "retry_narrow",
+    "next_kind": "retry",
+    "topic": "TKT",
+    "difficulty": "상",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-TKT-3#s7"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "f1",
+    "next_kind": "f1",
+    "topic": "TKT",
+    "difficulty": "상",
+    "focus": "처리 중에 같은 키가 또 들어오는 경우 진행 중 응답과 유니크 제약으로 최초 요청만 처리",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-TKT-08#s9"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 1,
+    "reason": "TKT 주제에서 충분히 확인했고 새 주제로 전환"
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "MED",
+    "difficulty": "상",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-MED-02-P#s5"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "retry_rephrase",
+    "next_kind": "retry",
+    "topic": "MED",
+    "difficulty": "중",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-MED-3#s19"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 2,
+    "reason": "MED 재질문까지 완료"
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "DRN",
+    "difficulty": "중",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-DRN-3#s19"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "retry_narrow",
+    "next_kind": "retry",
+    "topic": "DRN",
+    "difficulty": "중",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-DRN-3#s19"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 3,
+    "reason": "DRN 재질문에도 평가 불가 답변"
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "CSB",
+    "difficulty": "중",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-CSB-02-P#s5"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   }
+  ]
+ },
+ "scenario": "T01",
+ "run": 1,
+ "persona": "strong",
+ "application_id": 75,
+ "seconds": 535.4,
+ "answer_latency_s": [
+  8.4,
+  13.9,
+  17.7,
+  41.1,
+  49.3,
+  18.9,
+  19.3,
+  17.9,
+  30.3,
+  21.4
+ ],
+ "with_coding": true,
+ "offtopic_items_injected": [],
+ "coding_band_given": "상"
+}

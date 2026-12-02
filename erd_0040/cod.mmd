@@ -1,0 +1,73 @@
+erDiagram
+  coding_attempt {
+    bigint attempt_id PK
+    bigint session_id FK
+    text problem_id FK
+    integer version FK
+    more other_columns_5
+  }
+  coding_case {
+    text problem_id PK
+    integer version PK
+    integer case_no PK
+    more other_columns_6
+  }
+  coding_problem {
+    text problem_id PK
+    integer version PK
+    text type FK
+    more other_columns_25
+  }
+  coding_result {
+    bigint session_id PK
+    more other_columns_31
+  }
+  coding_review {
+    bigint review_id PK
+    bigint attempt_id FK
+    more other_columns_8
+  }
+  coding_session {
+    bigint session_id PK
+    bigint application_id FK
+    more other_columns_6
+  }
+  coding_submission {
+    bigint submission_id PK
+    bigint attempt_id FK
+    more other_columns_8
+  }
+  coding_wrong_code {
+    text problem_id PK
+    integer version PK
+    text wrong_id PK
+    more other_columns_3
+  }
+  algo_type {
+    text key PK
+    more other_columns_2
+  }
+  applications {
+    bigint application_id PK
+    bigint candidate_id FK
+    text posting_code FK
+    more other_columns_4
+  }
+  final_decisions {
+    bigint decision_id PK
+    bigint application_id FK
+    bigint interview_session_id FK
+    bigint coding_session_id FK
+    bigint report_id FK
+    more other_columns_7
+  }
+  coding_problem ||--o{ coding_attempt : "problem_id,version"
+  coding_session ||--o{ coding_attempt : "session_id"
+  coding_problem ||--o{ coding_case : "problem_id,version"
+  algo_type ||--o{ coding_problem : "type"
+  coding_session ||--o{ coding_result : "session_id"
+  coding_attempt ||--o{ coding_review : "attempt_id"
+  applications ||--o{ coding_session : "application_id"
+  coding_attempt ||--o{ coding_submission : "attempt_id"
+  coding_problem ||--o{ coding_wrong_code : "problem_id,version"
+  coding_session ||--o{ final_decisions : "coding_session_id"

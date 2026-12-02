@@ -1,0 +1,94 @@
+{
+  "candidate_code": "REC_FE_A",
+  "posting_code": "JP-FE-01",
+  "as_of": "2026-11-15",
+  "form_version": "v0.3",
+  "file_name": "REC_FE_A.pdf",
+  "file_sha256": "5245435f46455f415245435f46455f415245435f46455f415245435f46455f41",
+  "headline": "React와 TypeScript로 실제 사용자가 쓰는 예매 화면을 만든 프론트엔드 신입입니다.",
+  "pii": {
+    "name": "윤서아",
+    "gender": "여",
+    "birth_date": "2002-05-09",
+    "phone": "010-0000-9000",
+    "email": "rec_fe_a@example.com",
+    "address": "서울특별시 (가상 주소)",
+    "github_url": "https://github.com/example"
+  },
+  "educations": [
+    {
+      "start_ym": "2020-03-01",
+      "end_ym": "2025-02-01",
+      "school": "가온대학교",
+      "major": "소프트웨어학과",
+      "gpa": 3.8,
+      "gpa_scale": 4.5,
+      "status": "졸업"
+    }
+  ],
+  "awards": [
+    {
+      "award_ym": "2025-09-01",
+      "name": "웹 접근성 공모전 입상",
+      "issuer": "한국웹접근성협회",
+      "description": "예매 화면을 화면 낭독기로 쓸 수 있게 고쳤고, 본인이 좌석 선택 화면의 키보드 이동과 낭독 이름을 구현함"
+    }
+  ],
+  "careers": [
+    {
+      "company": "나루소프트",
+      "role": "프론트엔드 인턴",
+      "start_ym": "2025-03-01",
+      "end_ym": "2025-08-01",
+      "months": 6,
+      "total_text": "총 6개월",
+      "summary_line": "React·TypeScript 예매 화면 개발, 좌석 선택 UI 개선",
+      "duty_detail": "React와 TypeScript로 공연 예매 서비스의 좌석 선택 화면과 결제 확인 화면을 구현했습니다. 서버 응답 상태에 따라 로딩·실패·재시도 화면을 나누고, 컴포넌트 단위 테스트를 작성했습니다. 실제 운영 서비스에 배포되어 하루 수백 명이 사용했습니다.",
+      "is_relevant": true
+    }
+  ],
+  "certs": [],
+  "trainings": [],
+  "skills": [
+    {
+      "field_raw": "프론트엔드",
+      "skill_text_raw": "TypeScript, React",
+      "description": "좌석 선택·결제 확인 화면, 상태 관리와 폼 검증 구현",
+      "is_empty": false
+    },
+    {
+      "field_raw": "테스트",
+      "skill_text_raw": "Jest, React Testing Library",
+      "description": "컴포넌트·사용자 흐름 테스트 작성",
+      "is_empty": false
+    },
+    {
+      "field_raw": "도구",
+      "skill_text_raw": "Vite, Git",
+      "description": "빌드와 코드 리뷰 협업",
+      "is_empty": false
+    }
+  ],
+  "projects": [
+    {
+      "title": "축제 좌석 예매 화면",
+      "topic": "학교 축제 공연 좌석 예매 웹",
+      "url": "https://example.com/p",
+      "start_date": "2024-09-01",
+      "end_date": "2024-11-30",
+      "team_size": 4,
+      "motivation": "줄 서서 예매하던 방식을 웹 화면으로 바꿔 대기 시간을 줄이는 팀 프로젝트입니다.",
+      "env_raw": "TypeScript, React 18, Vite, Jest, GitHub Actions",
+      "role": "프론트엔드 담당. 좌석 지도 화면, 선택 상태 관리, 결제 확인 화면과 오류 화면을 TypeScript와 React로 구현했습니다.",
+      "process_result": "좌석 선택 상태를 한 곳에서 관리하고 서버가 알려 주는 선점 실패를 화면에 즉시 반영했습니다. 실제 축제 기간에 약 800명이 사용했고, 사용자 피드백으로 좌석 확대 동작을 고쳤습니다. 화면 테스트 42개를 작성해 배포 전에 실행했습니다.",
+      "reflection": "실제 사용자의 화면 사용 기록을 보고 고치는 과정에서 예외 상태를 먼저 설계해야 한다는 점을 배웠습니다."
+    }
+  ],
+  "essays": {
+    "지원동기": "사용자가 직접 보는 화면에서 문제를 줄이는 일에 관심이 있습니다. 소프트웨어학과에서 웹 화면을 배우고, 인턴과 프로젝트에서 React와 TypeScript로 실제 사용자가 쓰는 예매 화면을 만들었습니다. 이 경험을 예매 화면 개발에 이어 가고 싶어 지원했습니다.",
+    "기술수행경험": "축제 예매 화면에서 두 사람이 같은 좌석을 동시에 고르는 문제가 있었습니다. 서버 응답의 선점 실패 코드를 화면 상태에 연결해 선택이 취소되었음을 바로 알려 주도록 TypeScript 타입으로 응답을 정리하고 React 상태로 반영했습니다. 테스트로 재현하고 고친 뒤 실제 운영에서 같은 문의가 사라졌습니다.",
+    "입사후포부": "먼저 담당 화면의 사용 흐름과 오류 상태를 익히고, 작은 개선부터 테스트와 함께 배포하겠습니다. 사용자 문의와 오류 기록을 보며 화면을 개선하고 근거를 팀에 공유하겠습니다.",
+    "성격장단점": "장점은 사용자의 입장에서 화면을 확인하는 습관입니다. 단점은 세부 화면에 오래 머무는 편이라, 지금은 화면 단위로 시간을 정해 팀과 먼저 공유합니다."
+  },
+  "warnings": []
+}

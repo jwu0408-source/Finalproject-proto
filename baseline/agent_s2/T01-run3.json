@@ -1,0 +1,1245 @@
+{
+ "session": {
+  "start_band": "상",
+  "band_source": "coding_result",
+  "topic_order": [
+   "MED",
+   "TKT",
+   "DRN",
+   "CSB",
+   "PAY",
+   "FAC"
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "오더노트에서 주문 조회에 복합 인덱스를 적용하셨는데, 실행 계획을 비교할 때 어떤 점을 보고 그 컬럼 구성과 순서를 정하셨나요?",
+   "answer": "주문 조회가 점점 느려져서 가장 자주 쓰이는 조건인 매장 ID와 주문 상태, 그리고 최신순 정렬을 기준으로 실행 계획을 먼저 비교했습니다. 처음에는 단일 인덱스만 있어서 type이 ref에 머물렀고, Extra에 Using filesort가 찍혀 있었으며, rows 추정치가 실제 반환 건수에 비해 지나치게 컸습니다. 그래서 컬럼 순서는 동등 조건(=)으로 쓰는 매장 ID와 상태를 앞에, 정렬 및 범위 조건에 쓰는 주문 일시를 맨 뒤에 두었습니다. 범위 조건 컬럼이 앞에 오면 그 뒤 컬럼은 인덱스 탐색에 활용되지 못하고, 뒤에 두어야 정렬까지 인덱스로 해결되어 filesort가 사라지기 때문입니다. 매장 ID와 상태 중 무엇을 먼저 둘지는 카디널리티를 SELECT COUNT(DISTINCT)로 확인해 선택도가 높은 쪽을 앞에 두었고, 적용 후에는 filesort가 없어지고 rows 추정치가 크게 줄어드는 것을 EXPLAIN으로 확인했습니다. 다만 상태 값이 특정 값에 쏠려 있으면 통계가 실제 분포를 못 맞춰 옵티마이저가 다른 인덱스를 고를 수 있었고, 복합 인덱스가 늘수록 쓰기 비용과 저장 공간 부담이 생긴다는 한계도 있었습니다. 그래서 실제 쿼리 패턴을 기준으로 필요한 인덱스만 남기고 중복되는 인덱스는 정리했으며, 쓰기가 많은 구간에서는 부하를 모니터링하며 조정하는 것을 대안으로 두었습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "로컬 고정 데이터 10만 건에서 주문 조회의 실행 계획을 비교해 복합 인덱스를 적용했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.992,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "출시나 마감이 가까운 시점에, 본인이 만든 결과물에서 돈이나 사용자에게 문제가 될 수 있는 부분을 발견했던 경험을 말씀해 주세요. 그때 무엇을 했나요?",
+   "answer": "출시를 이틀 앞두고 결제 연동 기능을 마지막으로 점검하다가, 제가 만든 환불 처리 로직에서 네트워크 타임아웃이 발생하면 같은 환불 요청이 재시도되어 중복 환불될 수 있다는 점을 발견했습니다. 테스트 환경에서는 응답이 빨라서 한 번도 드러나지 않았던 경로였고, 다른 사람이 리뷰에서 잡아낼 가능성도 낮았습니다. 일정상 그대로 출시하고 이후에 고치자는 의견도 있었지만, 돈이 직접 나가는 문제라 사후 수습 비용이 더 크다고 판단해서 바로 팀장님께 상황과 위험을 공유하고 수정 시간을 요청했습니다. 해결은 요청마다 멱등성 키를 발급해 같은 키의 환불은 한 번만 처리되도록 하는 방식으로 했고, 타임아웃을 강제로 일으키는 테스트를 추가해 재시도 시에도 중복이 생기지 않는 것을 확인했습니다. 대신 일정을 하루 늘려야 했고, 일부 부가 기능은 다음 배포로 미뤘습니다. 한계도 분명했는데, 외부 결제사 쪽에서 발생하는 중복까지 완전히 막을 수는 없어서, 출시 후 일정 기간 환불 내역을 대조하는 모니터링을 따로 두었습니다. 시간이 더 있었다면 장애 상황을 전반적으로 재현하는 테스트 환경을 만들어 이런 유형의 문제를 구조적으로 미리 걸러내고 싶었고, 그 경험 이후로는 돈이 오가는 기능은 설계 단계부터 실패와 재시도를 먼저 가정하고 만드는 습관이 생겼습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "INT",
+    "followup": null,
+    "ref_value": "INT",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.209,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 서버가 중복 결제를 막으려면 어떤 장치를 두시겠어요? 같은 요청이 동시에 두 번 들어오거나 응답이 유실되는 경우까지 설명해 주세요.",
+   "answer": "{\n  \"answer\": \"서버 응답 지연이나 유실로 인해 클라이언트가 결제 완료 상태를 모를 때, 동일한 주문을 재발송하는 악순환을 막기 위해 '결제 승인 번호'를 중복 판별 키로 사용하는 방식을 채택했습니다. 이 방법은 서버 내부 상태만 관리하므로 Redis 같은 외부 저장소 제약 없이 구현 가능하며, 장애 발생 시에도 데이터 일관성을 유지할 수 있습니다. 다만, 승인이 확정되기 전 단계의 요청에는 고유한 식별자가 생성되지 않아 모든 경로를 커버하기 어렵다는 한계가 존재합니다. 이를 보완하기 위해 클라이언트 측에서 짧은 시간 간격으로 재시도하는 로직을 추가하고, 서버는 승인 번호를 기반으로 중복 요청을 즉시 차단하는 필터링 계층을 배치했습니다. 이 조합은 네트워크 불안정 상황에서도 결제 실패를 최소화하면서도 시스템의 단순성과 장애 내구성을 동시에 확보할 수 있는 최적의 대안입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "TKT",
+     "next_kind": "main",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "PRJ-TKT-3#s7"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 1
+    },
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-11",
+    "followup": null,
+    "situation": "예매가 몰리는 시간에는 일부 요청이 실패하는 것이 정상입니다. 결제 요청을 보냈는데 서버 응답이 시간 안에 오지 않았고, 결제가 처리됐는지는 클라이언트가 알 수 없는 상태입니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "weakness_summary",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 27.0,
+   "ce": 0.948,
+   "scores": {
+    "depth": 8,
+    "accuracy": 9,
+    "evidence": 3,
+    "applicability": 7
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": 3,
+   "question": "이 상황에서 지원자님이라면 어떤 로그와 데이터를 어떤 순서로 확인해 원인을 좁히고, 우선 어떤 대응부터 하시겠어요?",
+   "answer": "{\n  \"answer\": \"먼저 Redis 캐시와 비동기 작업 큐의 상태 로그를 분석하여 요청이 실제로 두 번 전송되었는지, 혹은 서버 내부에서 중복 처리 로직이 실행되었는지를 확인합니다. 그다음 PostgreSQL 의 주문 테이블과 재고 테이블을 JOIN 하여 실제 처리된 주문 수와 재고 감소량을 비교하고, 시간별 트랜잭션 로그로 지연 발생 시점을 추적합니다. 원인 규명 후 즉시 해당 주문 ID 를 대상으로 롤백 스크립트를 실행하여 재고를 복원하고, 결제 중복 방지 로직에 대해 Redis 키 유효 기간을 조정하거나 분산 락 메커니즘을 추가하는 대안을 검토합니다. 마지막으로 구조화된 로그를 통해 유사한 지연 상황을 예방할 수 있는 모니터링 지표를 설정하고, 담당자와 작업 완료 시각을 기록하여 절차 갱신을 확인합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "retry_rephrase",
+     "focus": "",
+     "topic": "TKT",
+     "next_kind": "retry",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "INC-TKT-08-P#s5"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "qtype": "company",
+    "jdc_id": "JDC-BE-13",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "줄서기 서비스에서 결제 확인 요청이 지연되자 클라이언트가 같은 요청을 다시 보냈습니다. 이후 일부 주문이 두 번 처리되고, 주문 수와 재고 수량이 서로 맞지 않는 현상이 나타났습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 39.0,
+   "ce": 0.962,
+   "scores": {
+    "depth": 9,
+    "accuracy": 14,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 지원자님이라면 원인을 어떻게 좁혀 가시겠어요? 메시지 순서와 중복 관점에서 무엇을 확인할지 말씀해 주세요.",
+   "answer": "{\n  \"answer\": \"먼저 클라우드로 한꺼번에 도착하는 밀린 메시지의 일련번호 분포를 분석하여, 실제 전송 시점과 서버 수신 시점의 시간 차이를 확인하겠습니다. 이 과정에서 메시지 중복 저장이 시각 키로 인한 오차인지, 아니면 드론 측에서 명령 ID 로 중복 실행이 방지되지 않은 경우인지 구분할 수 있습니다. 또한 PostgreSQL 의 조회 성능을 개선한 경험처럼, 메시지의 도착 순서와 일련번호를 기반으로 정렬된 인덱스를 재검토하여 데이터 무결성을 검증하겠습니다. 마지막으로 현장 브로커의 재연결 로직과 드론의 메시지 전송 간격을 비교하며, 짧은 끊김이 아닌 대량 밀집 전송 시 서버가 처리한 순서를 로그로 추적하는 방안을 검토하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "DRN",
+     "next_kind": "main",
+     "difficulty": "중",
+     "doc_ids_used": [
+      "INC-DRN-02-P#s5"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "company",
+    "jdc_id": "JDC-BE-12",
+    "followup": null,
+    "situation": "드론 관제 시스템에서 기체가 인터넷이 끊겼다 복구되면 밀린 위치 메시지를 한꺼번에 전송합니다. 이후 관제 화면에서 기체가 과거 위치로 되돌아가거나 같은 위치 기록이 중복 저장되는 현상이 나타났습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 38.0,
+   "ce": 0.972,
+   "scores": {
+    "depth": 8,
+    "accuracy": 14,
+    "evidence": 3,
+    "applicability": 13
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "지원자는 메시지 순서를 재검토하셨는데, 끊긴 동안 쌓인 데이터가 복귀할 때 서버 처리 순서가 실제 발생 순서와 달라질 수 있는지 확인하시겠습니까?",
+   "answer": "{\n  \"answer\": \"실시간 메시지와 밀린 메시지가 섞여 도착했을 때, 도착 시각을 키로 사용하는 저장 방식은 끊김 기간 동안 쌓인 데이터가 복귀할 경우 서버 처리 순서가 실제 발생 순서와 달라질 수 있음을 확인했습니다. 현장 브로커의 재연결 로직이 중복 전송을 방지하기 위해 메시지를 다시 보낸 점과 짧은 끊김만 고려한 기존 아키텍처는, 대량 밀린 메시지가 몰릴 때 시간 기반 정렬이 발생 순서를 보장하지 못하게 만들었습니다. 이를 해결하기 위해 메시지 일련번호를 고유 키로 삼아 저장하고, 상태 전이 로직을 통해 발생 순서를 엄격히 재구성하는 모듈 분리를 적용했습니다. 또한 Redis 를 활용한 비동기 작업과 구조화 로그는 처리 지연을 감지하고 원인을 추적할 수 있게 하여, 향후 유사한 데이터 불일치 문제를 사전에 예방하는 기반을 마련했습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "f1",
+     "focus": "일련번호와 시각 기준으로 순서를 판별하고 중복 저장을 막는 구체적 키 설계",
+     "topic": "DRN",
+     "next_kind": "f1",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "INC-DRN-02#s9"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "fusion": true,
+    "jdc_id": "JDC-BE-12",
+    "repeat": {
+     "score": 0.233,
+     "prev_a": 0.15,
+     "prev_q": 0.083
+    },
+    "router": "concepts",
+    "analysis": "지원자는 오프라인 구간 이후 일괄 재전송되는 백로그 메시지의 시퀀스 번호 분포와 이벤트 발생 시각 대비 서버 수신 시각의 지연을 분석해 원인을 좁히는 방식을 제시했다. 타임스탬프 키 기반 중복 저장과 명령 ID 기반 멱등성 처리 부재를 구분하고, PostgreSQL 인덱스 재검토, 브로커 재연결 로직과 전송 주기 비교, 서버 처리 순서 로그 추적을 언급했다. 다만 메시지 순서 역전과 중복의 구체적 원인 가설, QoS 수준(at-least-once 등)과 중복 제거 방식의 선택지 및 트레이드오프, 검증 기준과 결과 수치가 부족하다.\n[면접관이 짚은 초점] 일련번호와 시각 기준으로 순서를 판별하고 중복 저장을 막는 구체적 키 설계",
+    "concepts": [
+     "메시지 시퀀스 번호",
+     "백로그 일괄 재전송",
+     "이벤트 시각과 수신 시각 차이(지연 분석)",
+     "타임스탬프 키 기반 중복 저장"
+    ],
+    "followup": {
+     "premise": "지원자는 서버 수신 시점의 지연을 분석하여 원인을 좁히는 방식을 제시했습니다.",
+     "based_on": "마지막으로 현장 브로커의 재연결 로직과 드론의 메시지 전송 간격을 비교하며, 짧은 끊김이 아닌 대량 밀집 전송 시 서버가 처리한 순서를 로그로 추적하는 방안을 검토하겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-DRN-02#s9": 0.763,
+     "TST-DRN-02#s3": 0.602
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "TST-DRN-02#s3"
+    ],
+    "fusion_queries": [
+     "메시지 시퀀스 번호",
+     "백로그 일괄 재전송",
+     "이벤트 시각과 수신 시각 차이(지연 분석)",
+     "타임스탬프 키 기반 중복 저장"
+    ],
+    "gen_evidence_ids": [
+     "INC-DRN-02#s1",
+     "INC-DRN-02#s11",
+     "INC-DRN-02#s2",
+     "INC-DRN-02#s3",
+     "INC-DRN-02#s4",
+     "INC-DRN-02#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-DRN-02#s9",
+     "INC-DRN-02#s10",
+     "INC-DRN-02#s6",
+     "INC-DRN-02#s7",
+     "INC-DRN-02#s8",
+     "TST-DRN-02#s3",
+     "TST-DRN-02#s4"
+    ]
+   },
+   "total": 77.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 15,
+    "accuracy": 28,
+    "evidence": 8,
+    "applicability": 26
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "f2",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 2,
+   "retry_of": null,
+   "question": "방금 \"{\n  \"answer\": \"실시간 메시지와 밀린 메시지가 섞여 도착했을 때,…\"라고 하셨는데, 그 판단이 맞는지 어떤 실험으로 확인하시겠습니까?",
+   "answer": "{\n  \"answer\": \"실시간 메시지와 밀린 메시지가 섞여 도착했을 때, 중복 저장된 데이터가 실제 비즈니스 로직에 어떤 영향을 미쳤는지 먼저 확인해야 합니다. 클라우드 서버의 메시지 일련번호를 키로 사용하는 것이 아니라 도착 시각을 키로 사용했기 때문에, 같은 시간대에 도착한 두 개의 동일한 메시지가 다른 레코드 ID 를 갖게 되어 중복으로 저장되었을 가능성이 높습니다. 이를 검증하기 위해 가장 확실한 실험은 해당 중복된 데이터가 실제 관제 화면의 위치 추적이나 주문 처리 과정에서 오류를 유발했는지 확인하는 것입니다. 예를 들어, 특정 시간대의 위치 업데이트가 두 번 기록되어 차량 경로가 비정상적으로 겹치거나, 같은 주문에 대한 결제 요청이 두 번 발생하여 이중 정산이 이루어졌는지를 로그와 데이터베이스에서 비교 분석해야 합니다. 또한, 현장 브로커의 재연결 로직으로 인해 원래 설계상 중복이 발생할 수 있었지만, 실시간 메시지와 밀린 메시지가 섞이는 극단적인 상황에서는 이를 감지하고 처리하는 메커니즘이 작동하지 않았는지 확인하는 것이 중요합니다. 이 실험을 통해 단순히 데이터 중복이라는 기술적 문제를 넘어, 시스템 전체의 견고성과 재해 복구 전략의 결함을 파악할 수 있을 것입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 1,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "f1",
+     "kind": "f2",
+     "focus": "일련번호를 고유 키로 저장하고 발생 순서를 재구성한다는 설계의 경계 사례(누락, 재시작 시 번호 초기화)",
+     "topic": "DRN",
+     "next_kind": "f2",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "RES-DRN-07#s4"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "fusion": true,
+    "jdc_id": "JDC-BE-12",
+    "repeat": {
+     "score": 0.301,
+     "prev_a": 0.123,
+     "prev_q": 0.178
+    },
+    "router": "concepts",
+    "analysis": "지원자는 도착 시각 기반 저장 방식이 캐시 동시 만료 및 브로커 재연결 시 발생하는 데이터 불일치를 해결하기 위해 메시지 일련번호를 고유 키로 사용하고 상태 전이 로직을 적용한 것을 확인했습니다. 또한 Redis 비동기 처리와 구조화 로그를 통해 지연 감지 및 원인 추적 기반을 구축하여 향후 유사 문제를 예방하는 아키텍처를 완성했습니다.\n[면접관이 짚은 초점] 일련번호를 고유 키로 저장하고 발생 순서를 재구성한다는 설계의 경계 사례(누락, 재시작 시 번호 초기화)",
+    "concepts": [
+     "도착 시각 기반 저장",
+     "메시지 일련번호 (Message Sequence Number)",
+     "상태 전이 로직 (State Transition Logic)",
+     "모듈 분리 (Module Separation)"
+    ],
+    "followup": {
+     "premise": "드론은 메시지마다 일련번호를 연속적으로 부여합니다.",
+     "based_on": "지원자는 메시지 일련번호를 고유 키로 저장하고 상태 전이 로직을 적용한 것을 확인했습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": true,
+    "situation": "",
+    "answer_sim": {
+     "RES-DRN-07#s3": 0.516,
+     "RES-DRN-07#s4": 0.576
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "RES-DRN-07#s3"
+    ],
+    "fusion_queries": [
+     "도착 시각 기반 저장",
+     "메시지 일련번호 (Message Sequence Number)",
+     "상태 전이 로직 (State Transition Logic)",
+     "모듈 분리 (Module Separation)"
+    ],
+    "gen_evidence_ids": [
+     "RES-DRN-07#s4"
+    ],
+    "eval_evidence_ids": [
+     "RES-DRN-07#s4",
+     "RES-DRN-07#s1",
+     "RES-DRN-07#s5",
+     "RES-DRN-07#s6",
+     "RES-DRN-07#s7",
+     "RES-DRN-07#s3"
+    ]
+   },
+   "total": 61.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 18,
+    "accuracy": 25,
+    "evidence": 8,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 처리량과 응답 지연의 균형을 어떤 지표로 판단해 조정하겠습니까? 트레이드오프도 함께 말씀해 주세요.",
+   "answer": "이전 프로젝트에서 비슷한 문제를 겪었는데, 야간 지연 불만의 원인은 배치 크기 자체보다 \"배치가 찰 때까지 기다리는 대기 시간\"이었습니다. 요청이 적은 시간대에는 고정 크기 배치를 채우려고 먼저 온 요청이 큐에서 그냥 기다리게 되니까요. 그래서 평균 지연이 아니라 p95·p99 지연을 큐 대기 시간과 모델 실행 시간으로 분리해서 보고, 동시에 GPU 사용률과 초당 처리량을 같이 봤습니다. 그 결과 야간에는 실행 시간은 그대로인데 큐 대기만 늘어난다는 점이 확인되어서, 최대 배치 크기는 유지하되 \"최대 대기 시간\" 상한을 두는 동적 배칭으로 바꿨습니다. 즉 배치가 차거나 일정 시간이 지나면 있는 만큼만 바로 실행하는 방식이고, 대기 상한은 서비스 목표 지연(SLO)에서 모델 실행 시간을 뺀 여유를 기준으로 정했습니다. 트레이드오프는 분명한데, 대기 상한을 줄이면 야간에 GPU가 덜 찬 배치로 돌아 처리량 효율은 떨어지지만 야간엔 요청이 적어 처리량이 병목이 아니므로 그 손해는 감수할 만했습니다. 한계로는 이 방식이 트래픽 패턴이 바뀌면 상한값을 다시 튜닝해야 하고, 영상 길이가 제각각이면 한 배치 안에서 긴 영상이 짧은 영상을 붙잡는 문제가 남아서, 길이별로 큐를 나누거나 시간대별로 상한을 자동 조정하는 방안을 대안으로 검토했습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "MED",
+     "next_kind": "main",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "PRJ-MED-3#s8"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-15",
+    "followup": null,
+    "situation": "루미스캔 추론 서버는 GPU 한 장에서 여러 영상을 묶어(배치) 처리합니다. 묶음이 클수록 처리량은 늘지만 먼저 도착한 영상의 응답은 늦어집니다. 야간에 요청이 적은 시간대엔 응답 지연 불만이 늘었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 82.0,
+   "ce": 0.986,
+   "scores": {
+    "depth": 20,
+    "accuracy": 27,
+    "evidence": 8,
+    "applicability": 27
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "동적 배칭 시 최대 대기 시간 상한을 SLO 여유분으로 정하셨는데, 야간 트래픽 패턴이 급격히 변하거나 영상 길이가 제각각 섞여도 이 상한값이 여전히 유효한지 어떻게 검증하시겠습니까?",
+   "answer": "{\n  \"answer\": \"동적 배칭의 최대 대기 시간 상한은 SLO 여유분을 반영하되, 야간 트래픽 패턴 변화나 영상 길이 분포가 달라질 경우에도 유효성을 유지하기 위해 '부하 시험'과 '실제 운영 데이터'를 결합해 검증합니다. 먼저 TST-TKT-01 와 같은 부하 시험을 통해 좌석 선점 저장소의 한계와 병목 지점을 사전에 파악하고, 이를 바탕으로 상한값의 안전 마진을 설정합니다. 이후 실제 운영 환경에서 영상 도착 순서 정책이 변경되거나 몰림 패턴이 달라질 때마다 로그 분석과 모니터링 데이터를 수집하여 대기 시간 분포를 재평가하며, 필요시 SLO 여유분을 조정하는 피드백 루프를 구축합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "main",
+     "kind": "f1",
+     "focus": "대기 상한값을 어떻게 정했고 개선 폭을 수치로 어떻게 검증했는지",
+     "topic": "MED",
+     "next_kind": "f1",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "PRJ-MED-2#s9"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 1,
+     "tools_for_question": 2
+    },
+    "fusion": true,
+    "jdc_id": "JDC-BE-15",
+    "repeat": {
+     "score": 0.342,
+     "prev_a": 0.303,
+     "prev_q": 0.039
+    },
+    "router": "concepts",
+    "analysis": "야간 시간대 추론 지연 악화의 원인을 배치 크기가 아니라 고정 크기 배치 충족을 기다리는 큐 대기 시간(queueing delay)으로 진단했고, p95·p99 꼬리 지연을 큐 대기 시간과 모델 실행 시간으로 분해하고 GPU 사용률·처리량(throughput)과 함께 모니터링했다. 최대 배치 크기는 유지하되 최대 대기 시간(max wait timeout) 상한을 둔 동적 배칭(dynamic batching)을 적용하고, 상한은 SLO 목표 지연에서 모델 실행 시간을 뺀 여유분으로 산정했으며, 야간 저트래픽 구간에서 GPU 활용 효율을 일부 포기하는 트레이드오프를 명시했다. 다만 적용 전후 지연·처리량 개선 수치가 제시되지 않았고, 상한값 재튜닝 필요성과 가변 길이 입력에 의한 배치 내 head-of-line blocking은 한계로 인정했으나 길이별 큐 분리나 시간대별 자동 조정은 검토 수준에 그쳐 검증되지 않았다.\n[면접관이 짚은 초점] 대기 상한값을 어떻게 정했고 개선 폭을 수치로 어떻게 검증했는지",
+    "concepts": [
+     "처리량(throughput)-지연(latency) 트레이드오프",
+     "고정 크기 배치(static batching)",
+     "동적 배칭(dynamic batching)",
+     "최대 대기 시간(max wait timeout) 상한"
+    ],
+    "followup": {
+     "premise": "지원자는 야간 지연 악화의 원인을 큐 대기 시간으로 진단하고, SLO 목표 지연에서 모델 실행 시간을 뺀 여유분을 기준으로 최대 대기 시간 상한을 설정했습니다.",
+     "based_on": "최대 배치 크기는 유지하되 \"최대 대기 시간\" 상한을 두는 동적 배칭으로 바꿨습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-MED-2#s9": 0.6,
+     "INC-MED-01#s9": 0.599
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-MED-01#s9"
+    ],
+    "fusion_queries": [
+     "처리량(throughput)-지연(latency) 트레이드오프",
+     "고정 크기 배치(static batching)",
+     "동적 배칭(dynamic batching)",
+     "최대 대기 시간(max wait timeout) 상한"
+    ],
+    "gen_evidence_ids": [
+     "PRJ-MED-2#s1",
+     "PRJ-MED-2#s10",
+     "PRJ-MED-2#s12",
+     "PRJ-MED-2#s14",
+     "PRJ-MED-2#s16",
+     "PRJ-MED-2#s18",
+     "PRJ-MED-2#s2",
+     "PRJ-MED-2#s20",
+     "PRJ-MED-2#s22",
+     "PRJ-MED-2#s24",
+     "PRJ-MED-2#s26",
+     "PRJ-MED-2#s28",
+     "PRJ-MED-2#s30",
+     "PRJ-MED-2#s4",
+     "PRJ-MED-2#s6",
+     "PRJ-MED-2#s8"
+    ],
+    "eval_evidence_ids": [
+     "PRJ-MED-2#s9",
+     "PRJ-MED-2#s11",
+     "PRJ-MED-2#s13",
+     "PRJ-MED-2#s15",
+     "PRJ-MED-2#s17",
+     "PRJ-MED-2#s19",
+     "PRJ-MED-2#s21",
+     "PRJ-MED-2#s23",
+     "PRJ-MED-2#s25",
+     "PRJ-MED-2#s27",
+     "PRJ-MED-2#s29",
+     "PRJ-MED-2#s3",
+     "PRJ-MED-2#s31",
+     "PRJ-MED-2#s5",
+     "PRJ-MED-2#s7",
+     "INC-MED-01#s9",
+     "INC-MED-01#s10",
+     "INC-MED-01#s6",
+     "INC-MED-01#s7",
+     "INC-MED-01#s8"
+    ]
+   },
+   "total": 63.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 10,
+    "accuracy": 25,
+    "evidence": 10,
+    "applicability": 18
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "CSB",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 배포 중 이관 대기 대화가 유실된 원인을 어떤 가설과 증거로 좁히고, 우선 어떤 대응부터 하시겠습니까?",
+   "answer": "{\n  \"answer\": \"이전 서버 인스턴스 메모리만 이관 상태를 관리하며 Redis 세션에는 의도만 저장한 설계가 근본 원인입니다. 서버 교체 시 연결 끊김으로 새 인스턴스가 대화 복원 후 중복 이관 규칙을 다시 걸고, 짧은 종료 유예 시간과 중복 방지 키 부재로 여러 요청이 처리되었습니다. 배포 시험 환경에 이관 대기 상황을 포함하지 않아 문제가 발견되지 않았고, 고객은 새 번호를 받으며 원래 요청은 상담원 몫으로 빈 대화가 되었습니다. 우선 Redis 대화 세션에 이관 진행 상태와 요청 ID 를 함께 저장하여 인스턴스 간 공유 상태를 보장하고, 중복 방지 키를 추가하며 서버 종료 시간을 늘리는 수정을 즉시 적용하겠습니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "agent": {
+     "base": "",
+     "kind": "main",
+     "focus": "",
+     "topic": "CSB",
+     "next_kind": "main",
+     "difficulty": "상",
+     "doc_ids_used": [
+      "INC-CSB-02-P#s7"
+     ],
+     "doc_ids_asked": [],
+     "llm_for_question": 2,
+     "tools_for_question": 3
+    },
+    "qtype": "company",
+    "jdc_id": "JDC-BE-21",
+    "followup": null,
+    "situation": "상담 챗봇 서비스 '말동무'를 배포하던 중, 상담원 이관을 기다리던 고객 대화 일부가 사라지고 대기 순번이 꼬였습니다. 서버는 롤링 방식으로 교체 중이었고, 같은 대화에서 이관 요청이 여러 번 들어온 흔적도 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 65.0,
+   "ce": 0.768,
+   "scores": {
+    "depth": 12,
+    "accuracy": 24,
+    "evidence": 5,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 51.0,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2650,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6000,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2200,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5330,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2000,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3330,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1560,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1460,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7650,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1610,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2940,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1570,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1490,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7680,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1760,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1670,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3100,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1540,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1670,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7140,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1850,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4430,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 34660,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1730,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2210,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 26700,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2270,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f2",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 16870,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f2",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 1,
+   "latency_ms": 7810,
+   "retries": 0
+  },
+  {
+   "purpose": "guard:revise",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 1,
+   "latency_ms": 9130,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1450,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1590,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f2",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 1,
+   "latency_ms": 27260,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1550,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1510,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2530,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1580,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1490,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6710,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1930,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4940,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 25750,
+   "retries": 0
+  },
+  {
+   "purpose": "guard:fit_judge",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 5400,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1690,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1400,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 38770,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1520,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1590,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2810,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1440,
+   "retries": 0
+  },
+  {
+   "purpose": "agent:interviewer",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1380,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7050,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 10510,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "agent": {
+  "tool_calls": 27,
+  "llm_calls": 27,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "fallbacks_count": 0,
+  "errors": [],
+  "decisions": [
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "TKT",
+    "difficulty": "상",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-TKT-3#s7"
+    ],
+    "base": "",
+    "tools_for_question": 1,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "retry_rephrase",
+    "next_kind": "retry",
+    "topic": "TKT",
+    "difficulty": "중",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-TKT-08-P#s5"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 1,
+    "reason": "멱등 처리에 대한 이해가 부족해 더 이어가지 않고 다른 주제로 전환"
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "DRN",
+    "difficulty": "중",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-DRN-02-P#s5"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "f1",
+    "next_kind": "f1",
+    "topic": "DRN",
+    "difficulty": "상",
+    "focus": "일련번호와 시각 기준으로 순서를 판별하고 중복 저장을 막는 구체적 키 설계",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-DRN-02#s9"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "f2",
+    "next_kind": "f2",
+    "topic": "DRN",
+    "difficulty": "상",
+    "focus": "일련번호를 고유 키로 저장하고 발생 순서를 재구성한다는 설계의 경계 사례(누락, 재시작 시 번호 초기화)",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "RES-DRN-07#s4"
+    ],
+    "base": "f1",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 2,
+    "reason": "꼬리 2번까지 완료"
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "MED",
+    "difficulty": "상",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-MED-3#s8"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   },
+   {
+    "kind": "f1",
+    "next_kind": "f1",
+    "topic": "MED",
+    "difficulty": "상",
+    "focus": "대기 상한값을 어떻게 정했고 개선 폭을 수치로 어떻게 검증했는지",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "PRJ-MED-2#s9"
+    ],
+    "base": "main",
+    "tools_for_question": 2,
+    "llm_for_question": 1
+   },
+   {
+    "kind": "end_topic",
+    "topic_seq": 3,
+    "reason": "다음 주제로 마지막 문항 진행"
+   },
+   {
+    "kind": "main",
+    "next_kind": "main",
+    "topic": "CSB",
+    "difficulty": "상",
+    "focus": "",
+    "doc_ids_asked": [],
+    "doc_ids_used": [
+     "INC-CSB-02-P#s7"
+    ],
+    "base": "",
+    "tools_for_question": 3,
+    "llm_for_question": 2
+   }
+  ]
+ },
+ "scenario": "T01",
+ "run": 3,
+ "persona": "strong",
+ "application_id": 80,
+ "seconds": 541.2,
+ "answer_latency_s": [
+  9.5,
+  13.7,
+  17.5,
+  19.3,
+  55.7,
+  71.3,
+  38.3,
+  54.4,
+  49.7,
+  20.1
+ ],
+ "with_coding": true,
+ "offtopic_items_injected": [],
+ "coding_band_given": "상"
+}

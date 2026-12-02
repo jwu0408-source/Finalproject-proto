@@ -1,0 +1,573 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "프로젝트에서 준비 작업을 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 적으셨는데, 이렇게 나누게 된 과정과 가장 조율이 어려웠던 부분이 궁금합니다.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "준비 작업을 식재료 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "조리원 등 함께 일한 분들과 일하는 방식에 의견이 갈렸던 경험을 떠올려 보세요. 그때 어떻게 의견을 모았고, 결정 이후에는 어떻게 하셨나요?",
+   "answer": "{\"content\": \"대량 조리 시 위생 점검표나 발주 계획에 대해 동료와 의견이 갈린 적이 있습니다. 그 경우 현장 상황을 공유하고 각자의 근거를 정리한 뒤 작업 순서표를 통해 구체적인 해결 방안을 논의했습니다. 최종 결정은 팀의 합의를 얻고, 이후에는 원인 확인을 통해 유사한 문제가 재발하지 않도록 예방 조치를 취했습니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "COL",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.712,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "조리사로서 검수나 발주 업무 중 중요한 경고를 놓치거나 흘려보낸 경험을 떠올려, 이 상황에서 어떤 기준으로 알림 중 무엇을 먼저 볼지 정할지 설명해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n\\n당신은 지원자입니다. 평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n알림은 주의·경고·위험 3 단계입니다. 주의는 앱 목록에만 쌓이고, 경고는 앱 푸시로, 위험은 앱 푸시와 문자로 그 설비 담당자와 당번 반장에게 함께 전달됩니다. 같은 설비, 같은 원인의 알림은 1 시간 안에 1 건으로 묶고, 고객별 하루 알림 수가 평소의 5 배를 넘으면 정돌테크 당번에게 경보가 갑니다. 알림 본문에는 점수를 가장 많이 올린 특징값 3 개를 \\\"평소의 몇 배\\\"로 풀어 쓰고, 같은 설비나 같은 기종에서 비슷했던 과거 사례를 하나 붙입니다. 센서 설정을 바꾸는 중인 설비는 \\\"설정 변경 중\\\"으로 표시하고 알림을 보류합니다. 휴대전화 반입 금지 구역 입구에는 현황 상황판 화면을 두어 휴대전화 없이도 위험 알림을 볼 수 있게 했습니다. 확인 결과 입력은 \\\"이상 있음·이상 없음·잘 모르겠음\\\" 세 버튼이며, 동해정밀 쪽 작업 지시서와는 설비 코드 대응표로 이어 붙입니다.\\n\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 팩토리워치는 설비 센서 데이터로 이상을 탐지해 정비 담당자에게 알림을 보냅니다. 알림이 하루 수십 건씩 쌓이면 담당자가 알림을 끄거나 읽지 않게 되어, 정작 중요한 이상을 놓칠 위험이 있습니다.\\n질문: 조리사로서 검수나 발주 업무 중 중요한 경고를 놓치거나 흘려보낸 경험을 떠올려, 이 상황에서 어떤 기준으로 알림 중 무엇을 먼저 볼지 정할지 설명해 주세요.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "팩토리워치는 설비 센서 데이터로 이상을 탐지해 정비 담당자에게 알림을 보냅니다. 알림이 하루 수십 건씩 쌓이면 담당자가 알림을 끄거나 읽지 않게 되어, 정작 중요한 이상을 놓칠 위험이 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 2.0,
+   "ce": 0.986,
+   "scores": {
+    "depth": 0,
+    "accuracy": 1,
+    "evidence": 0,
+    "applicability": 1
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": 3,
+   "question": "이 상황에서 고객별 합계를 구할 때 어떤 자료구조를 쓸지, 이상한 금액 행은 어떻게 처리할지 이유와 함께 말씀해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n정산 데이터는 여러 단계를 거칩니다. 원장에서 내보낸 기록이 데이터 웨어하우스에 적재되고, 정제와 집계를 거쳐 대사와 보고서에 쓰입니다. 각 단계에서 행 수와 금액 합계를 기록해 두고, 앞 단계와 뒤 단계의 값이 맞는지 확인합니다. 정제 단계에서 버린 행이 있다면 \\\"남은 행 + 버린 행 = 원래 행\\\"이 맞아야 하고, 버린 행은 이유와 함께 따로 남깁니다. 이 검사에 실패하면 다음 단계를 실행하지 않습니다. 오류 없이 조용히 빠지는 행이 가장 위험하기 때문입니다. 같은 파일이 두 번 들어오는 경우를 막기 위해 파일마다 이름과 내용의 해시값을 기록하고, 같은 해시값의 파일은 다시 적재하지 않습니다.\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 정돌테크 백엔드 서비스에 일별 주문 내역 CSV 를 받아 고객별 총 결제액을 구하는 기능이 있습니다. 한 파일에 수십만 행이 있고, 금액이 비어 있거나 음수인 행, 같은 고객이 여러 번 나오는 행이 섞여 있습니다.\\n질문: 이 상황에서 고객별 합계를 구할 때 어떤 자료구조를 쓸지, 이상한 금액 행은 어떻게 처리할지 이유와 함께 말씀해 주세요.\\n\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": true,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "정돌테크 백엔드 서비스에 일별 주문 내역 CSV를 받아 고객별 총 결제액을 구하는 기능이 있습니다. 한 파일에 수십만 행이 있고, 금액이 비어 있거나 음수인 행, 같은 고객이 여러 번 나오는 행이 섞여 있습니다.",
+    "type_pick": null,
+    "qtype_main": "experience",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 2.0,
+   "ce": 0.982,
+   "scores": {
+    "depth": 0,
+    "accuracy": 1,
+    "evidence": 0,
+    "applicability": 1
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 서버가 배터리 값을 받아 낮음 경보를 판단할 때, 어떤 입력값을 어떻게 처리해야 경보 누락을 막을 수 있을지 설명해 주세요.",
+   "answer": "{\n  \"answer\": \"단말 종류별 값의 단위와 범위가 상이하므로, 서버는 수신된 원시 값을 먼저 단말 모델에 따라 분류한 후 해당 범위에 맞는 변환 로직을 적용해야 합니다. 예를 들어 구형 단말은 측정 전 초기값으로 0 또는 한 자리 수를 보낼 수 있으므로 이를 '측정 전' 상태로 인식하고 경보 판단에서 제외하는 예외 처리가 필요합니다. 반면 신형 단말의 경우 값이 낮게 기록되더라도 실제 배터리 상태와 일치하므로, 변환된 값에 대한 로그를 저장하고 서버 측에서 명시적인 예외 규칙을 추가하여 누락을 방지해야 합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "야외 공연 입장 게이트의 단말이 서버로 배터리 값을 보냅니다. 낮음 경보가 울리지 않아 게이트 1곳이 중단됐습니다. 단말 종류마다 값의 단위와 범위가 달랐을 가능성이 있고, 서버에는 수신 값 로그가 남아 있습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 43.0,
+   "ce": 0.991,
+   "scores": {
+    "depth": 9,
+    "accuracy": 16,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 판매자별 정산 합계를 계산하는 코드를 짠다면, 금액을 어떤 타입으로 다루고 합산 시 어떤 문제를 조심하실지 설명해 주세요.",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n페이셈은 결제 승인 후 복식 원장에 금액을 기록하고, 판매자별 정산 배치가 하루 치 거래를 합산해 지급액을 계산합니다. 거래 건수가 매우 많고 금액은 원 단위 정수로 저장됩니다.\\n질문: 이 상황에서 판매자별 정산 합계를 계산하는 코드를 짠다면, 금액을 어떤 타입으로 다루고 합산 시 어떤 문제를 조심하실지 설명해 주세요.\\n\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "situation": "페이셈은 결제 승인 후 복식 원장에 금액을 기록하고, 판매자별 정산 배치가 하루 치 거래를 합산해 지급액을 계산합니다. 거래 건수가 매우 많고 금액은 원 단위 정수로 저장됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 0.0,
+   "ce": 0.997,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 6,
+   "question": "하루 거래가 수천만 건이고 금액은 원 단위 정수입니다. 이 금액을 합산하는 변수의 타입을 고를 때 가장 먼저 무엇을 따져 보시겠어요?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n평범한 지원자입니다. 핵심은 말하지만 근거와 구체성은 보통입니다. 3~4문장으로 답하세요.\\n지원자 배경: 식재료 발주, 위생 점검, 조리 일정 관리, 신입 직원 교육 / 기술: 한식, 대량 조리, 검수, 발주, 재고 대장, 위생 점검표, Excel 기본 기능, 작업 순서표, 원인 확인, 현장 공유\\n\\n참고 지식 (지원자가 직접 경험했거나 잘 아는 일처럼 자연스럽게 녹여 쓰되 문서를 인용하지 마세요):\\n금액은 원 단위 정수로 받아 천 단위 쉼표를 붙여 표시하고, 화면에서 다시 계산하거나 반올림하지 않습니다. 차감되는 금액은 앞에 빼기 부호를 붙이고 색으로도 구분하지만, 색만으로 뜻을 전하지 않도록 부호와 글자를 반드시 함께 씁니다. 날짜는 서버가 정한 한국 시간 기준 영업일로 받아 그대로 표시합니다. 브라우저의 시간대로 날짜를 다시 계산하면, 해외에 머무는 판매자에게는 지급일이 하루 앞당겨지거나 늦춰져 보일 수 있기 때문입니다. 숫자 열은 오른쪽으로 정렬해 자릿수를 비교하기 쉽게 하고, 금액이 아직 확정되지 않은 행에는 \\\"예정\\\"이라는 표시를 붙입니다.\\n면접 질문에 지원자로서 답변 글만 쓰세요. 숫자를 지어내지 마세요.\\n\\n상황: 페이셈은 결제 승인 후 복식 원장에 금액을 기록하고, 판매자별 정산 배치가 하루 치 거래를 합산해 지급액을 계산합니다. 거래 건수가 매우 많고 금액은 원 단위 정수로 저장됩니다.\\n질문: 하루 거래가 수천만 건이고 금액은 원 단위 정수입니다. 이 금액을 합산하는 변수의 타입을 고를 때 가장 먼저 무엇을 따져 보시겠어요?\\n\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "페이셈은 결제 승인 후 복식 원장에 금액을 기록하고, 판매자별 정산 배치가 하루 치 거래를 합산해 지급액을 계산합니다. 거래 건수가 매우 많고 금액은 원 단위 정수로 저장됩니다.",
+    "retry_reason": "low"
+   },
+   "total": 5.0,
+   "ce": 0.989,
+   "scores": {
+    "depth": 1,
+    "accuracy": 2,
+    "evidence": 0,
+    "applicability": 2
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 집계가 하루치 빠진 원인을 찾는다면 무엇을 어떤 순서로 확인하시겠어요? 그리고 재발 방지를 위해 어떤 테스트를 추가하시겠어요?",
+   "answer": "{\n  \"answer\": \"먼저 서버의 시각 기준과 한국 자정 시간을 비교하여 데이터가 날짜 경계에서 어떻게 분배되었는지 확인하고, 해당 시간대의 원본 로깅 파일을 직접 조회해 실제 처리량을 재검증하겠습니다. 원인 규명 후에는 자정 전후 데이터를 자동으로 그룹화하는 로직을 추가하고, 매일 아침 자동 실행되는 시나리오 테스트를 통해 날짜 경계 오류가 발생하지 않는지 사전에 검증할 계획입니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "의료 영상 처리 서비스에서 일일 처리량 보고서의 어제 처리 영상 수가 평소보다 크게 적게 나왔습니다. 실제 처리 기록은 정상이었고, 하루 집계는 서버 시각 기준으로 날짜를 나눠 계산합니다. 한국 시각 자정 전후 데이터가 의심됩니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 44.0,
+   "ce": 0.961,
+   "scores": {
+    "depth": 9,
+    "accuracy": 17,
+    "evidence": 3,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": "하",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 하루치 기록 수천만 건을 읽어 드론별 비행 시간을 구한다면, 어떤 자료구조를 쓰고 그 이유와 시간 복잡도는 어떻게 되나요?",
+   "answer": "{\n\"answer\": \"초당 10 번의 데이터가 하루에 수천만 건 쌓이는 환경에서는 단순 리스트나 해시맵보다 '최대 힙'을 활용하여 드론별 최대 비행 시간을 O(log n) 로 빠르게 추출하는 것이 효율적입니다. 이 자료구조는 우선순위 큐의 원리를 적용해 가장 긴 임무를 먼저 처리할 수 있게 해주며, 데이터가 계속 추가되더라도 기존에 계산된 최단 경로나 배정 결과를 유지하면서 실시간으로 최적의 경로 재계산을 가능하게 합니다. 또한, 드론 상태 값이 초당 10 번 업데이트되는 고빈도 데이터를 처리할 때 힙 구조는 불필요한 전체 정렬 작업을 줄여 시스템 부하를 최소화하고, 다른 임무가 멈추지 않도록 병렬 처리를 지원하기 때문에 이 프로젝트의 핵심 요구사항을 충족합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "드론은 위치·배터리·상태 값을 초당 10번 보냅니다. 데이터팀은 이 기록으로 비행 시간 같은 지표를 하루 단위로 만들며, 시험 비행과 수동 조종 구간은 계산에서 제외합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 14.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 4,
+    "accuracy": 5,
+    "evidence": 1,
+    "applicability": 4
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "하",
+   "band_wanted": null,
+   "depth": 0,
+   "retry_of": 9,
+   "question": "드론 기록 한 줄에 드론 번호와 시각이 있다고 합시다. 한 드론의 비행 시간을 구하려면 먼저 무엇을 하시겠어요?",
+   "answer": "{\"role\": \"assistant\", \"content\": \"먼저 드론 번호를 기준으로 같은 기체의 모든 기록을 그룹화하고, 시험 비행과 수동 조종 구간을 제외하는 기준을 정합니다. 그 후 각 그룹 내의 시간 간격 데이터를 분석하여 연속적인 비행 시간을 계산하며, 이를 합산하여 총 비행 시간을 도출합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "retry",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "드론은 위치·배터리·상태 값을 초당 10번 보냅니다. 데이터팀은 이 기록으로 비행 시간 같은 지표를 하루 단위로 만들며, 시험 비행과 수동 조종 구간은 계산에서 제외합니다.",
+    "retry_reason": "low"
+   },
+   "total": 55.0,
+   "ce": 0.993,
+   "scores": {
+    "depth": 9,
+    "accuracy": 22,
+    "evidence": 3,
+    "applicability": 21
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 9.8,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2340,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3480,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1770,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4280,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3700,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4010,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2570,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4670,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3030,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7270,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2720,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4580,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2370,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3810,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3440,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6900,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2630,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5790,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:retry:low",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1850,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6230,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 9610,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T02",
+ "run": 3,
+ "persona": "medium",
+ "application_id": 45,
+ "seconds": 188.0,
+ "answer_latency_s": [
+  5.9,
+  9.3,
+  9.0,
+  10.6,
+  12.1,
+  8.0,
+  10.3,
+  11.4,
+  8.8,
+  16.7
+ ]
+}

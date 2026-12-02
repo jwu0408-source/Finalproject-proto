@@ -1,0 +1,146 @@
+{
+ "i": 8,
+ "application_id": 125,
+ "assigned": {
+  "1": [
+   "m1",
+   1
+  ],
+  "2": [
+   "m2-drone",
+   1
+  ]
+ },
+ "submissions": {
+  "1": {
+   "problem": "m1",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 36,
+   "total": 100,
+   "cnt": {
+    "AC": 36,
+    "WA": 64,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  },
+  "2": {
+   "problem": "m2-drone",
+   "mode": "틀린 풀이(통과율 50% 이하 목표)",
+   "pass": 43,
+   "total": 100,
+   "cnt": {
+    "AC": 43,
+    "WA": 57,
+    "TLE": 0,
+    "RE": 0,
+    "CE": 0
+   }
+  }
+ },
+ "wait_seconds": 162.6,
+ "q3": {
+  "problem_id": "llm-125",
+  "origin": "ai_live",
+  "grade": "L2",
+  "reason": "약점 인접 유형 (DFS / BFS, 그리디)",
+  "fallback_to_pool": false
+ },
+ "generate_attempts": 1,
+ "verify": [
+  {
+   "status": "done",
+   "detail": "1회차 통과"
+  }
+ ],
+ "critic_runs": 0,
+ "llm_calls": [
+  {
+   "step": "S1.review_12",
+   "provider": "claude",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "step": "S1.generate",
+   "provider": "claude",
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "fallback_flags": [],
+ "level": "L2",
+ "q3_type": "bfsdfs",
+ "steps": [
+  {
+   "step": "S1.grade",
+   "status": "done",
+   "detail": "평균 39.5 → 골드 5",
+   "at": 1794500173.8321216
+  },
+  {
+   "step": "S1.review_12",
+   "status": "done",
+   "detail": "claude",
+   "at": 1794500196.6985528
+  },
+  {
+   "step": "S1.retrieve",
+   "status": "done",
+   "detail": "Top 3 · critic 생략 (겹친 유형 ['shortest'] → generate)",
+   "at": 1794500198.7612092
+  },
+  {
+   "step": "S1.generate",
+   "status": "done",
+   "detail": "1회차 · claude",
+   "at": 1794500330.6037216
+  },
+  {
+   "step": "S1.cross_verify",
+   "status": "done",
+   "detail": "1회차 통과",
+   "at": 1794500335.9347196
+  }
+ ],
+ "agent": {
+  "tool_calls": 4,
+  "llm_calls": 4,
+  "rejects": [],
+  "rejects_count": 0,
+  "fallbacks": [],
+  "errors": [],
+  "decisions": [
+   {
+    "tool": "review_code",
+    "failed": false
+   },
+   {
+    "tool": "search_units",
+    "query": "최단 경로 다익스트라 구현 예외 입력",
+    "top": [
+     "JDC-BE-04",
+     "UNT-A10",
+     "JDC-BE-03"
+    ],
+    "critic_required": false
+   },
+   {
+    "tool": "write_problem",
+    "docs": [
+     "UNT-A10"
+    ],
+    "attempt": 1
+   },
+   {
+    "tool": "verify_problem",
+    "verified": true,
+    "assigned": "llm-125"
+   }
+  ],
+  "rule_steps": [],
+  "tokens_in": 13768,
+  "tokens_out": 199,
+  "llm_seconds": 5.1,
+  "elapsed_s": 162.3
+ }
+}

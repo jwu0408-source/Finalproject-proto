@@ -1,0 +1,721 @@
+{
+ "session": {
+  "start_band": "중",
+  "band_source": "coding_result",
+  "topic_order": [
+   "PAY",
+   "FAC",
+   "TKT",
+   "MED",
+   "DRN",
+   "CSB"
+  ]
+ },
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "준비 작업을 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시하셨는데, 이렇게 나누게 된 계기와 적용하며 어려웠던 점을 말씀해 주시겠어요?",
+   "answer": "처음에는 준비 작업을 한 사람이 처음부터 끝까지 맡다 보니, 식재료가 제대로 검수됐는지나 가열이 충분했는지를 나중에 확인하기 어려웠던 게 계기였습니다. 그래서 검수·손질·가열·배식 네 단계로 나누고, 단계마다 담당자 이름과 확인 시각을 표에 적게 해서 문제가 생겼을 때 어디서 놓쳤는지 바로 알 수 있게 했습니다. 어려웠던 점은 바쁜 시간대에 확인 시각 적는 걸 건너뛰는 일이 생긴다는 것이었고, 그래서 표를 작업대 가까이에 두고 단계가 끝나면 바로 체크하도록 습관을 들이는 데 신경 썼습니다. 다만 아직은 기록이 제대로 지켜지는지 제가 직접 확인하는 방식이라, 사람이 바뀌어도 유지되는 체계로 만드는 건 더 보완해야 한다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "준비 작업을 식재료 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 1.0,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "이력서의 주방 업무 개선 사례에서, 조리원 분들과 방식에 의견이 달랐던 순간이 있었다면 어떻게 정리해 공유했고 결정 이후엔 어떻게 하셨나요?",
+   "answer": "네, 식재료 준비 동선을 바꾸는 과정에서 일부 조리원분들이 기존 방식이 더 익숙하고 빠르다고 하셔서 의견이 갈렸습니다. 저는 제 생각을 먼저 말씀드리기보다 각자 불편한 점과 바꾸고 싶은 점을 따로 들은 뒤, 겹치는 부분을 메모로 정리해 공유했습니다. 결국 일주일 정도 새 방식을 시범 적용해 보고 불편하면 원래대로 돌리기로 합의했고, 시범 기간 동안 매일 마감 때 짧게 의견을 받았습니다. 결과적으로 대체로 호응이 있어 유지했지만, 숙련도가 다른 분들의 적응 속도 차이는 충분히 챙기지 못했고 수치로 효과를 확인하지 못한 점은 아쉬움으로 남습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "COL",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.925,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 행이 조용히 빠지거나 중복 적재되는 것을 찾아내려면, 각 단계에서 무엇을 기록하고 비교하시겠어요? 이유도 말씀해 주세요.",
+   "answer": "각 단계마다 입력 행 수와 출력 행 수, 그리고 금액 합계 같은 통제 총계를 기록해서 앞뒤 단계와 비교하겠습니다. 정제처럼 행을 거르는 단계는 제외된 행 수와 사유까지 따로 남겨서 \"입력 = 출력 + 제외\"가 맞아떨어지는지 보고, 원장 쪽 건수·합계와 웨어하우스 적재 결과도 같은 방식으로 맞춰보겠습니다. 중복 적재는 파일명, 체크섬, 배치 ID를 적재 이력에 남겨서 같은 파일이 두 번 들어오면 걸러내거나 알림이 오게 하고, 거래 단위로는 키 기준 중복 여부를 점검하겠습니다. 이유는 오류가 나지 않는 유실은 로그에 흔적이 없어서, 단계 간 숫자를 대조하는 것 말고는 알아챌 방법이 마땅치 않기 때문입니다. 다만 건수와 합계가 같아도 행 하나가 사라지고 다른 하나가 중복되면 상쇄될 수 있어서 키 단위 비교까지 해야 하는데, 이 부분은 비용 때문에 전수보다는 샘플이나 일 단위 점검으로 타협했던 한계가 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-08",
+    "followup": null,
+    "situation": "정산 데이터는 원장에서 웨어하우스로 적재되고 정제·집계를 거쳐 대사에 쓰입니다. 정제 단계에서 일부 행이 오류 없이 사라져도 알아채기 어렵습니다. 같은 파일이 두 번 들어올 수도 있습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "weakness_summary",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 78.0,
+   "ce": 0.993,
+   "scores": {
+    "depth": 18,
+    "accuracy": 27,
+    "evidence": 7,
+    "applicability": 26
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "방금 \"다만 건수와 합계가 같아도 행 하나가 사라지고 다른 하나가 중복되면 상쇄될 수…\"라고 하셨는데, 그렇게 판단한 근거와 그것을 확인할 방법은 무엇인가요?",
+   "answer": "{\"role\": \"assistant\", \"content\": \"행의 개수나 합계만으로는 데이터가 누락되거나 중복되었는지 정확히 알 수 없기 때문입니다. 예를 들어 한 행이 사라지고 다른 행이 중복되면 전체 합계는 변하지 않지만 실제 데이터 양은 달라질 수 있습니다.\\n\\n이를 확인하기 위해 Excel 에서 각 행의 고유 식별자 (ID) 를 추가해 비교하거나, 작업 순서표처럼 단계별로 데이터를 추적하는 방법을 사용합니다. 또한 원인을 찾기 위해 해당 데이터가 생성된 시점과 담당자를 현장 공유하며 구체적인 오류 발생 경로를 재확인합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-08",
+    "repeat": {
+     "score": 0.076,
+     "prev_a": 0.057,
+     "prev_q": 0.019
+    },
+    "router": "concepts",
+    "analysis": "ETL 파이프라인의 각 단계에서 입력·출력 행 수와 금액 합계 등 통제 총계(control total)를 기록해 단계 간 대사(reconciliation)를 수행하고, 필터링 단계는 제외 건수와 제외 사유를 남겨 '입력 = 출력 + 제외' 항등식으로 데이터 유실을 검증하는 방식이다. 중복 적재는 파일명·체크섬·배치 ID 기반의 적재 이력 관리로 멱등성(idempotency)을 확보하고 중복 감지 시 차단 또는 알림을 발생시키며, 거래 키 기준의 중복 검사로 보완한다. 다만 건수·합계가 동일해도 유실과 중복이 상쇄되는 한계를 인지하고 키 단위 대사를 샘플링·일 단위 배치 점검으로 타협했는데, 그 선택에 따른 탐지 누락 위험의 정량 평가와 대안 비교, 실제 적용 결과 수치가 제시되지 않았다.",
+    "concepts": [
+     "ETL 파이프라인",
+     "통제 총계(control total)",
+     "단계 간 데이터 대사(reconciliation)",
+     "행 수 검증(row count check)"
+    ],
+    "followup": {
+     "premise": "지원자는 데이터 유실과 중복을 탐지하기 위해 단계 간 통제 총계와 적재 이력을 활용했으나, 상쇄되는 오류는 탐지하지 못했다고 인정했습니다.",
+     "based_on": "다만 건수와 합계가 같아도 행 하나가 사라지고 다른 하나가 중복되면 상쇄될 수 있어서 키 단위 비교까지 해야 하는데, 이 부분은 비용 때문에 전수보다는 샘플이나 일 단위 점검으로 타협했던 한계가 있습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-PAY-04#s9": 0.641,
+     "TST-PAY-01#s2": 0.597
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-PAY-04#s9"
+    ],
+    "fusion_queries": [
+     "ETL 파이프라인",
+     "통제 총계(control total)",
+     "단계 간 데이터 대사(reconciliation)",
+     "행 수 검증(row count check)"
+    ],
+    "gen_evidence_ids": [
+     "TST-PAY-01#s2"
+    ],
+    "eval_evidence_ids": [
+     "TST-PAY-01#s2",
+     "TST-PAY-01#s3",
+     "TST-PAY-01#s4",
+     "INC-PAY-04#s9",
+     "INC-PAY-04#s10",
+     "INC-PAY-04#s6",
+     "INC-PAY-04#s7",
+     "INC-PAY-04#s8"
+    ]
+   },
+   "total": 63.0,
+   "ce": 0.985,
+   "scores": {
+    "depth": 10,
+    "accuracy": 28,
+    "evidence": 10,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "조리사로 일하며 중요한 확인 요청이 한꺼번에 몰렸던 경험을 떠올려, 이 상황에서 알림에 어떤 정보를 담아 담당자가 빨리 판단하게 할지 말씀해 주세요.",
+   "answer": "조리사로 일할 때 점심 피크에 냉장고 온도 확인, 주문 변경, 알레르기 표기 확인 요청이 한꺼번에 몰려서 정작 급한 것을 놓칠 뻔한 적이 있습니다. 그때 저는 요청마다 \"지금 안 하면 무엇이 상하거나 사고가 나는지\"를 먼저 물어 순서를 정했는데, 이유가 붙어 있으니 판단은 빨랐지만 그 기준이 제 경험에만 의존해서 사람마다 달랐던 게 한계였습니다. 그래서 알림에도 어느 설비의 어떤 값이 평소 대비 얼마나 벗어났는지, 방치하면 무슨 일이 생기는지, 지금 바로 해야 할 확인이 무엇인지를 맨 앞에 담고 싶습니다. 같은 설비의 비슷한 알림은 한 건으로 묶어 \"몇 분간 몇 번 반복\"으로 보여 주고 긴급도를 구분해서, 담당자가 읽을 이유가 있는 알림만 오게 해야 끄는 일이 줄어든다고 생각합니다. 다만 정비 현장의 기준은 제가 잘 모르기 때문에, 실제로 어떤 알림을 무시했는지 담당자분들께 먼저 듣고 기준을 맞추겠습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-18",
+    "followup": null,
+    "situation": "설비 센서 이상 탐지 시스템이 알림을 내보냅니다. 정비 담당자가 하루 수십 건을 받자 알림을 끄거나 읽지 않는 일이 생겼습니다. 같은 설비에서 짧은 시간에 비슷한 알림이 반복되기도 합니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": true,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 70.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 15,
+    "accuracy": 23,
+    "evidence": 8,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "과거 데이터 기준이 새로운 운전 조건에 맞지 않아 빈번한 오경보를 유발한다면 어떻게 대응하시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{question}\\n<|im_end|>\\n<|im_start|>assistant\\n{answer}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-18",
+    "repeat": {
+     "score": 0.095,
+     "prev_a": 0.095,
+     "prev_q": 0.0
+    },
+    "router": "concepts",
+    "analysis": "지원자는 조리 현장에서 냉장 온도 확인, 주문 변경, 알레르기 표기 확인 요청이 동시에 몰린 경험을 알림 과부하(alert flooding) 상황에 대응하는 방식으로 연결했다. 영향도(장애·사고 위험) 기반 우선순위화(triage)를 적용했으나 기준이 개인 경험에 의존해 담당자 간 일관성이 없다는 한계를 인지했고, 알림 페이로드에 대상 설비, 임계치 대비 편차, 미조치 시 영향, 즉시 조치 사항을 선두 배치하는 방안을 제시했다. 또한 동일 설비의 유사 알림을 중복 제거(deduplication)·그룹화해 발생 횟수와 기간으로 집계하고 심각도(severity) 등급을 분리해 알림 피로(alert fatigue)와 무시·비활성화를 줄이려 했으며, 정비 도메인 기준은 담당자 인터뷰로 보완하겠다고 했다. 다만 임계치와 심각도 등급의 구체적 설정 방법, 에스컬레이션 및 억제(suppression) 정책, 개선 효과의 측정 지표와 수치 검증은 제시되지 않았다.",
+    "concepts": [
+     "알림 과부하(alert flooding)",
+     "알림 피로(alert fatigue)",
+     "영향도 기반 우선순위화(triage)",
+     "알림 페이로드 설계"
+    ],
+    "followup": {
+     "premise": "지원자는 중복 알림을 그룹화하여 피로도를 줄이려 했습니다.",
+     "based_on": "같은 설비의 비슷한 알림은 한 건으로 묶어 \"몇 분간 몇 번 반복\"으로 보여 주고 긴급도를 구분해서, 담당자가 읽을 이유가 있는 알림만 오게 해야 끄는 일이 줄어든다고 생각합니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "PRJ-FAC-2#s14": 0.652
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [],
+    "fusion_queries": [
+     "알림 과부하(alert flooding)",
+     "알림 피로(alert fatigue)",
+     "영향도 기반 우선순위화(triage)",
+     "알림 페이로드 설계"
+    ],
+    "gen_evidence_ids": [
+     "PRJ-FAC-2#s1",
+     "PRJ-FAC-2#s12",
+     "PRJ-FAC-2#s13",
+     "PRJ-FAC-2#s15",
+     "PRJ-FAC-2#s2",
+     "PRJ-FAC-2#s3",
+     "PRJ-FAC-2#s6",
+     "PRJ-FAC-2#s9"
+    ],
+    "eval_evidence_ids": [
+     "PRJ-FAC-2#s14",
+     "PRJ-FAC-2#s10",
+     "PRJ-FAC-2#s11",
+     "PRJ-FAC-2#s4",
+     "PRJ-FAC-2#s5",
+     "PRJ-FAC-2#s7",
+     "PRJ-FAC-2#s8"
+    ]
+   },
+   "total": 45.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 12,
+    "accuracy": 15,
+    "evidence": 8,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 같은 입장권의 중복 입장을 어떤 회귀 테스트로 재현해 검증하시겠어요? 포함할 케이스와 이유를 말씀해 주세요.",
+   "answer": "저는 주말마다 등산을 다니고 올해는 마라톤 하프 코스를 완주했습니다. 꾸준히 운동하는 습관이 일에도 도움이 된다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "공연장에서 통신이 끊긴 동안 출입구 여러 곳의 단말이 각자 입장권을 확인했습니다. 복구 후 같은 입장권으로 두 번 입장한 사례가 발견됐고, 단말별 입장 기록 일부는 서로 시각이 어긋나 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 0
+    }
+   },
+   "total": 0.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 0,
+    "accuracy": 0,
+    "evidence": 0,
+    "applicability": 0
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "retry",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": 7,
+   "question": "이 상황에서 정산 화면의 매출 합산 로직 중 어디를 의심하겠습니까? 금액 합산 시 점검할 지점 두 가지와 확인 방법을 말씀해 주세요.",
+   "answer": "결제와 판매 기록은 정상이라면 원본 데이터가 아니라 화면에서 합산하는 단계가 문제일 가능성이 높다고 봅니다. 먼저 의심할 곳은 취소·환불 건 처리인데, 취소된 예매가 합산에서 빠지지 않았거나 부분 환불 금액이 차감되지 않았다면 매출이 부풀어 보일 수 있습니다. 두 번째는 중복 집계로, 결제 테이블과 예매 테이블을 조인할 때 한 예매에 결제 이력이 여러 줄 붙는 경우(재시도 결제, 좌석 변경 등) 같은 금액이 두 번 더해질 수 있습니다. 확인은 기획사가 알려 준 판매 좌석 수와 금액이 어긋나는 구간을 잡아서, 합산 쿼리 결과와 원본 결제 기록을 예매 번호 단위로 대조해 보고 상태가 취소인 건이나 한 예매에 여러 줄이 붙는 건을 걸러 보는 방식으로 하겠습니다. 다만 6%라는 수치만으로 어느 쪽이 원인인지 단정할 수는 없어서, 실제 데이터를 보기 전에는 두 가능성을 모두 열어 두고 확인할 것 같습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-07",
+    "followup": null,
+    "retry_of": "main",
+    "situation": "공연 예매 당일, 기획사 정산 화면의 매출이 실제보다 약 6% 많게 표시됐습니다. 기획사가 판매 좌석 수와 금액이 맞지 않는다고 알려 왔고, 실제 결제와 판매 기록에는 문제가 없었습니다.",
+    "type_pick": "incident",
+    "qtype_main": "company",
+    "retry_mode": "lower_band",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "retry_reason": "low",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 68.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 14,
+    "accuracy": 24,
+    "evidence": 7,
+    "applicability": 23
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 원인을 찾기 위해 어떤 로그와 지표를 어떤 순서로 확인하시겠어요? 그렇게 판단한 근거도 말씀해 주세요.",
+   "answer": "먼저 디스크 사용량 추이와 네트워크 단절 시각을 겹쳐서, 용량이 차기 시작한 시점이 단절 직후부터인지 확인하겠습니다. 그다음 전송 기록에서 단절 시간대에 재시도나 실패가 얼마나 쌓였는지 보고, 삭제 기록에서 서버 전송 성공 후 삭제하는 로직이 계속 동작했는지, 전송이 안 되니 삭제도 멈춘 건지를 대조하겠습니다. 이렇게 순서를 잡은 이유는 \"단절 때문에 쌓인 것\"인지 \"원래 삭제가 느슨했던 것\"인지를 먼저 가르는 게 원인 범위를 가장 빨리 좁혀주기 때문입니다. 다만 이건 제가 이런 구조라면 이렇게 보겠다는 판단이고, 실제 로그 포맷이나 보관 정책은 직접 봐야 확실해지며, 단절 전부터 용량 여유가 얼마나 있었는지도 따로 확인해야 한다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "루미스캔 촬영실 게이트웨이는 촬영 영상을 서버로 전송합니다. 어느 날 네트워크가 장시간 끊긴 뒤 저장 공간이 가득 차서 새 촬영 영상을 저장하지 못했습니다. 삭제와 전송 기록은 따로 남고 있었습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 68.0,
+   "ce": 0.929,
+   "scores": {
+    "depth": 15,
+    "accuracy": 24,
+    "evidence": 7,
+    "applicability": 22
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 임무별 지연 기록을 원인별로 합산해 비교하려 합니다. 어떤 자료구조로 집계하고 그렇게 고른 이유는 무엇인가요?",
+   "answer": "임무 ID를 키로, 원인별 지연 시간을 값으로 갖는 딕셔너리(해시맵)를 쓰고, 그 안에 원인 이름을 키로 하는 딕셔너리를 한 단계 더 두는 중첩 구조로 집계하겠습니다. 이렇게 하면 로그를 한 번만 훑으면서 같은 임무의 같은 원인 지연을 계속 더할 수 있고, 나중에 임무별로도, 원인별로도 합산할 수 있어서 비교하기 편하다고 생각했습니다. 여기에 짐 배치가 바뀐 날짜나 구역 같은 태그를 함께 붙여 두면, 배치 변경 전후로 나눠서 같은 원인의 지연이 달라졌는지도 볼 수 있습니다. 다만 이 방식은 원인이 겹쳐서 일어난 지연을 어떻게 나눌지 기준이 없으면 합산이 부정확해질 수 있고, 저는 그 부분은 기록 방식을 먼저 팀과 맞춰야 한다고 봅니다. 또 합산만으로는 원인과 결과를 단정할 수 없어서, 배치 변경이 실제 원인인지는 별도로 확인해야 한다고 생각합니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "물류 로봇 운영팀에서 최근 임무 한 건당 소요 시간이 평균적으로 늘었습니다. 지연 원인은 통로 잠금 대기, 장애물 정지, 위치 추정 불안정, 충전 대기 등 여러 가지이고, 같은 기간에 창고 짐 배치도 바뀐 날이 있었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 71.0,
+   "ce": 0.998,
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 5,
+    "applicability": 26
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 42.0,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2480,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5430,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2130,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4660,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3940,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7230,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5070,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 10410,
+   "retries": 0
+  },
+  {
+   "purpose": "guard:fit_judge",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 2940,
+   "retries": 0
+  },
+  {
+   "purpose": "fu_fix:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 2960,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 24100,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3050,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7710,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5530,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 18910,
+   "retries": 0
+  },
+  {
+   "purpose": "shorten:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 1610,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 29350,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3470,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3650,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2600,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:retry",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 8060,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2810,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7630,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3450,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7310,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 9730,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T02",
+ "run": 2,
+ "persona": "offtopic",
+ "application_id": 66,
+ "seconds": 247.7,
+ "answer_latency_s": [
+  8.6,
+  9.9,
+  34.1,
+  28.5,
+  38.0,
+  34.7,
+  8.1,
+  13.2,
+  13.2,
+  18.3
+ ],
+ "with_coding": true,
+ "offtopic_items_injected": [
+  7
+ ],
+ "coding_band_given": "중"
+}

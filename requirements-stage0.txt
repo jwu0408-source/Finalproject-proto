@@ -1,0 +1,22 @@
+# 0단계(기반) 검증에 필요한 최소 패키지. 전체 목록은 impl_pkg/env/requirements.txt (검색·NLI 단계에서 추가).
+# 가상환경: py -3.12 -m venv .venv-app   (.venv 는 DeepFace(감정) 전용으로 두고 건드리지 않음)
+langgraph>=1.2.19,<1.3
+langgraph-checkpoint-postgres==3.2.0
+langsmith>=0.14,<0.15
+psycopg[binary,pool]>=3.2,<3.4
+pydantic>=2.7,<3
+pyyaml>=6.0,<7
+httpx>=0.27,<0.29
+fastapi>=0.115,<0.163
+uvicorn[standard]>=0.30,<0.55
+pytest>=8,<10
+python-multipart>=0.0.9
+pymupdf>=1.24
+# 음성 인식(STT, IF-03): 모델은 openai/whisper-large-v3-turbo 를 CTranslate2로 로컬 변환해 cache/stt/ 에 둔다 (README: ct2-transformers-converter ... --quantization float16)
+faster-whisper>=1.2,<1.3
+av>=14
+nvidia-cublas-cu12      # GPU(CUDA)로 돌릴 때만. 없으면 CPU int8로 내려간다(약 1배속)
+nvidia-cudnn-cu12
+# 처리 작업 스케줄러·보조 저장소 (10_architecture §10): Redis 서버는 Docker 로 띄운다 — docker run -d --name interview-redis -p 6379:6379 redis:7-alpine redis-server --save "" --appendonly no
+celery>=5.4,<6
+redis>=5,<7

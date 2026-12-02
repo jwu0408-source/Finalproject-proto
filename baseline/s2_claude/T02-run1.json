@@ -1,0 +1,739 @@
+{
+ "turns": [
+  {
+   "item": 1,
+   "kind": "q1",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "준비 작업을 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시하셨는데, 이렇게 나누게 된 계기와 적용하며 조정한 부분이 있었는지 들려주세요.",
+   "answer": "처음에는 한 사람이 재료를 받아서 손질부터 배식까지 이어서 하다 보니, 중간에 누가 무엇을 확인했는지 흐려져서 같은 재료를 두 번 확인하거나 아예 빠뜨리는 일이 생겼고, 그래서 단계별로 나누고 담당자와 확인 시각을 표에 적게 됐습니다. 적용해 보니 검수와 손질 사이에 재료가 잠깐 대기하는 구간이 생겨서, 그 구간의 보관 상태도 표에 한 줄 추가하는 식으로 조정했습니다. 덕분에 문제가 생겼을 때 어느 단계에서 놓쳤는지 바로 찾을 수 있게 됐지만, 바쁜 시간대에는 확인 시각을 나중에 몰아서 적는 경우가 있어서 표 자체가 형식적으로 흐르지 않게 하는 부분은 아직 부족하다고 느낍니다. 그래서 단계 전환 때 짧게 구두로 인수인계하는 습관을 병행하려고 하고 있습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "claim": "준비 작업을 식재료 검수·손질·가열·배식으로 나누고 담당자와 확인 시각을 표에 표시했습니다.",
+    "checks": [
+     "프로젝트에서 본인 역할을 확인"
+    ],
+    "exp_id": "project#1",
+    "followup": null,
+    "q1_source": "handoff",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.989,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 2,
+   "kind": "q2",
+   "track": "nontech",
+   "topic": null,
+   "band": null,
+   "band_wanted": null,
+   "depth": null,
+   "retry_of": null,
+   "question": "조리원 등 함께 일한 분들과 일하는 방식을 두고 의견이 갈렸던 경험이 있나요? 그때 어떻게 정리해 공유했고, 결정 이후엔 어떻게 하셨나요?",
+   "answer": "급식실에서 일할 때 배식 순서와 정리 방식을 두고 조리원분들과 의견이 갈린 적이 있습니다. 저는 동선이 겹쳐 배식이 지연된다고 느껴 순서를 바꾸자고 했고, 선배분들은 오래 해온 방식이 안전하다는 입장이셨습니다. 그래서 제 생각을 앞세우기보다 일주일 정도 각자 불편했던 점을 메모해 모았고, 그걸 바탕으로 한 가지만 먼저 바꿔 보자고 제안해 함께 정했습니다. 결정 이후에는 바뀐 방식이 익숙해질 때까지 제가 먼저 맞춰 움직이고 중간중간 불편한 점을 확인했는데, 대체로 혼잡이 줄었다는 반응이었습니다. 다만 수치로 확인한 것은 아니고 체감에 기댄 평가라는 한계가 있어, 이후에는 기준을 미리 정해 두고 비교해야겠다고 생각했습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "value": "COL",
+    "followup": null,
+    "ref_value": "COL",
+    "situation": ""
+   },
+   "total": null,
+   "ce": 0.998,
+   "scores": null,
+   "card_signal_met": null
+  },
+  {
+   "item": 3,
+   "kind": "main",
+   "track": "tech",
+   "topic": "FAC",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 알림 데이터를 백엔드에서 저장하고 조회한다면, 어떤 자료구조나 저장 방식을 택하겠습니까? 그 이유도 말씀해 주세요.",
+   "answer": "알림 원본은 시계열 형태로 RDB나 시계열 DB에 설비 ID, 알림 유형, 발생 시각 기준으로 저장하고, 그 위에 \"설비+알림 유형\" 단위로 묶은 그룹 테이블을 따로 두겠습니다. 새 알림이 들어오면 같은 키로 열려 있는 그룹이 있는지 먼저 조회해서, 있으면 건수와 마지막 발생 시각만 갱신하고 담당자에게는 그룹 단위로 한 번만 알리는 방식입니다. 이렇게 하면 원본은 이력 분석용으로 남기면서 담당자가 보는 알림 수는 줄일 수 있고, 일정 시간 안에 같은 키가 들어오는지 확인하는 부분은 Redis 같은 인메모리 저장소에 TTL을 걸어 처리하면 빠르다고 생각했습니다. 다만 묶는 시간 기준을 얼마로 잡을지는 설비 특성에 따라 달라서 처음부터 정확히 정하기 어렵고, 너무 넓게 묶으면 새로운 이상을 놓칠 수 있다는 한계가 있어 운영하면서 담당자 피드백으로 조정해야 한다고 봅니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-02",
+    "followup": null,
+    "situation": "설비 센서 이상 탐지 시스템이 정비 담당자에게 알림을 보냅니다. 같은 설비에서 짧은 시간에 비슷한 알림이 여러 번 쌓이고, 담당자들은 하루 수십 건을 받아 점차 알림을 읽지 않게 됩니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 0,
+     "incident": 0
+    }
+   },
+   "total": 67.0,
+   "ce": 0.794,
+   "scores": {
+    "depth": 15,
+    "accuracy": 24,
+    "evidence": 5,
+    "applicability": 23
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 4,
+   "kind": "main",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "중",
+   "band_wanted": "중",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 지원자라면 원인을 어떤 순서로 좁혀 가겠습니까? 로그나 데이터에서 무엇을 확인할지, 임시 대응은 무엇일지 말씀해 주세요.",
+   "answer": "먼저 임시 대응으로 중복 저장된 주문과 재고 차감 건을 파악해서 재고를 보정하고, 필요하면 해당 결제 확인 경로의 재시도를 잠시 제한하겠습니다. 그다음 로그에서 같은 주문이 같은 시각대에 두 번 들어온 요청인지, 요청 ID나 주문 키가 같은지 다른지를 보고, 결제 확인 응답이 늦어진 구간과 클라이언트 재시도 시점이 겹치는지 확인하겠습니다. DB에서는 주문 테이블에 중복을 막는 유니크 제약이 있었는지, 재고 차감이 주문 저장과 같은 트랜잭션이었는지를 볼 것 같습니다. 원인은 아직 확정할 수 없지만 멱등성 키가 없어서 재시도가 새 요청으로 처리됐을 가능성을 우선 의심하고, 다만 지연 원인 자체는 별도로 결제 쪽 로그와 타임아웃 설정을 봐야 해서 거기까지는 제가 아직 자신 있게 말씀드리기 어렵습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-23",
+    "followup": null,
+    "situation": "주문 서비스에서 결제 확인 요청이 지연되자 클라이언트가 같은 요청을 다시 보냈습니다. 그 결과 같은 주문이 두 번 저장되고 재고도 두 번 차감됐습니다. 현재는 장애 직후이며 원인은 확인되지 않았습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 0
+    }
+   },
+   "total": 71.0,
+   "ce": 0.999,
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 7,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 5,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "TKT",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "결제 응답 지연과 재시도 시점이 겹쳤을 때, 중복 생성된 주문 중 실제 결제가 완료되지 않은 건을 어떻게 식별하고 재고 보정 여부를 결정하시겠습니까?",
+   "answer": "{\n  \"role\": \"interview_candidate\",\n  \"question\": \"결재 응답 지연과 재시도 시점이 겹쳤을 때, 중복 생성된 주문 중 실제 결제가 완료되지 않은 건을 어떻게 식별하고 재고 보정 여부를 결정하시겠습니까?\",\n  \"answer\": \"중복 주문은 같은 결제 승인 번호를 공유하므로, 이 정보를 기준으로 실제 결제 처리가 완료되었는지 먼저 확인합니다. 결제가 성공적으로 처리된 주문만 해당 주문 ID 를 기반으로 재고 차감 트랜잭션을 실행하고, 나머지 중복 생성된 주문은 즉시 취소하여 재고를 정상 상태로 복원합니다.\"\n}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-23",
+    "repeat": {
+     "score": 0.167,
+     "prev_a": 0.117,
+     "prev_q": 0.05
+    },
+    "router": "concepts",
+    "analysis": "임시 대응으로 중복 주문과 재고 차감 건을 식별해 재고 정합성을 보정하고, 결제 확인 경로의 재시도를 일시 제한(rate limiting)하는 방안을 제시했다. 원인 분석은 요청 ID와 주문 키의 동일 여부, 결제 확인 응답 지연 구간과 클라이언트 재시도 시점의 겹침을 로그로 확인하고, 주문 테이블의 유니크 제약과 재고 차감·주문 저장의 트랜잭션 원자성을 DB에서 점검하는 순서였다. 멱등성 키 부재로 재시도가 신규 요청으로 처리됐을 가능성을 우선 가설로 두었으나, 결제 지연의 근본 원인(PG 응답 지연, 타임아웃 설정)은 분석하지 못했고 재발 방지책, 대안 비교, 트레이드오프, 수치 근거도 부족했다.",
+    "concepts": [
+     "멱등성 키(Idempotency Key)",
+     "중복 요청 처리",
+     "클라이언트 재시도(Retry)",
+     "재시도 제한(Rate Limiting)"
+    ],
+    "followup": {
+     "premise": "지원자는 결제 지연과 재시도 시점의 겹침을 확인하기 위해 결제 로그와 타임아웃 설정을 추가로 분석해야 한다고 보았습니다.",
+     "based_on": "원인은 아직 확정할 수 없지만 멱등성 키가 없어서 재시도가 새 요청으로 처리됐을 가능성을 우선 의심하고, 다만 지연 원인 자체는 별도로 결제 쪽 로그와 타임아웃 설정을 봐야 해서 거기까지는 제가 아직 자신 있게 말씀드리기 어렵습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-TKT-08#s9": 0.77,
+     "INC-TKT-11#s10": 0.601
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "INC-TKT-11#s10"
+    ],
+    "fusion_queries": [
+     "멱등성 키(Idempotency Key)",
+     "중복 요청 처리",
+     "클라이언트 재시도(Retry)",
+     "재시도 제한(Rate Limiting)"
+    ],
+    "gen_evidence_ids": [
+     "INC-TKT-08#s1",
+     "INC-TKT-08#s11",
+     "INC-TKT-08#s2",
+     "INC-TKT-08#s3",
+     "INC-TKT-08#s4",
+     "INC-TKT-08#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-TKT-08#s9",
+     "INC-TKT-08#s10",
+     "INC-TKT-08#s6",
+     "INC-TKT-08#s7",
+     "INC-TKT-08#s8",
+     "INC-TKT-11#s10",
+     "INC-TKT-11#s6",
+     "INC-TKT-11#s7",
+     "INC-TKT-11#s8",
+     "INC-TKT-11#s9"
+    ]
+   },
+   "total": 22.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 5,
+    "accuracy": 10,
+    "evidence": 2,
+    "applicability": 5
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 6,
+   "kind": "main",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "조리 현장에서 식재료를 나눠 쓰고 남은 양을 맞추던 경험을 떠올려, 이 상황에서 1원 오차가 왜 생기는지와 어떤 테스트 케이스로 잡을지 말씀해 주세요.",
+   "answer": "조리 현장에서 큰 소스 한 통을 여러 번 나눠 덜어 쓸 때, 매번 눈대중으로 반올림해서 덜다 보면 마지막에 남은 양이 장부와 조금 안 맞았던 기억이 있습니다. 환불도 같은 원리라고 생각합니다. 수수료를 환불 때마다 비율로 계산해 반올림하면 각 회차의 반올림 오차가 쌓여서 합계가 원래 수수료와 1원 어긋날 수 있고, 거래가 수십만 건이면 이런 경우가 분명히 나온다고 봅니다. 그래서 마지막 환불에서는 비율로 계산하지 않고 \"원래 수수료에서 이미 돌려준 수수료를 뺀 나머지\"를 돌려주는 방식으로 막는 게 맞다고 판단했습니다. 테스트는 금액을 3등분(예: 100원을 33/33/34로 나누는 식)하거나 소수점이 딱 .5로 떨어지는 조합으로 여러 번 나눠 환불한 뒤 수수료 합이 원래와 같은지 확인하겠고, 환불 횟수와 금액을 무작위로 바꿔 대량으로 돌려보는 검증도 하겠습니다. 다만 이 방식은 마지막 회차에 오차가 몰리기 때문에 그 금액이 정책상 허용되는지는 기획 쪽과 확인이 필요하고, 제가 실제 정산 시스템에서 직접 해본 경험은 아니라서 위 내용은 원리를 바탕으로 한 설계입니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "JDC-BE-24",
+    "followup": null,
+    "situation": "한 주문을 여러 번 나눠 부분 환불하고, 환불 때마다 수수료도 금액 비율로 계산해 반올림해 돌려줍니다. 모두 환불된 뒤 돌려준 수수료 합이 원래 수수료와 1원 어긋나는 일이 있고, 거래는 수십만 건입니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [
+     "career#1"
+    ],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 1,
+     "incident": 1
+    }
+   },
+   "total": 71.0,
+   "ce": 0.995,
+   "scores": {
+    "depth": 15,
+    "accuracy": 26,
+    "evidence": 6,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 7,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "PAY",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "방금 \"마지막 회차에 오차가 몰리기 때문에 그 금액이 정책상 허용되는지는 기획 쪽과…\"라고 하셨는데, 그렇게 판단한 근거와 그것을 확인할 방법은 무엇인가요?",
+   "answer": "{\"role\": \"assistant\", \"content\": \"마지막 회차의 오차는 단순 실수가 아니라 재고 관리나 발주 주기 등 시스템적 원인을 파악하기 위한 신호로 보고 있습니다. 저는 원인 확인을 위해 해당 기간의 작업 순서표와 재고 대장 데이터를 교차 분석하고, 실제 조리 현장과 기획팀에 공유하여 구체적인 불일치를 찾아냅니다. 이를 통해 정책적 허용 범위 내에서도 운영 효율성을 높이는 근거를 마련하는 것이 중요합니다.\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-24",
+    "repeat": {
+     "score": 0.076,
+     "prev_a": 0.038,
+     "prev_q": 0.038
+    },
+    "router": "concepts",
+    "analysis": "분할 환불 시 회차별 비율 계산과 반올림(rounding)이 누적되어 수수료 합계가 원 수수료와 1원 불일치하는 누적 반올림 오차를 원인으로 짚었다. 대응으로 마지막 환불 회차에 '원 수수료 − 기환불 수수료 합계'를 지급하는 잔액 보정(마지막 회차 잔여분 할당) 방식을 택했고, 3등분·.5 경계값 케이스와 무작위 환불 횟수·금액 기반 속성 기반(property-based) 대량 테스트로 수수료 합계 불변식을 검증하겠다고 했다. 다만 대안 비교(최대잔여법 등 분배 방식, 정수 최소단위 연산)와 트레이드오프의 정량 근거가 부족하고, 마지막 회차 오차 집중에 대한 정책 확인이 필요하다고 언급했으나 실제 정산 시스템 적용 경험과 결과 수치는 없다.",
+    "concepts": [
+     "분할 환불",
+     "수수료 비율 계산",
+     "반올림 오차 누적",
+     "잔액 보정(마지막 회차 잔여분 지급)"
+    ],
+    "followup": {
+     "premise": "지원자는 누적 반올림 오차를 막기 위해 마지막 환불 회차에 잔액 보정 방식을 제안했습니다.",
+     "based_on": "마지막 회차에 오차가 몰리기 때문에 그 금액이 정책상 허용되는지는 기획 쪽과 확인이 필요하고, 제가 실제 정산 시스템에서 직접 해본 경험은 아니라서 위 내용은 원리를 바탕으로 한 설계입니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-PAY-02#s9": 0.755,
+     "TST-PAY-02#s2": 0.715
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "TST-PAY-02#s2"
+    ],
+    "fusion_queries": [
+     "분할 환불",
+     "수수료 비율 계산",
+     "반올림 오차 누적",
+     "잔액 보정(마지막 회차 잔여분 지급)"
+    ],
+    "gen_evidence_ids": [
+     "INC-PAY-02#s1",
+     "INC-PAY-02#s11",
+     "INC-PAY-02#s2",
+     "INC-PAY-02#s3",
+     "INC-PAY-02#s4",
+     "INC-PAY-02#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-PAY-02#s9",
+     "INC-PAY-02#s10",
+     "INC-PAY-02#s6",
+     "INC-PAY-02#s7",
+     "INC-PAY-02#s8",
+     "TST-PAY-02#s2",
+     "TST-PAY-02#s3",
+     "TST-PAY-02#s4"
+    ]
+   },
+   "total": 50.0,
+   "ce": 0.966,
+   "scores": {
+    "depth": 10,
+    "accuracy": 25,
+    "evidence": 5,
+    "applicability": 10
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 8,
+   "kind": "main",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 평균 비교가 문제를 놓친 이유를 경계값 관점에서 설명하고, 배포 전 검증에서 어떤 입력을 확인하겠습니까?",
+   "answer": "평균은 전체 분포를 하나의 숫자로 뭉개기 때문에, 기흉처럼 양성 비율이 낮은 소견에서 판정 기준값 근처에 있던 일부 케이스의 확률이 조금씩 내려가 기준값 아래로 넘어가는 변화는 평균에 거의 드러나지 않았을 것이라고 봅니다. 기준값은 그대로인데 경계 근처 확률이 약간만 밀려도 민감도는 떨어질 수 있고, 저는 변환 과정의 수치 정밀도 변화(양자화 등)가 이런 미세한 이동을 만들었을 가능성을 의심하겠습니다. 다만 실제 원인이 그것인지는 제가 확인해 본 것이 아니라 추정입니다. 배포 전에는 평균 대신 양성 케이스만 따로 뽑아 변환 전후 확률의 케이스별 차이와 분포를 보고, 특히 기준값 근처 샘플이 판정 변경(양성→음성)으로 얼마나 넘어갔는지와 민감도·ROC를 직접 비교하겠습니다. 여기에 작은 기흉이나 흉관 삽입 영상 같은 어려운 하위 집단을 별도로 확인하고 싶은데, 그런 데이터가 충분히 확보돼 있는지가 현실적인 한계일 것 같습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "company",
+    "jdc_id": "JDC-BE-06",
+    "followup": null,
+    "situation": "의료 영상 AI 모델을 변환해 배포한 뒤, 기흉 소견의 민감도가 떨어졌습니다. 변환 전후의 확률 평균 비교에서는 차이가 거의 없었고, 판정 기준값은 그대로였습니다. 배포 전에는 이상을 발견하지 못했습니다.",
+    "type_pick": "incident",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 1
+    }
+   },
+   "total": 70.0,
+   "ce": 0.993,
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 6,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 9,
+   "kind": "f1",
+   "track": "tech",
+   "topic": "MED",
+   "band": "상",
+   "band_wanted": null,
+   "depth": 1,
+   "retry_of": null,
+   "question": "변환 전후 확률 분포와 임계값 근처 판정 변경 비율을 확인하셨는데, 기흉 표시 건수 감소가 단순 우연인지 아니면 특정 영상 유형에 집중된 현상인지 어떻게 구분하시겠습니까?",
+   "answer": "{\"role\": \"system\", \"content\": \"<|im_start|>user\\n{input}\\n<|im_end|>\"}",
+   "answer_status": "ok",
+   "min_tier": 2,
+   "fallback": false,
+   "meta": {
+    "fusion": true,
+    "jdc_id": "JDC-BE-06",
+    "repeat": {
+     "score": 0.214,
+     "prev_a": 0.143,
+     "prev_q": 0.071
+    },
+    "router": "concepts",
+    "analysis": "평균 지표는 분포를 단일 스칼라로 집약하므로 양성 유병률이 낮은 소견(기흉)에서 결정 임계값(decision threshold) 근처 샘플의 예측 확률이 소폭 하향 이동해 음성으로 판정이 뒤집히는 현상을 가려, 민감도(recall) 저하를 놓쳤다고 설명했다. 변환 과정(양자화 등)의 수치 정밀도 변화가 확률 이동을 유발했을 가능성을 가설로 제시했으나 실제 검증은 하지 않았음을 명시했다. 배포 전 검증으로 양성 샘플 한정의 변환 전후 케이스별 확률 차이 및 분포 비교, 임계값 근처 샘플의 판정 변경(양성→음성) 비율, 민감도·ROC 비교, 어려운 하위 집단(소형 기흉, 흉관 삽입 영상) 층화 평가를 제안했으나, 구체적인 통과 기준(허용 오차)과 임계값 재보정 등 대응 방안, 정량 수치는 제시하지 않았다.",
+    "concepts": [
+     "평균 지표의 한계(분포 집약)",
+     "결정 임계값(decision threshold)",
+     "경계값 근처 샘플(경계 사례) 민감도",
+     "클래스 불균형(낮은 양성 유병률)"
+    ],
+    "followup": {
+     "premise": "지원자는 변환 과정의 수치 정밀도 변화가 확률 이동을 유발했을 가능성을 가설로 제시했습니다.",
+     "based_on": "배포 전에는 평균 대신 양성 케이스만 따로 뽑아 변환 전후 확률의 케이스별 차이와 분포를 보고, 특히 기준값 근처 샘플이 판정 변경 (양성→음성) 으로 얼마나 넘어갔는지와 민감도·ROC 를 직접 비교하겠습니다."
+    },
+    "eval_docs": "top2",
+    "f2_linked": null,
+    "situation": "",
+    "answer_sim": {
+     "INC-MED-04#s7": 0.842,
+     "TST-MED-04#s3": 0.611
+    },
+    "query_mode": "answer",
+    "dept_fallback": false,
+    "eval_extra_ids": [
+     "TST-MED-04#s3"
+    ],
+    "fusion_queries": [
+     "평균 지표의 한계(분포 집약)",
+     "결정 임계값(decision threshold)",
+     "경계값 근처 샘플(경계 사례) 민감도",
+     "클래스 불균형(낮은 양성 유병률)"
+    ],
+    "gen_evidence_ids": [
+     "INC-MED-04#s1",
+     "INC-MED-04#s11",
+     "INC-MED-04#s2",
+     "INC-MED-04#s3",
+     "INC-MED-04#s4",
+     "INC-MED-04#s5"
+    ],
+    "eval_evidence_ids": [
+     "INC-MED-04#s7",
+     "INC-MED-04#s10",
+     "INC-MED-04#s6",
+     "INC-MED-04#s8",
+     "INC-MED-04#s9",
+     "TST-MED-04#s3",
+     "TST-MED-04#s4"
+    ]
+   },
+   "total": 53.0,
+   "ce": 0.0,
+   "scores": {
+    "depth": 8,
+    "accuracy": 20,
+    "evidence": 10,
+    "applicability": 15
+   },
+   "card_signal_met": false
+  },
+  {
+   "item": 10,
+   "kind": "main",
+   "track": "tech",
+   "topic": "DRN",
+   "band": "상",
+   "band_wanted": "상",
+   "depth": 0,
+   "retry_of": null,
+   "question": "이 상황에서 두 시설의 완료율을 공정하게 비교하려면 어떤 기준으로 임무를 묶겠습니까? 그리고 그 기준을 고객에게 어떻게 설명하겠습니까?",
+   "answer": "우선 97%와 91%만으로는 공장이 더 부실하다고 단정하기 어렵다고 말씀드리고, 비교 기준을 맞추는 작업부터 하겠습니다. 완료율에 영향을 주는 요인이 조명, 바닥 재질, 동시 비행 대수, 경로 길이로 시설마다 다르기 때문에, 경로 길이 구간(짧음/중간/긴 경로)과 동시 비행 대수 구간으로 임무를 먼저 묶어서 같은 조건끼리 두 시설의 완료율을 비교하겠습니다. 이렇게 묶으면 공장 임무가 원래 더 길거나 더 혼잡해서 낮게 나온 것인지, 같은 조건에서도 낮은 것인지 구분할 수 있습니다. 다만 조건이 겹치는 구간에 임무 수가 너무 적으면 비율이 불안정해서, 구간별 표본 수를 함께 보여드리고 겹치는 구간이 부족하면 결론을 유보하겠습니다. 고객께는 \"두 시설은 환경이 달라 숫자만으로는 공정한 비교가 아니니, 비슷한 조건의 임무끼리 다시 비교해 말씀드리겠다\"고 설명하고, 비교 결과와 함께 이 방식으로도 설명되지 않는 차이가 남는지를 구분해서 보고하겠습니다.",
+   "answer_status": "ok",
+   "min_tier": 3,
+   "fallback": false,
+   "meta": {
+    "qtype": "experience",
+    "jdc_id": "",
+    "followup": null,
+    "situation": "드론 임무 완료율이 창고 97%, 공장 91%로 집계됐습니다. 두 시설은 조명, 바닥 재질, 동시 비행 대수가 다르고, 임무마다 경로 길이도 제각각입니다. 고객이 공장 쪽이 더 부실하냐고 물었습니다.",
+    "type_pick": "project",
+    "reused_exp": [],
+    "reused_jdc": "",
+    "jdc_dropped": "",
+    "query_source": "resume",
+    "topic_reused": false,
+    "used_exp_ids": [],
+    "band_fallback": false,
+    "type_counts_before": {
+     "project": 2,
+     "incident": 2
+    }
+   },
+   "total": 70.0,
+   "ce": 1.0,
+   "scores": {
+    "depth": 15,
+    "accuracy": 25,
+    "evidence": 6,
+    "applicability": 24
+   },
+   "card_signal_met": false
+  }
+ ],
+ "result": {
+  "tech_score": 47.9,
+  "recommendation": "extra_interview",
+  "provisional": false
+ },
+ "llm_calls": [
+  {
+   "purpose": "gen:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2290,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5010,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 1900,
+   "retries": 0
+  },
+  {
+   "purpose": "opinion:q2",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4440,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3440,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7280,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 2960,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7410,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4610,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 15760,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 24860,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3170,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7400,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 4640,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 16630,
+   "retries": 0
+  },
+  {
+   "purpose": "fu_fix:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 3580,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 20920,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3760,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 7400,
+   "retries": 0
+  },
+  {
+   "purpose": "analyze:f1",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 5820,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 15400,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:f1",
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "min_tier": 2,
+   "latency_ms": 25250,
+   "retries": 0
+  },
+  {
+   "purpose": "gen:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 3100,
+   "retries": 0
+  },
+  {
+   "purpose": "eval:main",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 6990,
+   "retries": 0
+  },
+  {
+   "purpose": "final",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "min_tier": 3,
+   "latency_ms": 10690,
+   "retries": 0
+  }
+ ],
+ "leak_rows": 0,
+ "scenario": "T02",
+ "run": 1,
+ "persona": "medium",
+ "application_id": 56,
+ "seconds": 285.7,
+ "answer_latency_s": [
+  8.1,
+  9.3,
+  11.9,
+  32.3,
+  29.4,
+  38.0,
+  26.5,
+  33.8,
+  30.2,
+  18.9
+ ]
+}

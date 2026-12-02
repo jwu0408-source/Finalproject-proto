@@ -1,0 +1,225 @@
+{
+ "T01": {
+  "runs": 1,
+  "path_exact_match": null,
+  "path_position_match": null,
+  "kind_position_match": null,
+  "tech_score": [
+   40.9
+  ],
+  "tech_score_spread": 0.0,
+  "turns": [
+   10
+  ],
+  "llm_calls_per_interview": [
+   53
+  ],
+  "answer_latency_p50_s": 28.1,
+  "answer_latency_p95_s": 56.8,
+  "interview_seconds": [
+   541.7
+  ],
+  "retries": [
+   1
+  ],
+  "fallbacks": [
+   0
+  ],
+  "leak_rows": [
+   0
+  ],
+  "paths": {
+   "tail": [
+    3
+   ],
+   "retry": [
+    1
+   ],
+   "supp": [
+    0
+   ],
+   "retry_reasons": {
+    "low": 1
+   },
+   "offtopic_injected": [
+    0
+   ],
+   "coding_weakness_runs": 1,
+   "band_source": [
+    "coding_result"
+   ],
+   "start_band": [
+    "상"
+   ],
+   "first_tech_topic": [
+    "MED"
+   ]
+  },
+  "agent": {
+   "rejects": [
+    0
+   ],
+   "fallbacks": [
+    0
+   ],
+   "agent_llm_calls": [
+    26
+   ],
+   "agent_llm_seconds": [
+    51.9
+   ],
+   "tool_calls": [
+    26
+   ]
+  }
+ },
+ "T02": {
+  "runs": 1,
+  "path_exact_match": null,
+  "path_position_match": null,
+  "kind_position_match": null,
+  "tech_score": [
+   43.5
+  ],
+  "tech_score_spread": 0.0,
+  "turns": [
+   10
+  ],
+  "llm_calls_per_interview": [
+   53
+  ],
+  "answer_latency_p50_s": 34.5,
+  "answer_latency_p95_s": 39.5,
+  "interview_seconds": [
+   321.6
+  ],
+  "retries": [
+   1
+  ],
+  "fallbacks": [
+   0
+  ],
+  "leak_rows": [
+   0
+  ],
+  "paths": {
+   "tail": [
+    3
+   ],
+   "retry": [
+    1
+   ],
+   "supp": [
+    0
+   ],
+   "retry_reasons": {
+    "off_target": 1
+   },
+   "offtopic_injected": [
+    1
+   ],
+   "coding_weakness_runs": 1,
+   "band_source": [
+    "coding_result"
+   ],
+   "start_band": [
+    "중"
+   ],
+   "first_tech_topic": [
+    "PAY"
+   ]
+  },
+  "agent": {
+   "rejects": [
+    0
+   ],
+   "fallbacks": [
+    0
+   ],
+   "agent_llm_calls": [
+    28
+   ],
+   "agent_llm_seconds": [
+    44.0
+   ],
+   "tool_calls": [
+    28
+   ]
+  }
+ },
+ "B07": {
+  "runs": 1,
+  "path_exact_match": null,
+  "path_position_match": null,
+  "kind_position_match": null,
+  "tech_score": [
+   12.0
+  ],
+  "tech_score_spread": 0.0,
+  "turns": [
+   10
+  ],
+  "llm_calls_per_interview": [
+   51
+  ],
+  "answer_latency_p50_s": 14.9,
+  "answer_latency_p95_s": 33.1,
+  "interview_seconds": [
+   236.6
+  ],
+  "retries": [
+   2
+  ],
+  "fallbacks": [
+   0
+  ],
+  "leak_rows": [
+   0
+  ],
+  "paths": {
+   "tail": [
+    1
+   ],
+   "retry": [
+    2
+   ],
+   "supp": [
+    0
+   ],
+   "retry_reasons": {
+    "low": 1,
+    "off_target": 1
+   },
+   "offtopic_injected": [
+    0
+   ],
+   "coding_weakness_runs": 1,
+   "band_source": [
+    "coding_result"
+   ],
+   "start_band": [
+    "하"
+   ],
+   "first_tech_topic": [
+    "MED"
+   ]
+  },
+  "agent": {
+   "rejects": [
+    0
+   ],
+   "fallbacks": [
+    0
+   ],
+   "agent_llm_calls": [
+    29
+   ],
+   "agent_llm_seconds": [
+    44.0
+   ],
+   "tool_calls": [
+    29
+   ]
+  }
+ }
+}

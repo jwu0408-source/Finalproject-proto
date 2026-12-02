@@ -1,0 +1,60 @@
+{
+ "nodes": [
+  "__end__",
+  "__start__",
+  "finalize",
+  "hr_decide",
+  "rank_next",
+  "save_final_decision"
+ ],
+ "edges": [
+  {
+   "from": "__start__",
+   "to": "rank_next",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "finalize",
+   "to": "__end__",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "finalize",
+   "to": "hr_decide",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "hr_decide",
+   "to": "save_final_decision",
+   "conditional": false,
+   "label": null
+  },
+  {
+   "from": "rank_next",
+   "to": "finalize",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "rank_next",
+   "to": "rank_next",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "save_final_decision",
+   "to": "__end__",
+   "conditional": true,
+   "label": null
+  },
+  {
+   "from": "save_final_decision",
+   "to": "hr_decide",
+   "conditional": true,
+   "label": null
+  }
+ ]
+}
